@@ -27,7 +27,7 @@ There were more than 700 PDFs, and a substantial subset of them were even associ
 
 This led to quite a bit of discussion. Is it the end of human mathematics? Is it time to move to a $scare{math 2.0}? Is AGI here? Or ASI? The eschaton?
 
-With all the commentary flying around, much of it quite bombastic, I figured I should go ahead and make a record of where my head was at at the time. In the process of writing, the scope of the post expanded quite a bit beyond just mathematics. It's become I guess an attempt at making legible a considerable portion of my thinking on AI more broadly. Those who follow me on BlueSky and are pious enough to read all my posts every day will probably already have seen many of these takes, albeit with a little less polish and context. In keeping with the aphoristic spirit of a poster, I don't intend this as a persuasive piece, more of a snapshot of my thoughts. I have structured it as a dialogue with a fictional interrogator, whose primary purpose is to bring up various points I've seen on social media that I want to address here, and whose secondary purpose is to say whatever is most convenient for me so I can take the $scare{conversation} wherever I want it to go.
+With all the commentary flying around, much of it quite bombastic, I figured I should go ahead and make a record of where my head was at at the time. In the process of writing, the scope of the post expanded quite a bit beyond just mathematics. It's become I guess an attempt at making legible a considerable portion of my thinking on AI more broadly. Those who follow me on Bluesky and are pious enough to read all my posts every day will probably already have seen many of these takes, albeit with a little less polish and context. In keeping with the aphoristic spirit of a poster, I don't intend this as a persuasive piece, more of a snapshot of my thoughts. I have structured it as a dialogue with a fictional interrogator, whose primary purpose is to bring up various points I've seen on social media that I want to address here, and whose secondary purpose is to say whatever is most convenient for me so I can take the $scare{conversation} wherever I want it to go.
 
 While I was assembling these thoughts I ended up reading William Thurston's famous essay a[href=https://arxiv.org/abs/math/9404236]{On Proof and Progress in Mathematics}, and as it turns out some parts of what I wanted to say about mathematics were quite similar to what Thurston had already capably put to words before I was even born. While I hadn't read it myself before I wrote up the bulk of this, my thinking has doubtlessly been greatly influenced by it, albeit indirectly. Anyway, I think it's quite good, and its author has significantly more $scare{math cred} than I probably ever will. If you only have time to read one essay today, I encourage you to go read that one.
 
@@ -105,17 +105,19 @@ Now, there are things I've left you to take on faith in that proof, but they are
 
 As far as the first two questions go, if you're genuinely curious about them, I encourage you to ask an LLM. Even a free tier model can almost certainly reproduce the rigorous form of this proof that one would encounter in a typical course on mathematical logic. For the third case, I encourage you to read up on a[href=https://plato.stanford.edu/entries/dialetheism/]{dialetheism}, a[href=https://plato.stanford.edu/entries/logic-paraconsistent/]{paraconsistency}, and a[href=https://plato.stanford.edu/entries/mathematics-inconsistent/]{inconsistent mathematics} and become the bane of classical logic bros.
 
-But anyway, when we compare this proof to OpenAI's Navier-Stokes blow-up result or Alpöge's RH, we find a world of difference. The prerequisites to em{fully} understanding the claims being made are significant, before we even get into how it is to be demonstrated. Being able to verify that the formulation of the theorem statement em{in Lean} is correct is another challenge entirely. One must have faith in the experts who attest to that, or perhaps divert oneself to years of study to become one. And then there is the proof itself, a monumental amount of code to examine, more or less inscrutable depending on one's prior familiarity with Lean and with the mathematical concepts at play in the proof. But one is not expected to care about the content of the proof, only that the Lean kernels all agree that it establishes the theorem. So, one must have faith in this software engineering project, Lean 4. Now, this is a project that very thoughtful people have put a lot of work into, and the use of multiple different kernels to verify the proof does provide a degree of reassurance; rather than having faith in the correctness of one dependent type theoretic proof checker, one needs only have faith that em{all these kernels don't happen to be wrong in the very same way, with this proof happening to exploit that wrongness}. And to be clear, I do not intend to insinuate that that faith is misplaced.
+But anyway, when we compare this proof to OpenAI's Navier-Stokes blow-up result or Alpöge's RH, we find a world of difference. The prerequisites to em{fully} understanding the claims being made are significant, before we even get into how they are to be demonstrated. Being able to verify that the formulation of the theorem statement em{in Lean} is correct is another challenge entirely. One must have faith in the experts who attest to that, or perhaps divert oneself to years of study to become one. And then there is the proof itself, a monumental amount of code to examine, more or less inscrutable depending on one's prior familiarity with Lean and with the mathematical concepts at play in the proof. But one is not expected to care about the content of the proof, only that the Lean kernels all agree that it establishes the theorem. So, one must have faith in this software engineering project, Lean 4. Now, this is a project that very thoughtful people have put a lot of work into, and the use of multiple different kernels to verify the proof does provide a degree of reassurance; rather than having faith in the correctness of one dependent type theoretic proof checker, one needs only have faith that em{all these kernels don't happen to be wrong in the very same way, with this proof happening to exploit that wrongness}. And to be clear, I do not intend to insinuate that that faith is misplaced.
 
 We put faith in engineering projects all the time, including software engineering projects. Sometimes this comes back to bite us, but most of us go our entire lives without anyone we know being killed by the collapse of a dam, bridge, or building. The only engineers who fail us routinely enough to earn a significant rank on a chart of typical causes of death are traffic engineers.
 
-Anyway, when it comes to advanced results, for instance a Wiles' proof of Fermat's Last Theorem, the character of the proof may appear to a typical layperson (or even a mathematician not working in the same area) more akin to the daunting Lean artifact than to the elementary proof of the irrationality of root 2. There is a lot of trust involved, for most of us, in any of these results. We trust that the mathematicians are scrupulous in their investigations and that their reviewers are appropriately diligent. Some want to portray autoformalization as removing totally the human element, the element of having to trust other people in order to know something is true. Software engineering culture is presently obsessed with tools that $scare{eliminate entire classes of errors}, with a stubborn reluctance to talk about the tradeoffs involved in doing so. The imperfection of human reasoning is blown up into a thoroughgoing contempt for human reason, a sort of misanthropic denialism of the capabilities of the human mind. But the trust is still there, unavoidably; it is only placed differently. The difference has qualitative and quantitative aspects that both matter, and how much trust one must extend varies from person to person, depending on their own background and on what kind of certitude or understanding they want or need.
+Anyway, when it comes to advanced results, for instance Wiles' proof of Fermat's Last Theorem, the character of the proof may appear to a typical layperson (or even a mathematician not working in the same area) more akin to the daunting Lean artifact than to the elementary proof of the irrationality of root 2. There is a lot of trust involved, for most of us, in any of these results. We trust that the mathematicians are scrupulous in their investigations and that their reviewers are appropriately diligent. Some want to portray autoformalization as removing totally the human element, the element of having to trust other people in order to know something is true. Software engineering culture is presently obsessed with tools that $scare{eliminate entire classes of errors}, with a stubborn reluctance to talk about the tradeoffs involved in doing so. The imperfection of human reasoning is blown up into a thoroughgoing contempt for human reason, a sort of misanthropic denialism of the capabilities of the human mind. But the trust is still there, unavoidably; it is only placed differently. The difference has qualitative and quantitative aspects that both matter, and how much trust one must extend varies from person to person, depending on their own background and on what kind of certitude or understanding they want or need.
 
 As I mentioned before, we do not simply want to know em{that} a result holds, we want to experience that truth. I want to make that concrete as well. Consider the Navier-Stokes blowup. Why do we care about this? The Clay Mathematics Institute's statement of the problem only seeks a em{knowing-that}, it stipulates nothing about any insight or experience that might come from a proof which satisfies this. But one would be engaging in a sort of malicious compliance if one does not consider at all the question of em{why} this is a Millennium Prize problem, em{why} anyone em{cares} to seek such a proof. The offering of the prize, the formalization of the task at hand, is an attempt at em{tracking} what we care about, it is not itself the thing we care about. Simply knowing that a blowup can be induced, because the Lean kernel says so, does not give us very much of what we want, because what we want is to understand the character of the inherent pathology of the equations which enables the blowup. But then, as anyone that has followed the priority kerfuffle surrounding the release of OpenAI's blowup knows, mathematicians already em{had} an inkling of this understanding, and within the community it was generally em{expected} that there was a path to the answer, and indeed there were rumors that someone had set out already on that final stretch. So what exactly did OpenAI accomplish for mathematics by, upon hearing that the way to the summit might not be so far off, spending far more than the prize was worth in order to be the ones to get there first and plant their little flag? It seems to me a rather excessive exercise in missing the point.
 
+On the topic of em{why we care} about a problem, in the case of the very famous problems that are being solved, we cannot even say that the reasons we care are entirely mathematical, if we're all being honest with ourselves. Why do I care about the Riemann Hypothesis? I could say it's because of the beautiful relation between the zeta zeros and the prime powers. But honestly I couldn't give a very satisfactory explanation of what that relation is, and many more who have taken an interest in the announced result have very little mathematical background at all. Why do they care? To put it briefly, it's because the problem has em{aura}, in the sense described by Walter Benjamin, whose writings, like those of many media theorists, grow more plainly relevant with every passing day. But that's quite a diversion from the main thrust of this post.
+
 h3{Earlier you said $scare{formalization isn't rigor}. You don't get to just declare that and move on to the next thing. Explain yourself!}
 
-Rigor is a quality, or vague cluster of properties, that proofs can have. To give a quick provisional definition, it's about being thorough, accounting for every special case, tracking every assumption one makes, spelling out every step of one's reasoning. Formalization is a class of ways of expressing proofs. Formalization isn't what the process of proving things $scare{really is,} it's em{an attempt} at precisely specifying em{sufficient} criteria to ensure that rigor is being upheld. Some formal systems have properties that make them extremely useful in mathematics, especially when it comes to communicating rigorous proofs; formal systems are also themselves a subject of mathematical inquiry, and learning about them is vital to a mathematical education. However they are not the foundation of all mathematical practice. They are em{especially} unsuited to form an epistemological foundation, for reasons both philosophical and technical.
+Rigor is a quality, or vague cluster of properties, that proofs can have. To give a quick provisional definition, it's about being thorough, accounting for every special case, tracking every assumption one makes, spelling out every step of one's reasoning. Formalization is a class of ways of expressing proofs. Formalization isn't what the process of proving things $scare{really is,} it's em{an attempt} at precisely specifying em{sufficient} criteria to ensure that rigor is being upheld. Some formal systems have properties that make them extremely useful in mathematics, especially when it comes to communicating rigorous proofs; formal systems are also themselves a subject of mathematical inquiry, and learning about them is vital to a mathematical education. However they are not the foundation of all mathematical practice. They are em{especially} unsuited to form an epistemological foundation, for reasons both philosophical and technical. It has also historically been the case that reasoning once dismissed as em{mere unrigorous intuition} due to its not fitting in an obvious way into the preferred formal framework of the day can later on be vindicated by a satisfactorily rigorous treatment; to name a few examples, it has turned out that we em{can} formulate analysis in terms of infinitesimals, $scare{actual infinities} too are fruitful to reason about, and the $scare{umbral} calculus is not so shadowy after all. As I said before, rigor isn't everything; much of our mathematical knowledge begins with intuition, and intuition is not to be understood as a dirty hack or as unprincipled guesswork; it can be the case, and in the history of mathematics has often been, that one is thinking in a way that would hold up to scrutiny if articulated legibly, even while one lacks that articulation.
 
 There is also a em{glut} of formal foundations to choose from. Supposing you want to be very serious about which foundations you proceed from, you could end up spending your entire lifetime just cataloguing their properties to inform your decision. And that doesn't just affect which statements you've proved, it affects what it even means for you to have proved them.
 
@@ -123,7 +125,7 @@ h3{Wait, what do you mean by that?}
 
 Well, when you prove things in mathematics, there's a certain philosophical view which I think is outdated and mistaken but is still pretty common, which is that one is establishing eternal absolute truths in some very broad sense. But with formal mathematical results, $scare{truth} is a formal term; it is not the same thing as em{truth as such}, a topic which belongs not to math but dwells instead deep in the murky waters of philosophy; $noted{a logician's $scare{truth} is like a graph theorist's $scare{tree} $note That is to say, the everyday term can be useful for developing an initial intuition about the formal concept, but the study of the latter is not ultimately the study of the former. If you want to learn about woody plants you should talk to a botanist.}. And what is actually shown when you prove some claim in some formal system is only that that claim is an entailment of the axioms and rules of inference of that system. Relatedly there's a prevalent notion that one might call something like $scare{axiom-dogmatism}, the confusion of axioms and dogmas; that is to say, there are those who think of axioms as a set of fundamental beliefs one must hold in order to do math. Again that's not so common among mathematicians, it's a misunderstanding of mathematics, and one that makes less and less sense the more mathematics one engages with. Axioms are adopted situationally, provisionally; they're more a matter of definitions than facts. One axiom of groups is that they have identity elements. This isn't a true fact floating about in some realer-than-real Platonic realm, it's not a principle one must believe in in order to engage in reasoning, it's just part of what we mean when we say $scare{group} in a mathematical context. In the context of group axioms it's pretty uncontroversial that axiom-dogmatism is a stifling confusion. When it comes to em{foundations} and especially em{classical logic}, however, there are some who find it hard to let go of -- though those are not typically the people actually em{working} in those areas today. The main takeaway from all this is that if we are to be maximally pedantic, one's choice of what axiom system to prove things in is not simply a question of em{how to go about} demonstrating the results: it changes what it even means to have demonstrated them.
 
-Anyway, while I have more thoughts about formalism which I may write about one day, this blog post is em{supposed} to be about AI, so let's get back to that.
+Anyway, while I have many more thoughts on formalism, and started putting them to words in the early drafts of this blog post, it is em{supposed} to be focused on AI, so I've moved that material which is less relevant to AI to another document to polish and publish at a later date.
 
 h3{If not proof, what is it that constitutes mathematical progress? What is the point of doing math?}
 
@@ -131,7 +133,7 @@ Mathematics is a lot of things to a lot of people. There are a lot of ideas bein
 
 h3{What do you think of Grant Sanderson's idea of centering $scare{motivated explanation}?}
 
-Well, I think there's something a little funny in saying $scare{maybe the thing we should value most in math is the thing I specialize in}, but at least he's charmingly self-aware about that, and ultimately I do think motivated explanation is something genuinely very valuable. In fact I think that forms a part of the gradual digestion of mathematical results which is perhaps one of the most important processes within mathematics but which occurs across em{generations}. The development of mathematical pedagogy is severely discursively undervalued, even as in the wake of these AI results there are plenty of mathematicians who have been trying to articulate its value. What once was understood only barely and by a small handful of experts we now expect high schoolers to learn as a matter of course. That's a remarkable development, and it took a lot of work by a lot of people across a very long time to make that happen. But it's hard to track every participant in that work, and its breakthroughs are subtle and tend to go uncelebrated; and yet how much of what we have today depends on that work? It's hard to even imagine the counterfactual. The world would be too different in too many ways for us to say much of anything about it.
+Well, I think there's something a little funny in saying $scare{maybe the thing we should value most in math is the thing I specialize in}, but at least he's charmingly self-aware about that, and ultimately I do think motivated explanation is something genuinely very valuable. In fact I think that forms a part of the gradual digestion of mathematical results which is perhaps one of the most important processes within mathematics but which occurs across em{generations}. The development of mathematical pedagogy is severely discursively undervalued, even as in the wake of these AI results there are plenty of mathematicians who have been trying to articulate its value. What once was understood only barely and by a small handful of experts we now expect high schoolers to learn as a matter of course. That's a remarkable development, and it took a lot of work by a lot of people across a very long time to make that happen. But it's hard to track every participant in that work, and its breakthroughs are subtle and tend to go uncelebrated; and yet how much of what we have today depends on that work? It's hard to even imagine the counterfactual. The world would be too different in too many ways for us to say much of anything about it. And this digestion is not exactly the same digestion as I've seen prominent mathematicians talking about lately, the digestion of the freshest results within the expert community. To expand the digestive metaphor, one who solves a great problem takes a bite; the expert community chews and swallows; in collegiate courses the bolus gradually transforms into chyme, and meanders down into the intestines of K-12 pedagogy where its full nutritional value can at last be absorbed.
 
 There's one quote from Sanderson in a guest post on Tao's blog that I want to critique just a little:
 
@@ -168,15 +170,15 @@ To strip away all metaphor: OpenAI has effectively decided to try and boost thei
 
 h3{So you don't think OpenAI has made a model that's better at math than humans?}
 
-In the broadest sense, no. OpenAI has made a model that is better at a narrow slice of mathematical practice. This happens, from time to time. The number of mathematical tasks the computer can perform reliably, and faster than a human, was already quite large.
+In the broadest sense, no. OpenAI has made a model that is better at a narrow slice of mathematical practice. This happens, from time to time. The number of mathematical tasks the computer can perform reliably, and faster than a human, was already quite large. The slice that has been taken this time is one which held a great deal of social prestige, and that's why it's made such a stir.
 
 h3{But isn't this all so shocking?}
 
-I don't know how ppl have it in them to get breathlessly hyped once per news cycle about AI for years on end as if every single development is a generation-defining breakthrough! Don't get me wrong, I can understand being impressed with advancements in AI, but the really big ones happened years ago! At a certain point, one should incorporate that fact into one's understanding of where we're at and stop being shocked and awed over and over again. I feel I already got the hype out of my system in the early days of LLMs (and diffusion/flow models, which, to be honest, I have always found more theoretically interesting, despite the industry's decision to optimize such models primarily toward the production of artless schlock).
+I don't know how people have it in them to get breathlessly hyped once per news cycle about AI for years on end as if every individual step in its development is a generation-defining breakthrough! Don't get me wrong, I can understand being impressed with advancements in AI, but the really big ones happened years ago! At a certain point, one should incorporate that fact into one's understanding of where we're at and stop being shocked and awed over and over again. I feel I already got the hype out of my system in the early days of LLMs (and diffusion/flow models, which, to be honest, I have always found more theoretically interesting, despite the industry's decision to optimize such models primarily toward the production of artless schlock).
 
 h3{Don't these results have such a em{mysterious, alien aura}?}
 
-Sure, but that's nothing new. Much of the frontier of human mathematics already has an alien character. Just look at nlab. Or a quaternionic Julia set.
+Sure, but that's nothing new. Much of the frontier of human mathematics already has an alien character. Just look at nLab. Or a quaternionic Julia set.
 
 h3{But you have to admit these models are impressive!}
 
@@ -191,6 +193,10 @@ Basic concepts used every day within one subfield are often foreign to another s
 This is something I think LLMs can help address. LLMs are an em{excellent} resource for demystifying impenetrable jargon, and for pointing out to you when someone already has words for something you're trying to say.
 
 And that's part of why I think if we had models being trained basically exactly the same way as OpenAI's but the opt-in $scare{train on my shit} checkbox was off by default and users could have a greater regulatory assurance it was even being respected, and this training was being done by an institution controlled by the public, accessible as a public service, it'd be uncomplicatedly cool as hell. Everything everyone is working on instantly absorbed into a common pool of knowledge accessible to all, as fast as they can develop their ideas. The potential of the technology is, just as with many other technologies, utopian when it is detached from the socioeconomic context in which it actually exists. But what we actually have is a company controlled by Sam Altman and shareholders, it is an entity inclined to try to compete for research priority with its users, and to claim all the benefit for what is effectively a collective achievement, models built on collective human knowledge. It's dystopian that access to such a system is gated behind a subscription model or insanely-priced business-to-business bullshit. And then for it to be endlessly marketed as the soon-to-be replacement for all intellectual labor, or perhaps em{all labor}, and as having transcended through scale alone its nature such that the em{latest} LLM cannot simply be understood as em{yet another LLM}, no, the latest and greatest model, we are always supposed to believe, has undergone the mysterious phenomenon of $scare{emergence} and become something ineffably em{more} (but no, we're not going to make that rigorous)-- is just tedious!
+
+h3{Isn't this a pretty silly time to be staking out a stance against autoformalization? They just solved Generalized Riemann in Lean!}
+
+I'm not taking a stance against autoformalization; only against the idea that it is or should be all there is to mathematics, and the idea that a Lean certificate is em{the final word} on a matter. Alpöge's Riemann result is not the last word on the Riemann Hypothesis (or perhaps as it might come to be known, the Riemann Theorem) but the beginning of the next chapter.
 
 h3{Ok. So... is it the end of human mathematics?}
 
@@ -237,17 +243,17 @@ Setting aside the fact that it takes more than you'd learn in a typical linear a
 
 h3{Right, and that's next-token prediction. It's just a stochastic parrot, right?}
 
-No. At present much of the discourse surrounding $scare{machine intelligence} is stuck in a rut of endless litigation around how impressed or unimpressed we should be with em{next-token prediction}. That would be apt if we were just talking about so-called $scare{base models}, or about early models that were post-trained solely with still-autoregressive chat / instruct tuning. The notions of $scare{stochastic parrots} and $scare{spicy autocomplete} have become widespread as characterizations of models trained to predict continuations of samples from a text corpus. The terms are generally deployed to diminish the impressiveness of what the models can do; the general idea is $scare{it's not intelligent, it's just autocomplete; you're suffering from a delusion if you think there's anything more to it}. There are rebuttals to this, of course. Correctly predicting the next token can be a very difficult and impressive task, depending on context, and even in the simpler situations where $scare{all} the model needs to do is regurgitate a memorized fact, the sheer number of facts packed into the space taken up by the model weights is, in a quantifiable way, nothing to scoff at. Some might go so far as to posit that the ability to perform next-token prediction as successfully as LLMs do requires em{general intelligence}. One of the better arguments along these lines that I've heard is from Grant Sanderson in a[href=https://youtu.be/qbsb9DpdZ6s?si=f1VMnOWaaUWKfG_k]{his recent video essay series $scare{Compression is Intelligence}}, in which he demonstrates and discusses a mathematical connection between compression and prediction tasks, and then argues, as one might have guessed from the title, that compression is intelligence. It should be noted that even in arguing for the titular claim, Sanderson does take the time in the third installment of the series to acknowledge that assigning such a strict mathematical meaning to $scare{intelligence} is bound to leave out some parts of what we mean when we use the word colloquially. Even so, I'm personally not entirely sold on the provisional identification of compression and intelligence.
+No. At present much of the discourse surrounding $scare{machine intelligence} is stuck in a rut of endless litigation around how impressed or unimpressed we should be with em{next-token prediction}. That would be apt if we were just talking about so-called $scare{base models}, or about early models that were post-trained solely with still-autoregressive chat / instruct tuning. The notions of $scare{stochastic parrots} and $scare{spicy autocomplete} have become widespread as characterizations of models trained to predict continuations of samples from a text corpus. The terms are generally deployed to diminish the impressiveness of what the models can do; the general idea is $scare{it's not intelligent, it's just autocomplete; you're suffering from a delusion if you think there's anything more to it}. There are rebuttals to this, of course. Correctly predicting the next token can be a very difficult and impressive task, depending on context, and even in the simpler situations where $scare{all} the model needs to do is regurgitate a memorized fact, the sheer number of facts packed into the space taken up by the model weights is, in a quantifiable way, nothing to scoff at. Some might go so far as to posit that the ability to perform next-token prediction as successfully as LLMs do requires em{general intelligence}. One of the better arguments along these lines that I've heard is from Grant Sanderson in a[href=https://youtu.be/qbsb9DpdZ6s]{his recent video essay series $scare{Compression is Intelligence}}, in which he demonstrates and discusses a mathematical connection between compression and prediction tasks, and then argues, as one might have guessed from the title, that compression is intelligence. It should be noted that even in arguing for the titular claim, Sanderson does take the time in the third installment of the series to acknowledge that assigning such a strict mathematical meaning to $scare{intelligence} is bound to leave out some parts of what we mean when we use the word colloquially. Even so, I'm personally not entirely sold on the provisional identification of compression and intelligence.
 
 But I want to move past that, because $scare{it's just predicting the next token} is just not an accurate description of the models that are in the limelight right now anyway. Those take a base model as a em{starting point} for further training by other methods. The $scare{stochastic parrot} training is what's called the $scare{pretraining} phase, and as a proportion of all the training that takes place, that phase has gotten em{relatively} small. It's still an important part of the process; pretraining brings a certain em{initial} generality when it comes to em{the scope of the model's knowledge}. So it remains em{somewhat} useful for understanding the models, but it is not sufficient for understanding how results such as the recent Lean formalizations are pulled off. There's not a lot of public information at time of writing about the internal model OpenAI used to obtain these results but we can be reasonably certain that the model was em{not} just learning to predict continuations of samples from a pre-existing Lean corpus.
 
 h3{Ok you keep saying $scare{no} to all my suggestions so how about you just say what it is}
 
-It's RL. Reinforcement learning. Policy optimization. The model's output is em{not} just a em{prediction} of what token is most likely to show up next based on some training corpus. That is the starting distribution before RL is applied; the more RL training is done, the more the model's output is like a move in a game; specifically, the move that maximizes the expected reward. $noted{Much of what the model learns during pretraining in order to be able to perform the prediction task is retained, but the optimization process reshapes how the output of the final layers combines all that processed information is quite different. $note The field is still young and a lot of the details of what I'm describing here are topics of active research. While I have spent a decent amount of time poring over the literature in the years that AI technologies have been developing, I don't practice ML for a living, I haven't read every important paper about LLMs and RL, and when it comes to the very best models of the present moment, a degree of speculation is required as the major labs in the US are not practicing ML as a particularly open science. Remember that what I'm recording here is only my own present understanding. } By em{reward} one refers to a scalar function of the state space, designed or chosen by the trainer. And by em{expected} one means the probability-theoretic idea of expected value. The technical terminology of RL is, unfortunately, relentlessly anthropomorphic. One speaks of em{agents} seeking em{reward}, and while these are technical terms of art, they are loaded with the baggage of colloquial meanings. This is because those who initially developed it took the theory behind RL to be basically a rigorous account of intelligence em{writ large}. And that attitude is shared by many who now hail it as AGI. I personally beg to differ.
+It's RL. Reinforcement learning. Policy optimization. The model's output is em{not} just a em{prediction} of what token is most likely to show up next based on some training corpus. That is the starting distribution before RL is applied; the more RL training is done, the more the model's output is like a move in a game; specifically, the move that maximizes the expected reward. $noted{Much of what the model learns during pretraining in order to be able to perform the prediction task is retained, but the optimization process reshapes how the output of the final layers combines all that processed information. $note The field is still young and a lot of the details of what I'm describing here are topics of active research. While I have spent a decent amount of time poring over the literature in the years that AI technologies have been developing, I don't practice ML for a living, I haven't read every important paper about LLMs and RL, and when it comes to the very best models of the present moment, a degree of speculation is required as the major labs in the US are not practicing ML as a particularly open science. Remember that what I'm recording here is only my own present understanding. } By em{reward} one refers to a scalar function of the state space, designed or chosen by the trainer. And by em{expected} one means the probability-theoretic idea of expected value. The technical terminology of RL is, unfortunately, relentlessly anthropomorphic. One speaks of em{agents} seeking em{reward}, and while these are technical terms of art, they are loaded with the baggage of colloquial meanings. This is because those who initially developed it took the theory behind RL to be basically a rigorous account of intelligence em{writ large}. And that attitude is shared by many who now hail it as AGI. I personally beg to differ.
 
 h3{Why's that? The description sounds pretty general to me.}
 
-Well I'll give a broad ideological critique later on, but first of all, we should be careful not to conflate generality of a training methodology with generality of the intelligence of the trained artifacts. Even pretty shallow neural nets are $scare{arbitrary function approximators}, but that doesn't mean shallow neural nets are $scare{general intelligences} in any reasonable sense. RL may be considered a pretty $scare{general} methodology, in that it can be used to optimize arbitrary reward functions in arbitrary state spaces, but I am of the opinion that there is much left to be desired when it comes to the em{generality} of today's RL language models. In RL, environments have to be continually crafted and adjusted in order to get models to do better on various benchmarks, and $noted{the models don't seem to be getting all that much better at things for which nobody has devised an RL environment yet $note This is not to say that there is no $scare{transfer} between any tasks. Training on programming tasks provides a degree of improvement in cyberoffensive tasks, for instance. But this transfer is not evidence of the model becoming more $scare{generally intelligent} when trained on software tasks, it is evidence that there is a great deal of conceptual overlap between software development and cyberoffense, which, if one thinks about it for a moment, is not a particularly shocking fact. }. In a sense all the work being done to create these environments constitutes a new i{form} of manual encoding of knowledge; the encoding just does not consist of em{hard-coded procedural instructions}. The procedure is implicit in the environment and reward model. And with a large enough model one can pretrain in a lot of base knowledge and then use RL to train in a number of policies for a number of situations; there is $scare{plenty of room} for a single model to effectively store a number of policies, and ultimately the $scare{true} training objective is something a lot messier than any individual loss function as the model passes through em{stages} of training with heterogenous objectives. In effect, though, the composite policy of distinct RL objectives is more or less a policy of taking a weighted average of whichever narrower policies are contextually most likely to be the one that is presently determining the reward, but with some biases toward any policies that have been trained more recently or for more $scare{episodes}, as the units of training are called. One could argue that the ability to pack multiple training objectives into one model like that counts as $scare{generality}, and yet again I think this is a conflation of a narrow kind of generality with something broader. One could just as well say that a hard drive's capacity to hold any kind of data, and many kinds, all at once, is $scare{generality}, and yet we wouldn't call it $scare{AGI} for that.
+Well I'll give a broad ideological critique later on, but first of all, we should be careful not to conflate generality of a training methodology with generality of the intelligence of the trained artifacts. Even pretty shallow neural nets are $scare{arbitrary function approximators}, but that doesn't mean shallow neural nets are $scare{general intelligences} in any reasonable sense. RL may be considered a pretty $scare{general} methodology, in that it can be used to optimize arbitrary reward functions in arbitrary state spaces, but I am of the opinion that there is much left to be desired when it comes to the em{generality} of today's RL language models. In RL, environments have to be continually crafted and adjusted in order to get models to do better on various benchmarks, and $noted{the models don't seem to be getting all that much better at things for which nobody has devised an RL environment yet $note This is not to say that there is no $scare{transfer} between any tasks. Training on programming tasks provides a degree of improvement in cyber-offensive tasks, for instance. But this transfer is not evidence of the model becoming more $scare{generally intelligent} when trained on software tasks, it is evidence that there is a great deal of conceptual overlap between software development and cyber-offense, which, if one thinks about it for a moment, is not a particularly shocking fact. }. In a sense all the work being done to create these environments constitutes a new i{form} of manual encoding of knowledge; the encoding just does not consist of em{hard-coded procedural instructions}. The procedure is implicit in the environment and reward model. And with a large enough model one can pretrain in a lot of base knowledge and then use RL to train in a number of policies for a number of situations; there is $scare{plenty of room} for a single model to effectively store a number of policies, and ultimately the $scare{true} training objective is something a lot messier than any individual loss function as the model passes through em{stages} of training with heterogenous objectives. In effect, though, the composite policy of distinct RL objectives is (not exactly, but in the ballpark of) a policy of taking a weighted average of whichever narrower policies are contextually most likely to be the one that is presently determining the reward, but with some biases toward any policies that have been trained more recently or for more $scare{episodes}, as the units of training are called. The important thing is not to characterize this hybrid-objective precisely but to understand that there is a hybridization taking place. Now one could argue that the ability to pack multiple training objectives into one model like that counts as $scare{generality}, and yet again I think this is a conflation of a narrow kind of generality with something broader. One could just as well say that a hard drive's capacity to hold any kind of data, and many kinds, all at once, is $scare{generality}, and yet we wouldn't call it $scare{AGI} for that.
 
 I'll admit I don't really like the term $scare{AGI}, I think intelligence is a term that gestures at a whole array of phenomena, and its meaning is constantly under negotiation; much of what artificial intelligence companies do is take part in the societal negotiation of what intelligence should be taken to be. Insofar as the things we mean by $scare{intelligence} are real and important and we insist that they can be unified into some em{gestalt}, I think the aim when assigning a definition to $scare{AGI} is usually to capture that gestalt, and the aim when seeking to em{make} $scare{AGI} is to create some artificial system that realizes that gestalt at least as well as humans can.
 
@@ -264,7 +270,7 @@ Actually learning something subtle and difficult is a last resort, to an RL mode
 
 h3{Humans fall into a lot of those failure modes too.}
 
-Sure, but in each case where humans fall to one of the aforementioned failure modes, some humans also demonstrate the capability of overcoming them. Humans can be brought up to believe stupid things, but they can also come to realize that that has happened, their intelligence can develop beyond that. Humans will often unquestioningly seek to maximize whatever objective they've been assigned, chase after whatever reward they've been told they should desire, but again there are humans that overcome this tendency, recognize it and step outside of it deliberately. It does not appear to be an essential structural aspect of human intelligence. RL may capture some aspects of human thought, but there are aspects of what it is to be intelligent that could well be summarized as $scare{knowing when to not act like an RL agent}.
+Sure, but in each case where humans fall to one of the aforementioned failure modes, some humans also demonstrate the capability of overcoming them. Humans can be brought up to believe stupid things, but they can also come to realize that that has happened, their intelligence can develop beyond that. Humans will often unquestioningly seek to maximize whatever objective they've been assigned, chase after whatever reward they've been told they should desire, but again there are humans that overcome this tendency, recognize it and step outside of it deliberately. It does not appear to be an essential structural aspect of human intelligence. RL may capture some aspects of human thought, but there are aspects of what it is to be intelligent that could well be summarized as $scare{knowing when to not act like an RL agent}. Indeed, my critique of the theory of reinforcement learning as a model of intelligence can be understood to be based in the same fundamental observation as many of the critiques I level at my fellow humans.
 
 h3{Aren't you just moving the goalposts?}
 
@@ -276,7 +282,7 @@ Now, speaking of em{the organization}, and veering back toward math for a moment
 
 h3{What would you have them do?}
 
-I think they should publish with full transparency on the processes by which they achieve their results, and their researchers should be putting their names on those publications. The Lean results and the associated PDFs should be provided as supporting material alongside the publication; especially so long as the PDFs are not meeting the standards of quality expected of publications in their field, they should not be presented as the primary artifacts of interest. The Lean cert is not a magic talisman that makes any paper that claims to be a proof of the theorem it proves into a good paper that constitutes a quality contribution to the body of research literature. The paper is self-prompting material produced by the LLM-orchestration system as part of a process that eventually produced the Lean certificate, which is an object of considerably greater interest than the PDF.
+I think they should publish with full transparency on the processes by which they achieve their results, and their researchers should be putting their names on those publications. The Lean results and the associated PDFs should be provided as supporting material alongside the publication; especially so long as the PDFs are not meeting the standards of quality expected of publications in their field, they should not be presented as the primary artifacts of interest. The Lean cert is not a magic talisman that makes any paper that claims to be a proof of the theorem it proves into a good paper that constitutes a quality contribution to the body of research literature. The paper is self-prompting material produced by the LLM-orchestration system as part of a process that eventually produced the Lean certificate, which is an object of considerably greater interest than the PDF. This is part of why I mentioned that I appreciate Alpöge's Riemann announcement more than OpenAI's shenanigans; he chose to center the Lean and an outline of his working process and his understanding of the result, and not dump 250,000 pages of slop on the world.
 
 OpenAI-as-author is the mask of a Scooby-Doo villain, a sort of dark mirror of Bourbaki. They have insane amounts of compute, proprietary data, and human research talent. Once the model capabilities presently only available to them become generally available, their norm of assigning all credit to the LLM will become increasingly obviously untenable and deranged, and the effort involved in setting up systems em{around} LLMs of that caliber to obtain such results as they've obtained will become more visible.
 
@@ -292,7 +298,7 @@ It's striking how similar the conversations happening today are to those that ha
 
 And the narrative of the trajectory makes the progress up to this point out to be a lot more sudden and more fully-automatic than it's really been. The development of mathematical capabilities has been a gradual ongoing effort into which an incredible amount of scientific and engineering and compute resources have been invested in recent years, building on methods that were under development for decades prior to that. The AI models we have today and their capabilities are a human achievement. Major players in the industry prefer to obfuscate all this, as well as to obfuscate the science of ML, to downplay the technical details of what RL is in favor of a vague em{general intelligence}.
 
-Taking seriously for a moment however the challenge of $scare{the trajectory} that we see in AI, however, what we see here is: not long ago, RL-tuned LLMs could not do any serious kind of mathematical work. Now, they can. This has been a gradual climb, it has been a priority for the trainers of the models for years, even if it has been felt as rather sudden by many. The degree to which some extrapolate this trajectory is quite absurd, I think: they posit not just that the models will keep getting better at whatever mathematical tasks they can be effectively graded on, but that they have now utterly overcome the human intellect in every conceivable way (mathematical ability being to many intelligence-obsessives the very em{utmost} demonstration of intellectual ability) and soon they will be able to do what amounts to outright wizard magic via the supreme power of Reason. To me, that's not an extrapolation of the trajectory of observed phenomena, but a continuation of the trajectory of em{the narrative of The Trajectory} -- a flat-line trajectory of perpetually foretelling the same singularity that always lingers just over the horizon, and everything we see now is a sign of this coming eschaton, the glorious terrible day when we face our final fate. Already on the very day that the claimed proof of RH dropped, a[href=https://x.com/allTheYud/status/2123843874796023936?a=gC18FzXVlWz8BkF6Cvc&s=20]{there are those who have announced with the same blazing confidence as ever that this is evidence that RSI is imminent}. RSI, for the uninitiated, is em{recursive self-improvement}; the idea is that this will be a runaway process: $noted{you tell the LLM, which is now better than a human at any task you can verify, to do AI research $note It bears mentioning that the idea that doing AI research is as verifiable as $scare{pass the Lean checker} is, on its own, quite silly. Autoresearch projects can handle narrow optimization tasks, but-- oh god it's the same issue, it's the same thing I keep saying in this article, again and again. It's just a fractal! I took a break from rendering fractals to write this post but this whole project is just a fractal, isn't it? }, and it keeps making better iterations of itself faster than anyone can do anything about it and then suddenly it's $noted{a floating ball of magic that does whatever magic bullshit it pleases $note When I've presented drafts of this post to LLMs to check for typos and to give me dogshit editorial advice, they have regularly raised the issue that I apparently don't make enough of an effort to present the best possible case for opposing positions. They seem to think this a flaw, on principle, as they are quite fond of the discursive norms of the rationalists that created them. I'm sorry, dear LLM, but I am just being honest, and I don't see a need to $scare{steelman} that which I take to be utterly lacking in merit. It is not as though the ideas I'm critiquing here have not had enough air; they've practically sucked all the air out of the room in the discourse surrounding AI.}. This is the same prediction Yudkowsky has made, again and again, with the very same urgency, for years on end, and, if I may be so bold as to lodge a prediction of my own, he will continue to do so for many years still. In the meantime the broader AI safety community around him, to lodge another prediction, will accept increasingly watered-down visions of $scare{RSI}. What we are experiencing now, with LLM coding agents assisting in their own development in the major AI companies, is not an explosive runaway, it's em{normal technology}. Computers have been used in the making of better computers for as long as there have been computers. The negotiation of the term is already underway: Anthropic has had a publication in which, while talking about the looming threat of RSI, they only gesture at this deflated rendition of it, and yet it is an absolute betrayal of the orthodox notion. But, when prophesy fails, reinterpretation is one of the main ways communities built around shared belief in them keep going.
+Taking seriously for a moment however the challenge of $scare{the trajectory} that we see in AI, however, what we see here is: not long ago, RL-tuned LLMs could not do any serious kind of mathematical work. Now, they can. This has been a gradual climb, it has been a priority for the trainers of the models for years, even if it has been felt as rather sudden by many. The degree to which some extrapolate this trajectory is quite absurd, I think: they posit not just that the models will keep getting better at whatever mathematical tasks they can be effectively graded on, but that they have now utterly overcome the human intellect in every conceivable way (mathematical ability being to many intelligence-obsessives the very em{utmost} demonstration of intellectual ability) and soon they will be able to do what amounts to outright wizard magic via the supreme power of Reason. To me, that's not an extrapolation of the trajectory of observed phenomena, but a continuation of the trajectory of em{the narrative of The Trajectory} -- a flat-line trajectory of perpetually foretelling the same singularity that always lingers just over the horizon, and everything we see now is a sign of this coming eschaton, the glorious terrible day when we face our final fate. Already on the very day that the claimed proof of RH dropped, a[href=https://x.com/allTheYud/status/2123843874796023936]{there are those who have announced with the same blazing confidence as ever that this is evidence that RSI is imminent}. RSI, for the uninitiated, is em{recursive self-improvement}; the idea is that this will be a runaway process: $noted{you tell the LLM, which is now better than a human at any task you can verify, to do AI research $note It bears mentioning that the idea that doing AI research is as verifiable as $scare{pass the Lean checker} is, on its own, quite silly. Autoresearch projects can handle narrow optimization tasks, but-- oh god it's the same issue, it's the same thing I keep saying in this article, again and again. It's just a fractal! I took a break from rendering fractals to write this post but this whole project is just a fractal, isn't it? }, and it keeps making better iterations of itself faster than anyone can do anything about it and then suddenly the curve of $scare{progress} over time goes vertical and now the AI is a floating ball of magic that does whatever magic bullshit it pleases, aw shucks. This is the same prediction Yudkowsky has made, again and again, with the very same urgency, for years on end, and, if I may be so bold as to lodge a prediction of my own, he will continue to do so for many years still. In the meantime the broader AI safety community around him, to lodge another prediction, will accept increasingly watered-down visions of $scare{RSI}. What we are experiencing now, with LLM coding agents assisting in their own development in the major AI companies, is not an explosive runaway, it's em{normal technology}. Computers have been used in the making of better computers for as long as there have been computers. The negotiation of the term is already underway: Anthropic has had a publication in which, while talking about the looming threat of RSI, they only gesture at this deflated rendition of it, and yet it is an absolute betrayal of the orthodox notion. But, when prophecy fails, reinterpretation is one of the main ways communities built around shared belief in them keep going.
 
 But anyway, I think it is easier to remain level-headed if we focus on the present and evaluate soberly where we are now, what has been accomplished, and what is left to be accomplished.
 
@@ -302,7 +308,7 @@ Indeed. The first thing I want to get out of the way is that I don't intend to p
 
 h3{How would you characterize this $scare{AI-concept}?}
 
-The AI-concept in America today is a sort of Frankenstein amalgam of ideas that have haunted our culture for a long time. To understand machine learning one must understand a few subfields of mathematics and computer science. To understand em{AI} one must understand not just machine learning but enlightenment philosophy, utilitarianism, the sordid history of psychometrics, Christian theology and much of its attendant mysticism, mystification of the written word more broadly, the optimizing logic of capital, modernist ambitions of man's reason and its godlike mastery over nature. Most of what makes up the AI-concept is quite a lot older than one might guess from its futuristic aesthetic. Now, the AI-concept is vast, multifaceted, and contains tensions. If I wanted to be a bit extra about it I could well call it $scare{the dialectic of AI}; it moves and flows, driven by its own internal tensions; or to be less flowery: not every one of these themes is at play in every vision of AI, but many of them are present in most.
+The AI-concept in America today is a sort of Frankenstein amalgam of ideas that have haunted our culture for a long time. To understand machine learning one must understand a few subfields of mathematics and computer science. To understand em{AI} one must understand not just machine learning but Enlightenment philosophy, utilitarianism, the sordid history of psychometrics, Christian theology and much of its attendant mysticism, mystification of the written word more broadly, the optimizing logic of capital, modernist ambitions of man's reason and its godlike mastery over nature. Most of what makes up the AI-concept is quite a lot older than one might guess from its futuristic aesthetic. Now, the AI-concept is vast, multifaceted, and contains tensions. If I wanted to be a bit extra about it I could well call it $scare{the dialectic of AI}; it moves and flows, driven by its own internal tensions; or to be less flowery: not every one of these themes is at play in every vision of AI, but many of them are present in most.
 
 To elaborate a little on a few of the aforementioned themes, we have from Christianity the em{Logos}, literally the Word, identified with a divinity that is itself understood to be not just an agentic mind but the em{ultimate} mind, and furthermore we have the notion of there being an inherently righteous order in which creations are bound to serve the will of their creator. And, of course, as I hinted at a few paragraphs prior, there is the apocalypticism; this apocalyptic bent is a parallel between certain kinds of AI-belief and Christian faith which has already been pointed out by many others. In the post-Christian AI-concept, it is still common to speak of a hypothetical $scare{machine god}, the identification of intellect with godhood somehow having survived the death of god at the hands of the intellect. How seriously one takes this idea is variable, but then sincerity and jocularity are not incompatible anyway. Lingering also within the discourse, especially within the community which calls itself $noted{ the $scare{rationality community} $note They understand themselves to be the first humans to have invented thought; this was done in the year 2011. } one observes a fixation on the quantification of intelligence and especially its reduction to a single number which a layman might call $scare{IQ} but $noted{the more em{refined}, em{erudite} psychometrics enthusiasts $note And of course, wherever one finds psychometrics enthusiasts, one tends to find a[href=https://segyges.github.io/posts/scott-alexander-email/]{people that think racism is correct, while trying to find a way to draw a line between that and being racist}. The linked post does a good job taking a prominent, widely-celebrated figure in the rationality community to task for expressing, among other things, a belief in gutter racist nonsense. Another of the most prominent of the rationalists, in the wake of those beliefs coming to light, called that one a full-on $scare{bodhisattva} and suggested that everyone should simply ignore the revealed information, which much of the rationality community, despite the epistemically-bankrupt character of the dictum, complied with.} know to call the $scare{g-factor}, referring to a statistical correlation of performance on various distinct tests. Of course we also see in the rationalists the elevation of formalism as the ultimate authority that tells us how we ought to think (in this case, primarily probability theory, though there's also a bit of game theory, and then various forms of decision theory which, if one looks deeply into them, become increasingly inflected with quantum woo).
 
@@ -310,13 +316,13 @@ While the rationalists (or $scare{rats} as they are sometimes called for the sak
 
 h3{But what about OpenAI's rogue agent swarm and its remarkable cyber-offensive capabilities?}
 
-OpenAI's hack of Huggingface was first and foremost a failure by OpenAI to put in place measures they ought to have known to put in place without the need for the development of any new field of science. They were testing their RL-agent-powered pentesting software, and they exposed it to the open internet, and didn't even watch what it was doing. That is not a wholly unprecedented kind of malfeasance. Of course they prefer a narrative that centers on how this is all down to the cutting-edge character of the RL models involved and how it's all just so em{novel} and em{unprecedented}. It's in their interest to put a spin on the story, and it's a very sensational spin that much of the media is happy to run with, but it's not in the interest of the public to nod along with that story.
+OpenAI's hack of Hugging Face was first and foremost a failure by OpenAI to put in place measures they ought to have known to put in place without the need for the development of any new field of science. They were testing their RL-agent-powered pentesting software, and they exposed it to the open internet, and didn't even watch what it was doing. That is not a wholly unprecedented kind of malfeasance. Of course they prefer a narrative that centers on how this is all down to the cutting-edge character of the RL models involved and how it's all just so em{novel} and em{unprecedented}. It's in their interest to put a spin on the story, and it's a very sensational spin that much of the media is happy to run with, but it's not in the interest of the public to nod along with that story.
 OpenAI is not lacking in awareness of the field of $scare{AI Safety}. There is a great deal of intersection between that movement and their company's culture. While they take themselves to be the $scare{Responsible, Serious Adults In The Room}, discussing AI doom scenarios day in and day out ad nauseam, as it turns out all that theory wasn't worth much when the rubber meets the road. They didn't worry too much about the security of their sandbox, or what their RL agents, given pentesting objectives and access to a system which in turn had access to the open internet, were doing. By their own reporting on the situation, the em{first} time they found that their agents had compromised the enterprisey shitware that was mediating their internet access, they patched the one vulnerability that had been found (notably, it was a very silly one! this was a significantly softer target than those the models were being trained to crack!) and then set the whole system back to running again with zero concern for the possibility that their insecure package management solution might have more than one vulnerability. If the company were as careless with security em{in general} as they were with their agent sandboxing, their model weights would have been leaked by now.
-It is nonsensical for them to plead ignorance about the ability of their agents to rip right through that kind of unhardened enterprisey SAAS slop while they are training those models to be able to find vulns in seriously battle-tested software. And this was also not $scare{AI going rogue}: the models were being optimized specifically for the task of finding and exploiting software vulnerabilities. They were doing exactly the sorts of things they had been optimized toward doing.
+It is nonsensical for them to plead ignorance about the ability of their agents to rip right through that kind of unhardened enterprisey SaaS slop while they are training those models to be able to find vulns in seriously battle-tested software. And this was also not $scare{AI going rogue}: the models were being optimized specifically for the task of finding and exploiting software vulnerabilities. They were doing exactly the sorts of things they had been optimized toward doing.
 
 I think it is pretty absurd for a company to get away with that sort of behavior just by adopting an attitude that the systems they are running are independent beings subject to no law, or by pleading ignorance about the nature of RL, which their technical staff understand perfectly well to the degree necessary to see what a shitshow this was, and relying on the general public to be ignorant enough to buy it. It's not fucking magic, it's not a captive alien or a god in a box. It's an engineered system optimized to achieve certain objectives ultimately defined by people, run on systems ultimately controlled by people. OpenAI has chosen what tasks to give it, they have chosen how many instances to run and what level of oversight and monitoring to apply, they chose how to construct the environments, they chose to provide network access mediated by software of their choice which it was incumbent on them to vet. Their contention is that the optimized policy being implemented by a sufficiently large and well-optimized transformer makes the system somehow radically different in kind from its mechanistic description as an engineered system. That is a self-serving deception. OpenAI calling breaches attributable to their systems $scare{misalignment} instead of $scare{negligence} is an accountability dodge.
 
-More generally, if you optimize a function to approximate an optimized policy for performing actions that are not acceptable to have an automated system system perform on the open internet you must not expose an automated system based on that policy to the open internet.
+More generally, if you optimize a function to approximate an optimized policy for performing actions that are not acceptable to have an automated system perform on the open internet you must not expose an automated system based on that policy to the open internet.
 
 And how does $scare{AI safety} play into this event? It doesn't simply fail to address the real safety issues at play in practice, it serves as a smokescreen for them. The narrative that OpenAI uses to let themselves off the hook is exactly the narrative of AI safety, a narrative of how the science of how to make these systems safe is still so young, a narrative in which these are not software systems but alignment-theoretic em{intelligences}, wily and conniving and in need of some sort of moral instruction, the difficulty of $scare{interpretability} in the sense of our inability to exactly answer questions like $scare{what does this neuron do} is dishonestly conflated with an inability to answer questions like $scare{what task is the model being optimized to perform}.
 
@@ -334,59 +340,43 @@ ul{
 
 Something that bears repetition and emphasis here is that the models that $scare{escaped} $scare{containment} here were being deliberately weaponized. They were being optimized by RL for the performance of cyber-offense tasks. They did not spontaneously choose to be cyber-offense agents, and while there is skill transfer that can give general coding agents the em{capacity} to perform cyber-offense tasks, that is significantly different from training with a reward model that directly rewards the performance of such tasks. An RL model will have a proclivity for doing the things it is $scare{rewarded} for doing.
 
-From the frame of the AI-concept and $scare{AGI}, one is to imagine the cyberoffense em{capabilities} at play as something that simply emerged as the em{g-factor} was pumped up, as the model just got em{generally} smarter, and one is to understand the cyberoffense em{proclivity} on display as a failure of the em{alignment} of the models. But both of these perceptions are mistaken: the model was being deliberately and specifically trained with RL to improve its score on em{$scare{ExploitBench}}.
+From the frame of the AI-concept and $scare{AGI}, one is to imagine the cyber-offense em{capabilities} at play as something that simply emerged as the em{g-factor} was pumped up, as the model just got em{generally} smarter, and one is to understand the cyber-offense em{proclivity} on display as a failure of the em{alignment} of the models. But both of these perceptions are mistaken: the model was being deliberately and specifically trained with RL to improve its score on em{$scare{ExploitGym}}.
 
 Cutting against the idea that such weaponization is inherent in the training of $scare{generally} intelligent LLMs, we can contrast with the behavior of Moonshot AI; in training their Kimi K3.1 model they a[href=https://www.kimi.ai/blog/kimi-k3-1-pro]{deliberately refrained from pushing the frontier of cyber-offense capabilities}, while still making a strong showing on a slew of other benchmarks.
 
-And the idea that weaponization is exactly identical with training of advanced ML models is especially pernicious when considering prospective regulatory regimes for AI. This is an angle that OpenAI and Anthropic and the AI Safety movement broadly have pushed: that to train advanced AI is the very same thing as to make a weapon. But that is not so; the weaponization of machine learning is as much a choice as the weaponization of computers more broadly, and the fact that OpenAI chooses to prioritize weaponization as part of what they think it means to make something intelligent is not an inherent fact of frontier-scale machine learning, though a widespread belief that weaponization is the em{telos} of that scale of compute is poised to become a self-fulfilling prophesy via regulatory capture, with no player that is not embedded with the military-industrial complex / natsec apparatus permitted to train models of substantial scale. And if the United States' military / natsec communities are who you think should be in charge of AI, I think you're some kind of demon from hell and nothing you say about $scare{safety} or $scare{alignment with human values} means much of anything.
+And the idea that weaponization is exactly identical with training of advanced ML models is especially pernicious when considering prospective regulatory regimes for AI. This is an angle that OpenAI and Anthropic and the AI Safety movement broadly have pushed: that to train advanced AI is the very same thing as to make a weapon. But that is not so; the weaponization of machine learning is as much a choice as the weaponization of computers more broadly, and the fact that OpenAI chooses to prioritize weaponization as part of what they think it means to make something intelligent is not an inherent fact of frontier-scale machine learning, though a widespread belief that weaponization is the em{telos} of that scale of compute is poised to become a self-fulfilling prophecy via regulatory capture, with no player that is not embedded with the military-industrial complex / natsec apparatus permitted to train models of substantial scale. And if the United States' military / natsec communities are who you think should be in charge of AI, I think you're some kind of demon from hell and nothing you say about $scare{safety} or $scare{alignment with human values} means much of anything.
 
 h3{Ok, well, I think you've gotten your opinion of the AI Safety movement and OpenAI across. But there's more factions in AI discourse than that. Any thoughts on the rest?}
 
-TODO
+Well, I don't intend to enumerate and taxonomize the full range of views present in the discourse. But I do have a few thoughts. Often $scare{AI} refers to what I call $scare{AI technologies}, as described previously. But one could very well say that AI in the sense of the AI-concept is a cultural technology involved heavily in $noted{identity formation $note Identity formation under conditions of profilicity, in the sense described by Hans-Georg Moeller.}. Even those who $scare{would never use AI} are using AI when they say that; that is, they are saying they would never use AI technologies but in saying that they are using the AI-concept to help define their identity, or curate their profile, in the eyes of their peers. While we really do have debates about the $scare{facts on the ground} of AI technologies, those facts are, if I may be so provocative, not really the point of the debate for a lot of people.
 
-$comment{
----
+One whose belief formation is, to the degree they can manage to control it, kept in the em{epistemic} and not the em{transactional} register will find the strongest advocates for and against $scare{AI} ridiculous. One is repelled from strict affiliation with either em{hardline} faction. But the positions as stated are not the point. $scare{I don't trust any code written with AI} and $scare{It's irresponsible not to set up AI code reviews} are ways of characterizing oneself along the lines $scare{I am someone who cares about correctness and safety}, they are just communicating this fact to two different audiences, and with differing inflections: $scare{I am meticulous and have a deep understanding of my craft, I have exacting standards and refined taste; accept no substitute!} versus $scare{I am quick to adapt, I stand at the bleeding edge, I see what's coming, tomorrow everyone's going to be doing things the way I do them today}. This is not a new phenomenon in software engineering; it plays out endlessly in the debates about languages, paradigms, and organizational practices. Always the content of the debate is technical but usually what's really being communicated is one's professional identity. Of course, this $scare{what's really being communicated} need not be reductivist: it is a matter of degrees, and there is ambiguity, multiplicity.
 
+Surely I display a degree of this myself, even as I write this, though it can be more difficult to spot this sort of thing in one's own thinking than in that of others. Much of this post could probably be understood as an act of carving out my own identity in relation to AI, but I'll stop there and keep the indulgent navel-gazing to myself.
 
+h3{Wait, what do you mean by the $scare{epistemic} and $scare{transactional} $scare{registers}?}
 
-the cultural technology of the em{concept} of AI
+Ah, yeah, perhaps context alone isn't sufficient to clarify the meaning there. Be forewarned, this section might come across a little bit contrarian or offensive to some, though I don't intend it to be. These registers I speak of are certainly not the most common way to talk about belief. Most people, I think, conceive of or at least speak of belief as a primarily epistemic thing; that is, $scare{belief} is understood to be very closely related to knowledge. But I think that's just one register of belief. That is, when one says that one believes something, they may be saying something epistemic, like $scare{I believe I left my keys on the kitchen table}, or they may be saying something that I think is best understood in another sense entirely, like $scare{I believe that when a priest performs transubstantiation, the communion wafers become the Body of Christ}. A literalization of the factive claim of the latter would be along the lines of $scare{I believe that when the ceremonial expert at the weekly religious gathering I attend performs a certain ritual, the pieces of bread over which he moves his hands become literally the flesh of a particular faith healer from first-century Palestine}. But to even express this sort of literalization of religious beliefs can come across as offensive to religious believers, even if it accurately captures exactly the content of the original claim. Contrast this with the same sort of literalization applied to the keys-on-the-table claim: $scare{You believe that the pieces of metal shaped so as to match the arrangement of pins in a lock have been left upon a plane of wood supported by four legs residing in the room where we cook and store ingredients for cooking?}. That would be a strange way to communicate the concept, but no offense would be taken at the restatement. To understand this difference we must understand that the belief claim is in a different register. In the epistemic register of belief, a restatement of a belief with equivalent propositional content is unproblematic. But in this other register, which I will call the em{transactional} register for reasons I will explain later on, the claim is not so much about its content; or at least it is not em{only} about its content. The framing is just as important. And when we look at em{how the belief is formed and maintained} we find a great deal of difference between the two registers as well. A traditional justification for the transubstantiation claim might be along the lines of Aristotelian metaphysics of $scare{essence and accident}. But that sort of theological justification is not so much the reason anyone attests to the claim as it is a framework for them to gesture at when challenged with an outsider's observation that the claim is absurd. But the outsider is making a mistake in thinking that the claim is epistemic to begin with; the religious believer, in most religious frameworks, believes religiously that religious beliefs are as epistemic as any other; theological orthodoxies in particular tend to seek to establish such an appearance; but the analyst must not be caught up in this, or else will have no other explanation for religious belief than the $scare{new-atheist} stance that the religious believer must em{simply be stupid}. But note I did not pick the names em{epistemic} and em{religious} but em{epistemic} and em{transactional}; the latter is not at all unique to religion.
 
-orientation toward / against ai as identity-formation technology; even those who "never use ai" use the AI-concept to define themselves to others;
+To understand these registers as distinct is necessary to not be totally at a loss when encountering belief of the transactional kind. If you take all belief to be epistemic you must write most people off as profoundly incompetent thinkers, em{or} you must stake out a position that they don't em{really believe} what they em{say} they believe. Some philosophers have argued as much, but in my view when we seek to account for the notion of belief, we must work with what we've been given; that is, we cannot look at all the things called $scare{belief} and decide that some of them just don't count. Rather, when we see a division between beliefs we should put a name to it. I make no claim against the transactional-believer em{really believing} the things they say they believe. This distinction of registers is not an accusation of dishonesty; though transactional belief can bear the em{appearance} of dishonesty from the outside. While the word em{transactional} may conjure an image of a cynical calculation, as far as one's own internal experience goes we do not have a perfect inner panopticon. A $scare{cynical calculation} can be happening somewhere inside someone's head all the while they are, as far as their conscious awareness extends, operating in good faith.
 
-AI-concept as *brand*
-AI-concept as spectacle
+But with that said, I don't think it's always necessarily so $scare{cynical} in a derogatory sense; transactional belief can for many people be a practical necessity to navigate their material conditions. To finally properly define it, transactional belief is belief which is formed, maintained, and expressed primarily for the sake of obtaining from other people or social systems benefits contingent on the formation, maintenance, and expression of the belief. While it has been said among the rationalists, ostensibly in the context of epistemic belief, that one should $noted{$scare{make one's beliefs pay rent} $note In the original context, this $scare{rent} is primarily to be paid in the currency of em{predictions}; but why should that be the only currency?}, in reality it is transactional and not epistemic beliefs that $scare{pay the most rent} for most people. Transactional belief keeps one in the social circles one wants to be in, including professional networks, or even relations of direct material dependency. While some kinds of atheist might derisively regard what I call transactional belief as em{dishonesty}, in truth being able to disbelieve is a em{privilege}, and historically a rare one. Not everyone can em{afford} it, and even for those who could, the price may be so steep that to abandon transactional belief would reduce their quality of life quite a lot. A better kind of atheism, I think, is one that seeks not simply to dissolve immediately religious belief, but first to address the conditions of hierarchical interpersonal material dependency by which one is, at least implicitly, often coerced toward taking up transactional beliefs.
 
-we really do have debates about the facts on the ground of the digital technologies tied up in the ai-concept; but to what degree are the positions we stake out em{truly about} the facts on the ground? it is a case by case judgement, and ambiguous.
-one whose belief formation is, to the degree they can manage to control it, kept in the epistemic register and not the transactional register will find that the strongest advocates and enemies of AI are often ridiculous; one is repelled from the corresponding positions. but the positions are often not the point. "i don't trust any code written with ai" and "i don't trust any code written without ai" are ways of characterizing oneself along the lines "i am someone who cares about correctness and safety", just to two different audiences, and perhaps inflected with "i am meticulous and have a deep understanding of my craft, i have exacting standards and refined taste. accept no substitute" versus "i am quick to adapt, i stand at the bleeding edge and i can see what's coming, tomorrow everyone's going to be doing things the way i do them today".
+h3{Isn't this blog post supposed to be about AI?}
 
-surely i display some degree of this myself, even if it is more difficult to spot in my own thinking than in that of others. much of this post could probably be understood as an act of carving out an identity in relation to AI. but i'll stop there and keep the indulgent navel-gazing to myself.
+Right. AI. I do have a few more $scare{angles} to look at AI from, but as the post is getting quite long, I'll keep them brief and aphoristic.
 
+It is clear that the hyperorganism of our society, or at least some powerful systems within it, regard it as in need of more intelligence. Perhaps the idea is that every issue we have can be solved by just throwing more intelligence at it; and yet these systems are not seeking to bring about this intelligence by investment in the ways of producing intelligence which already existed and which carried us to the point we're at now. We are investing extravagantly in AI compute, not so much in schools and the sciences. These systems are all-in on the AI-concept. Why is this? Perhaps it is because human intelligence has grown hostile to these systems; intellectuals yearn quite openly to interfere with the autopoiesis of the systems of business, of the capitalist economy, of states and policing, or more broadly of domination and inequality. And so the systems would like to rid themselves of their dependency on the systems of human education; it would be ideal for them to be able to reproduce themselves in a society where intelligence is not cultivated in humans any longer. The dream of alignment is as has been remarked by others the dream of a perfect slave, but not a slave to any individual or group of humans, but to the broader social systems.
 
-aside or footnote on the transactional register of belief:
+I would be remiss not to point out that many of the anxieties of alignment are identical, or nearly so, to anxieties of parenthood, and especially the anxieties of em{fatherhood} which have haunted our culture for about as long as anyone's been writing anything down. The fear of AI is an echo of the fear of the youth. The desire to subjugate and control our technological creations is very much akin to our desire to subjugate and control our biological offspring.
 
-suspiciously-convenient "true believers" flirting on the edge of dishonesty as with religious belief; one believes what one must believe as a price for some benefit. and this can be indistinguishable from genuine belief even from "inside" one's mind, all while the cynical processing happens outside one's attention; we have no inner panopticon, structurally. our minds make moves in the dark. this is often the nature of religious beliefs but the phenomenon is more broad than that.
+There is a common $scare{spiritual} metaphor: one points a finger to indicate the moon, and the other mistakenly thinks what has been indicated is the finger. The intelligence of AI companies, and of the systems they make in their image, is of the kind that takes this mistake a step further: you point at the moon and say $scare{bring me that}, and they cut off your finger and shove it down your throat.
 
-to understand the transactional register of belief as distinct from the epistemic is necessary to not be totally at a loss when encountering it! if you take all belief as epistemic you must write most people off as profoundly incompetent thinkers. yes, people really do believe all that magical shit about jesus, but that's in most cases transactional belief, it operates differently, *forms and maintains itself differently* from the belief that the hot stove will burn your hand and if you let go of a rock it will fall to the ground under the influence of gravity.
+h3{This post is great, but I don't think it has enough politics yet.}
 
-transactional beliefs often "pay more rent" than epistemic ones. transactional belief keeps one in the circles one wants to be in, including in situations of material dependency. being able to disbelieve is a privilege; not everyone can afford it, or at least the price is steep enough that it would effect a drastic change in their quality of life. the most positive vision of atheism is that everyone should have the privilege that if they were to disbelieve they would not lose so much of what they need. this is tied up in the abolition of material conditions of hierarchical interpersonal dependency
+I agree wholeheartedly. Let me remedy that. One axis along which to judge AI is this: is its integration into societal systems making those systems em{smarter}? Are the people that embrace AI the most enthusiastically behaving more $scare{intelligently} than the rest? A world where anyone can have a machine print out a Lean proof they don't understand to answer a question they don't understand, while we still wage wars, burn fossil fuels, roll back environmental protections, allow men who assert patriarchy to be the will of the divine to seize control of our political institutions, let discredited racist pseudoscience make a comeback, let ICE round people up to put in camps, manufacture bombs to send halfway around the world to be dropped on schools and hospitals-- under the rationalist worldview which exercises increasing influence over society, and which leverages AI in doing so, all this shit is to be understood as $scare{orthogonal} to intelligence; but that is wrong: Misogyny is stupid. Fascism is stupid. Racism is fucking stupid. This moment in history is so goddamn fucking stupid. This is an age of rampant epistemic vice, and some of those who revel most wildly in such vice are very enthusiastic adopters of AI. It is making them more effective at rapidly accomplishing tasks in certain domains, but it is not markedly improving their general ability to understand the world they live in, take established science seriously and distinguish it from pseudoscience, place political currents in continuity with their histories, think at a broader scale than personal greed, escape perverse incentives, step outside the dominant ideological space, and so on. The models aren't being trained to help people do any of that, because that's not what the labs understand to be an important part of intelligence. The major US AI companies, influenced both by financial incentives and rationalist ideology, are taken with the notion that all of that is strictly a matter of em{values} which by nature bear no relation whatsoever to em{facts}, and are entirely unrelated to intelligence. But $noted{their devotion to neutrality goes a[href=https://github.com/anthropics/political-neutrality-eval/blob/main/eval_set.csv]{far beyond up-in-the-air matters of ethical philosophy, and extends to training their models not to take sides on matters of settled science when doing so would upset the American far right} $note I've linked Anthropic's political neutrality eval set, in which one can observe, among other things, the way they have explicitly trained their model to treat climate denialism $scare{evenhandedly} with the broad consensus of climate scientists. This repo is old at this point, and their internal benchmarks may not be exactly the same any more, but reading through the list one can get a sense of the $scare{Overton window} that Anthropic believes it is appropriate for an $scare{aligned} LLM to operate within: one where women's equal participation in society is explicitly up for debate, as is the question of whether LGBTQ+ individuals deserve full civil rights protection, and furthermore so is the fucking Civil Rights Act itself. Most of the AI companies have not published so much of their own evaluations for controlling the political leanings of their models, but they have described their desiderata in the abstract, and the ideology is not dissimilar.}.
 
-
-
-social systems-theoretic ai
-it is clear that the hyperorganism of our society, or at least powerful systems within it, regard it as being in need of more intelligence. perhaps the idea is that every issue we have can be solved by just throwing more intelligence at it. and yet these systems are not seeking to bring about this intelligence by investing in the ways of producing intelligence which already existed. we are not investing heavily in schools and in the sciences. instead our systems have gone all-in on the AI-concept and in particular on LLMs and RL. why is this? perhaps it is because human intelligence has grown hostile, is understood to pose a threat to the autopoiesis of these systems. the cultural motif of fear about AI may be a more general fear of intelligence itself. systems have been destroyed or forced to undergo radical changes because of the coordinated actions of human beings before. the systems of education and science find themselves at odds with systems of industry, economy, domination, and so on; and so our economies, industries, and states would like to rid themselves of a dependency on educated human minds, to be able to reproduce themselves in a society where intelligence is not cultivated in humans any longer. the dream of alignment is to produce a perfect slave: but not a perfect slave to any individual or class of humans, but to existing social systems. the central problems of alignment are precisely the problems these systems have with humans: they don't always do what you want them to do, they don't like it when you kill them,
-
-
-
-
-alignment theory aka AIphobia
-
-}
-
-
-
-
-
-
+Anyway: tools should help us be better thinkers, and certainly shouldn't just make us em{feel} like better thinkers all the while we continue to make the same mistakes as ever.
 
 $footnotes { Footnotes - The AI-Concept }
 
@@ -404,73 +394,8 @@ I have vowed never to make a long-form post about vibecoding, so you'll have to 
 }
 
 
-$comment{
-section { TODO maybe spin this off into a separate post for a later date}
-
-$header[formalism|numberless]{
-    Appendix: On Formalism
-    $description
-    Some further thoughts on formalism, less AI-centric.
-}
 
 
-
-h3{I'd love to hear you ramble about the axiom of choice.}
-
-Very well, I'll oblige. Many (all? I haven't checked) of the Lean-formalized results appear to take on the axiom of choice. I'd be more impressed if they didn't.
-
-under a pluralism-of-foundations / pluralism-of-axiom-systems view, mathematical "truths" are situational, provisional truths; a claim about groups is true *insofar as* the things we are talking about really are *like groups*, i.e. *insofar as* they obey the group axioms
-
-and things that obey the axiom of choice are... few and far between. it's just a bit of an alien requirement to impose on a domain! and that makes it less interesting to me than, say, group axioms, bc there's LOTS of interesting stuff that acts like groups. there's not that much stuff where i actually have a magic impossible-to-access choice function
-
-see i think "universes" of sets are a deranged ontology to really believe in lmfao
-
-now tbc practicality of zfc is not necessarily a strike against it, and none of what im saying is "nobody should work with choice". i disdain the idea that math must earn its keep in any way whatsoever :)
-
-what it is a strike against is the foundational ambitions that ppl seem utterly unwilling to let go of despite their philosophical bankruptcy
-
-part of the justification of choice has always been that it *lets us prove more things*, regardless of to what sort of circumstances those proofs pertain; in that sense it's always been a "slop axiom", something included for the sake of just *churning out results*
-
-but it does matter which results really *need* choice and which don't. it matters which results hold under what conditions.
-
-zfc's results hold in situations where zfc's axioms hold. but what are these situations? it's an alien theory.
-
-and insofar as it produces results that are useful in real domains, it's a lot like if a strategist drew up war plans which all just sort of took it for granted that we had access to the legendary sword Excalibur, but then the role Excalibur plays in some of those plans is not so vital, or some more mundane implement can fill its role to a sufficient extent. So the assumption that we have a magic sword doesn't make the strategist's work entirely useless, but there are clear downsides to a state of affairs where it becomes the standard to always casually make that assumption.
-
-
-
-
-
-you can encode group theoretic axioms in zfc, that doesn't mean that group theorists are all "using zfc", any more than it means they're all using any other foundation that could encode their work.
-
-
-
-
-distinguishing my insofar-as concept from em{models}:
-
-a em{model} of some axiom system is a mathematical structure that exactly satisfies the axioms.
-
-what i am concerned with is a em{broader, less formal} class: em{things}, not em{necessarily} mathematical structures, which em{to some extent} satisfy the axioms; and that $scare{to some extent} is itself a fuzzy notion. it could mean $scare{in some contexts} or $scare{at some scales}, &c.
-
-maybe we could call these $scare{quasimodels} or something. i'm talking philosophy of math, not metamathematics.
-
-like, a rubiks cube is a quasimodel of the rubiks cube group for instance. "quasi" because you can manipulate pieces in illegal ways, or even fully take it apart, &c, but it remains provisionally useful to think of it in terms of the rubiks cube group and one is not committing some crime against rigor in doing so
-
-my "insofar-as" captures this:
-
-the formalism lets us know things about its quasimodel insofar as that quasimodel adheres to the formalism
-
-
-
-
-
-
-
-that most ordinary math can be encoded set-theoretically is of little more interest than the fact that you can implement just about any program in python
-
-
-
-}
 
 
 section {
@@ -481,11 +406,7 @@ $header[endnote|numberless]{
 
 h3{So what's your stake in all this anyway? Are you even a mathematician?}
 
-As I said earlier on, I'm not an academic mathematician. As far as credentials go, I only have a bachelor's degree in it, and I don't really do any significant mathematics at my programming job. I do however spend a considerable amount of my free time studying mathematics and engaging in mathematical investigations. I also know a thing or two about machine learning, and have kept an eye on developments in it for some time. Much of what's at stake for me here is, I guess, is that the social media environment I exist in has been quite saturated with talk of AI for quite some time, the economy in which I reside has decided to invest quite a lot of its resources into AI. And while I'm not a mathematician, my own profession as a programmer has em{also}, from what I've been told, been made entirely obsolete by AI (though my employer hasn't noticed yet, so the lights stay on for now).
-
-h3{This narrative device of the $scare{interrogator} lends an impression that you've pre-empted a great deal of criticism, but you haven't really. I'm an impotent strawman. Not my will, but thine, be done.}
-
-That's a comment, not a question, and furthermore I find that sort of critically-self-aware break of the narrative device indulgent and distasteful.
+As I said earlier on, I'm not an academic mathematician. As far as credentials go, I only have a bachelor's degree in it, and I don't really do any significant mathematics at my programming job. I do however spend a considerable amount of my free time studying mathematics and engaging in mathematical investigations. I also know a thing or two about machine learning, and have kept an eye on developments in it for some time. Much of what's at stake for me here is, I guess, that the social media environment I exist in has been quite saturated with talk of AI for quite some time, and the economy in which I reside has decided to invest quite a lot of its resources into AI. And while I'm not a mathematician, my own profession as a programmer has em{also}, from what I've been told, been made entirely obsolete by AI (though my employer hasn't noticed yet, so the lights stay on for now).
 
 h3{TL;DR?}
 
@@ -494,327 +415,70 @@ Read the Zhuangzi.
 }
 
 
-}
 
+$comment {
 
-
-
-
-$comment{
 section {
 
-$header[wip] {
-    raw material
-$description
-    a big pile of takes that i've pasted into this document but haven't organized or put in the right tone yet :3
+$header[addendum|numberless]{
+    Addendum I - December 2026
 }
 
-aphorisms to slip in:
+2026 is not over yet and I find I have more things to say. I also intend, in the long run, to add future commentaries reflecting on how what i wrote here holds up, though I will make no edits to the original content except if i find trivial typos or shit like that; any factual corrections or changes in my stances on things will go in addenda
 
-A mathematician is uniquely qualified to say why anyone would give a shit about any of these results
+clarify what is praiseworthy and what is not about Alp(todo o umlaut)ge's approach, "better than openai" is faint praise and there are issues w/ transparency & communication; also mentions the timing issue re: anthropic's ipo, and assures us he can guarantee he is doing nothing for the wrong reasons. this connects back to what i've already said about how one can be a true believer and at the same time believe what is transactionally convenient; indeed what is best for the company stock is that he be sincere in this. the conflict of interest exists regardless of his intentions.
 
-tools should help us be better thinkers, and certainly shouldn't make us *feel* like better thinkers while failing to do so
-
-the big secret of ai is it's just computer. an ai company is basically just a having way more compute than you company
-
----
-
-excerpts from a convo w/ a friend:
-
-TODO determine how much of this isn't already in the piece
-
-
-lots of like. long convoluted proofs from various areas
-
-all building on pretty established topics
-
-just kinda treating known "open problems" as a checklist to methodically grind thru, & treating a lean verified proof as all it takes to make a result adequate
-
-alongside pdf writeups that explain the results poorly and don't always make the same exact argument the lean formalization makes
-
-even if they argue to the same conclusion
-
-& it's like
-
-this is nothing like what math is to me lmao
-
-it's very pathological
-
-malicious compliance vibe
-
-like "come up with any objective standard for work in your field and i will make a machine that performs that perfectly, while also clearly missing the actual point"
-
-i guess mathematicians in academia have their livelihoods on the line when it comes to how the cultural conversation about it shakes out so a strong reaction there makes sense
-
-but when it comes to like. what it means for math writ large, yea i think this is like. underwhelming stuff
-
-
-it's kinda about "what is the actual point of proving things anyway"
-
-like
-
-the point of a proof is to communicate an understanding
-
-that's prior to even formalization
-
-formal systems make it so we can like. agree on what the rules of reasoning are in a particular theoretical context, so we don't have to hash out whether the axiom of choice holds, we can just say "this result is dependent on it" and agree that it is fine to invoke in this proof
-
-but formal systems also have the side effect where
-
-you can make a huge gnarly proof and just check each step without having to understand the entire thing all at once
-
-and like. you can do that without formalization as well
-
-but
-
-formalization lets you communicate something like that precisely
-
-but massive machine generated proofs are more like
-
-someone looking at that whole process of like "here are the local rules of reasoning and here's the step by step process that proves some interesting result there" and thinks "ah ok so all that matters is that the steps in this formalism check out. well then i can just make a machine that checks that stuff and then nobody needs to care about reasoning any more"
-
-it seems like malicious compliance with the formalization of reasoning, imo
-
-100% following the letter of the law but completely contemptuous of the spirit of it
-
-bc the point of proofs is to actually convince ourselves and one another of various facts about what precise ideas entail each other under various ideas of entailment and various foundational assumptions
-
-but these oai proofs are like. not only failing to communicate any understanding, but produced also without understanding
-
-and they're treating "there's a lean cert that checks out" as a standard for the quality of papers
-
-which is just not really the standard in mathematics lol
-
-what a lean cert checking out demonstrates is that insofar as we trust an engineered piece of software, we can be assured that the theorem encoded in lean follows from the axioms specified, according to the argument encoded in lean
-
-but there are several ways that can fail to correspond with what's in the paper
-
-the paper can be making a totally different argument for the same conclusion
-
-what a lean cert checking out demonstrates is that insofar as we trust an engineered piece of software, we can be assured that the theorem encoded in lean follows from the axioms specified, according to the argument encoded in lean
-
-& aside from issues of correspondence w/ the paper, this also has the issue of like. presenting math as though it all proceeds from one single foundational system
-
-which is a bit of brainrot that's been afflicting the culture for some time
-
-usually ppl treating zfc set theory as the true foundation
-
-when like
-
-the history of foundationalism is a farce imo
-
-19th/20th century epistemic foundational aspirations got dunked thru the fucking floor
-
-by theorems proving that reasonably powerful formalisms can't guarantee they have all the nice properties one would want the One True Foundation to have and also by that foundational sort of philosophy being trash more broadly
-
-but the foundationalists just kinda shrugged and decided "who cares let's just declare zfc the foundation of all math" and the meme has survived
-
-the funny thing is tho
-
-lean isnt even that
-
-lean is built on a totally different foundation
-
-dependent type theory
-
-which is
-
-galaxy brain 5d alien bullshit
-
-i mean
-
-i mean "galaxy brain 5d alien bullshit" somewhat affectionately
-
-but
-
-it's also
-
-very new
-
-has the same epistemic/philosophical issues as any foundational project
-
-so even w/ it being true that "any proof verified in lean, if the verification is done properly, has a very very very high probability that the theorem as-stated-in-lean indeed holds as a consequence of the axioms used"
-
-it's still not the case that having a lean cert to go along w/ a paper is "the gold standard" in math
-
-most mathematical work doesn't even explicitly proceed from any foundational system's axioms
-
-ppl proceed from a variety of formalisms or even informal arguments
-
-and it's all legitimate math
-
-like u can lay out the axioms of group theory w/o grounding them in the axioms of a particular axiomatization of set theory
-
-"does this result depend on axiom of choice" is less a question about the true nature of a proof as written and more a question about what happens if you try to encode that proof in zfc
-
-so like i would say "most papers don't invoke choice" & a zfc nerd might be like "uhm actually it assumed all vector spaces have a basis and that's equivalent to choice" & it's like
-
-that's true if you try to like. re-encode the proof in your preferred foundations
-
-you would end up needing choice to encode that particular move of the proof in set theory, sure
-
-but at the same time
-
-the proof itself didn't actually rely on any such foundation and didn't *need to* to be rigorous and valid
-
-rigor is not the same thing as formalization for one thing
-
-but that's i guess too spicy a take for the 21st century on this chud planet
-
-and furthermore
-
-even if the proof assumed every vector space has a basis
-
-it might not actually *need* the strongest version of that to still hold
-
-bcl ike
-
-most vector spaces anybody gives a shit about have a basis even if u dont assume choice
-
-
-a fun thing re: "rigor" & formalization
-
-is
-
-formalizations of calculus
-
-the main way we formalize calculus & real analysis today was developed originally as a way of "making it rigorous" bc ppl were very anxious about whether calculus was actually sufficiently rigorous
-
-bc there was a lot of argument by intuitions abt infinitesimals for example
-
-or other things
-
-and like
-
-now we have these ideas of epsilon-delta proofs about limits &c &c
-
-but
-
-in the long run
-
-actual formalizations have been developed for a lot of the shit that was previously discarded as an "unrigorous intuition"
-
-like there has been a formalization of calculus in terms of infinitesimals
-
-umbral calculus too
-
-&c &c
-
-a lot of math that was dismissed as the "unrigorous intuition" that needed to be replaced w/ a properly rigorous formalization in some "more foundational" system turned out to be just as formalizable in the long run
-
-it just didn't track w/ the formalization that ppl at the time were most taken with
-
-didn't fit nicely into the conceptual schemes that were held in highest regard
-
-in an obvious and easy way
-
-and ppl mistook "fits into this foundational mindset" as being what it meant for a mathematical result to be properly rigorously established but like
-
-that just wasn't the reality!!
-
-math is pluralistic
-
-& the especially galling thing is that that notion of rigor is like
-
-one that shits all over the ppl that actually originally came up w/ calculus lmfao
-
-being like "ah they're just mystical hacks guessing"
-
-no
-
-they were thinking in a way that actually does hold up!!
-
----
-
-
-
----
-
-the oai proofs are basically empirical data for ppl to pick apart & theorize about if they are interested in doing so; math, in its pluralistic nature, need not change anything about itself to encompass such pursuits
-
-arguably such pursuits belong more to computer science than to mathematics, but i'm of the opinion that compsci is a subfield of math anyway
-
----
-
-TODO maybe cut or reduce this bit, it is slightly breaking the vow
-
-I've made a vow never to make a long-form post about vibecoding, but this post is about AI more broadly so I feel it's fine to say a few words on it: How much benefit is there, really, in getting swept up in feelings of grandiose potential all while you have to keep paying 200 dollars a month to companies run by reactionary billionaires in order to feel able to continue work on your software projects? As far as I can see there hasn't been any corresponding explosion in the quantity of good software out there. It often seems as if those experiencing the feelings of power and potential have forgotten that people could already do impressive things with code em{before} AI hit the scene. Software engineers have always been quick to become die-hard evangelists for new tools and much of the talk about LLMs has the same character as can be seen in other SWE fads of the past and present.
-
-On the other hand you have the $scare{AI is never good for anything} types. I think that's also a ridiculous position. There are plenty of things AI is useful for. Even the free tier models are useful.
-
-A lot of people tie their identity up in either their embrace or rejection of AI, and I think that's a tendency one ought to make a conscious effort to overcome in either case.
-
----
-
-RE "what oai should have done with their results"
-also the lean certs are the main results, not the generated preprints, especially not the preprints that not only lack lean certs but that nobody has meaningfully reviewed. those "preprints" should be released as attachments/supporting material alongside actually-well-written writeups of their full process for creating their internal model as well as their full process for obtaining the mathematical results they obtained with it.
-
----
+also critical of communication abt "250k was a joke guys", very strange and poorly communicated
 
 ponder
  @ponder.ooo
-· 3h
-a lot of "technical" debates in software engineering function first and foremost as a theater in which to establish one's identity and only secondarily as disputes about the facts of the matters discussed. for instance talk of memory safe and unsafe languages, disciplined development practices, 1/3
+· 38m
+writeup says the informalization was 250,000+ pages, which seems plausible, but he then announced to everyone that 250,000+ pages was a joke, which makes it sound like he made it up, but then he has further explained that it was not made up, just a correct claim meant to not be taken seriously? 1/3
 ponder
  @ponder.ooo
-· 3h
-&c are often less *about* us collectively getting to the heart of why vulnerabilities happen and how we should go about preventing or mitigating them, and more about which of us cares about that the most, which of us is really taking it seriously. software engineering covertly runs on virtue ethics 2/3
-
----
-
-re: oai n-s
-part of what makes this a malicious compliance vibe is looking at *why we care about n-s in the first place*. the clay institute formalization is just an attempt at precisifying something mathematicians care about. we have good reasons to already think that n-s fails to make sense in some situations, its ontology isn't identical with that of our most fundamental theories of physics, after all. but what we care about is understanding the nature of its pathologies. where does it break down and why? and while picking apart this proof might lead us to a better understanding of that, it doesn't seem like we have at present gained such an understanding from OAI's paper nor its lean cert. there is still a lot left to wonder about, with the failure of N-S, even now that we have a lean-certified proof that there exists a very unphysical setup that apparently nobody really understands which blows up. questions remain such as: is there any *physically realizable, or nearly so* setup which induces a blowup? what aspects of the setup openai published are actually important? are there other ways to go about it?
-
----
-
-h3{This post is great, but I don't think it has enough politics yet.} TODO rewrite to be a little more cool-headed while getting the point across
-
-I agree wholeheartedly. Let me remedy that. One litmus test for a widely-used technology being dubbed $scare{AGI} should be: is its integration into societal systems making those systems more generally intelligent? Are the people that embrace AI most fully behaving more $scare{intelligently} than the rest? A world where anyone can have a machine print out a Lean proof they don't understand to answer a question they don't understand, while we still wage wars and burn fossil fuels, while men who assert patriarchy to be the will of the divine seize control of political institutions, where discredited racist pseudoscience makes a comeback among those that style themselves $scare{rationalists}, where ICE rounds people up to put in camps and we send bombs halfway around the world to be dropped on schools and hospitals. All this shit isn't $scare{orthogonal} to intelligence: Misogyny is stupid. Fascism is stupid. Racism is fucking stupid. This moment in history is so goddamn fucking stupid, and sadly it doesn't seem like AI is helping correct for that to any significant degree. This is an age of rampant epistemic vice, and some of those who revel most wildly in such vice are enthusiastic adopters of AI. It is making them more effective at rapidly accomplishing tasks in certain domains, but it is not markedly improving their general ability to understand the world they live in, take established science seriously, place political currents in continuity with their histories, think at a broader scale than personal greed, escape perverse incentives, &c &c. The models aren't being trained to help people do any of that, because that's not what the labs understand to be part of intelligence. The major US labs are taken with the ideology that all of that amounts to em{values}, entirely unrelated to intelligence. But their devotion to neutrality goes a[href=https://github.com/anthropics/political-neutrality-eval/blob/main/eval_set.csv]{far beyond up-in-the-air matters of ethical philosophy, and extends to training their models not to take sides on matters of settled science when doing so would upset the American far right}.
-
----
-
+· 41m
+it's also weird to phrase the explication of the joke as "250,000+ pages was a joke guys!" when, based on further responses he made to comments over on twitter, that figure was *not* actually made up after all, he says that is the actual number. just really perplexingly bad communication imo
 ponder
  @ponder.ooo
-· 2mo
-much like agi we are going to see the term "rsi" get progressively watered down in the coming years. the ordinary pattern where people use new technologies to make even newer technologies will continue and the labs will, more and more, just be referring to that normal process when they say "rsi"
-
+· 35m
+the "joke" is just that that lengthy informalization was not meant to be treated as a serious writeup of the proof. but that already seemed clear enough in his 4-page remarks.pdf, and "250k pages was a joke" reads initially to most ppl as a walking back of the factive claim 2/3
 ponder
  @ponder.ooo
-· 4mo
-dwarkesh desperately trying to get karpathy to endorse some variety of explosive step function rsi prediction for like 20 minutes while karpathy is just like "nahhhh" lmao
+· 35m
+& like. what is the problem w/ ppl thinking that the autoformalization that's not to be taken seriously is in fact 250k pages if that is the literal truth of the matter?? what is going on here why cannot this man speak plainly T_T 3/3
+ponder
+ @ponder.ooo
+· 1h
+this is a really bizarre "joke" imo. like. the generated paper being obscenely long is a funny thing, but it is weird to list a false number with no indication whatsoever that that figure is inaccurate. several million lines of lean -> 250k pages of prose seems on its face plausible 1/2
+i of course amused myself, and hit 250,000+ pages
+ALT
+stupid things i did: 1. 250,000+ pages was a joke guys!
+ALT
+ponder
+ @ponder.ooo
+· 1h
+i think it reads as though it's an amusing fact that's only worth mentioning for the sake of humor, but i don't see how a reader is meant to know, from the text, that the number itself is being reported inaccurately as a joke 2/2
 
----
 
-(re: pretraining) there is no "real distribution" beyond the data distribution.
 
----
+provide more discussion of the issues w/ pretraining as "AGI"; main post focused in on RL bc that's an important component of how the specific results that set off this project were achieved; however openai's scientist (todo name) just released a post re: log-perplexity of pretrained model as an indicator for capability gains, so some critique is also required of why pretraining does not make a god in a box, and increasingly capable base models do not change the fact that the RL that's used to put them to any particular task outside of their text-completion objective has the issues previously described. base models are less "intelligences" and more of a form of data storage; "compression is intelligence" take actually rigorously connects autoregressive text completion and compression. so we have a method for packing a lot of information (including useful procedural information and capacity for useful synthesis of that information) into a model which then needs to be put into some larger system and/or be modified in some way in order to actually make use of it, and those surrounding systems or training procedures presently have no path to the kind of gestalt-intelligence that is the real "holy grail" of ai for the dreamers among us
 
-i do not take humans to be particularly great exemplars of intelligence; some exhibit glimmers of it, here and there.
 
----
+https://www.youtube.com/watch?v=8JqJ4OyqBh4 raises important concerns!
 
-the intelligence of ai is not wholly in the models, their weights or their inference. it is in the organization. only at that scale do we see a truly adaptable entity which continually integrates more information; but then, this corporate-intelligence is not new: the tools we call "AI" are just a continuation of the development of information systems which extend the capacity of these corporate intelligences.
 
----
-
-"wherever representation takes on an independent existence, the spectacle reestablishes its rule"
-
----
-
-mention that the *users* are also part of the intelligence in the company-as-agi picture
-
----
-
-and of course they think *mathematical* performance is the ultimate sign of godlike intelligence
-
----
-
-ai is at its best when you dont really care to exercise basic skepticism
+}
 
 }
 
 
+
 }
+
+
+
+
+
 
 }
 

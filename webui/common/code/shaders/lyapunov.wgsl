@@ -11,6 +11,7 @@ struct Uniforms /* buffer 0 0 */ {
     seq_mask: u32, // hard 0 to hard 4294967295 = 5
     seq_len: u32, // hard 1 to hard 32 = 2
     seq_offset: u32, // hard 0 to hard 31 = 0 $depend(offset_mode=single)
+    thue_morse: u32, // hard 0 to hard 1 = 0 $bool
     offset_mode: u32, // hard 0 to hard 3 = 0 $select(single, minimum, maximum, average, min_abs, count_distinct, avgAbsDiff)
     do_discont: u32, // hard 0 to hard 1 = 0 $bool $test
     discont_alpha: f32, // 0 to 1 = 0.907 $depend(do_discont=true)
@@ -72,6 +73,9 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
             }
             if (flipped) {
                 cond = !cond;
+            }
+            if (uniforms.thue_morse == 1u) {
+                cond = (countOneBits(iter + offset) & 1u) == 1u;
             }
 
             var r = select(r_vals.x, r_vals.y, cond);

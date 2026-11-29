@@ -126,7 +126,7 @@ h3 {
     margin: auto;
     margin-top: 1em;
     font-size: 1em;
-    width: var(--content-width);
+    max-width: var(--content-width);
 }
 
 hgroup p {
@@ -162,7 +162,7 @@ hgroup:has(h1) + hr::after {
 
 nav.contents {
     scroll-margin-top: calc(min(25em, 25vh));
-    width: var(--content-width);
+    max-width: var(--content-width);
     padding-right: 1em;
     line-height: 1.25em;
     margin: auto;
@@ -195,7 +195,7 @@ nav.contents ol li.numberless::marker {
 }
 
 ul {
-    width: var(--content-width);
+    max-width: var(--content-width);
     margin: auto;
 }
 
@@ -203,6 +203,10 @@ ul li {
     max-width: var(--content-width);
     margin-left: 1.5em;
     overflow: visible;
+}
+
+ul li:not(:first-child) {
+    padding-top: 0.5em;
 }
 
 ul li::marker {

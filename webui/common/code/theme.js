@@ -42,7 +42,7 @@ function getOppositeFont(font) {
 export function applyTheme(target, initialTheme = null) {
     const storedTheme = localStorage.getItem("theme");
 
-    let theme = storedTheme || "blackboard";
+    let theme = storedTheme || "whiteboard";
 
     if (initialTheme === "toggle") {
         theme = getOppositeTheme(theme);

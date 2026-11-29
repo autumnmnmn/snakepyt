@@ -1,6 +1,6 @@
 
 
-const spaceAfter = /[\w,;.:]/;
+const spaceAfter = /[\w,;.:?!)\]]/;
 
 export async function text(node, state) {
     const content = state.content(node);
@@ -30,7 +30,7 @@ export async function builtin_break(node, state) {
 export async function comment(node, state) { /* :3 */ }
 
 export async function scare(node, state) {
-    if (state.pendingSpace) {
+    if (state.pendingSpace || state.inlineEnded) {
         state.segment.appendChild(document.createTextNode(" "));
     }
     state.segment.appendChild(document.createTextNode("“"));
