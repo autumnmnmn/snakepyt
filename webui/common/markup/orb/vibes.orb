@@ -1,0 +1,66 @@
+
+$theme {}
+
+$title { Vibes }
+
+$og_description { description }
+
+$og_image { /media/other/template.png }
+
+$css {
+
+h3 a {
+    font-weight: normal;
+    color: var(--main-accent);
+}
+
+h3 a:visited {
+    color: var(--main-solid);
+}
+
+}
+
+article {
+
+
+hgroup {
+    h1 { Vibe Projects }
+
+}
+hr {}
+
+$contents {}
+
+section {
+
+$header[intro|numberless]{
+    Caveat Emptor
+}
+
+In the past few years I've occasionally had LLMs make little interactive demos for me, usually as standalone html pages, to satisfy my idle curiosity about one thing or another. This page is just a directory for these. None of these projects are especially polished, the UX is often somewhat bizarre, and in many cases I haven't even glanced at the code.
+
+}
+
+section {
+
+$header[math|numberless]{
+    Math Stuff
+}
+
+
+h3{a[href=/vibe/cars.html]{BML Traffic Model}}
+
+
+$multifigure {
+    [vibes|bml_0]{BML traffic model}
+    [vibes|bml_1]{BML traffic model}
+}
+
+The BML traffic model is a 2d cellular automaton that you can read about on its a[href=https://en.wikipedia.org/wiki/Biham%E2%80%93Middleton%E2%80%93Levine_traffic_model]{wikipedia page}. It's a pretty simple set of rules and exhibits interesting phase-change behavior. This implementation
+}
+
+}
+
+}
+
+

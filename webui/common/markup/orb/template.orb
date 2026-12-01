@@ -1,0 +1,38 @@
+
+$theme {}
+
+$title { title }
+
+$og_description { description }
+
+$og_image { /media/other/template.png }
+
+$css { }
+
+article {
+
+
+hgroup {
+    h1 { main article title! }
+
+    subtitle
+}
+hr {}
+
+$contents {}
+
+section {
+
+$header[sectionid]{
+    section title
+    $description
+    section description
+}
+
+section content
+
+}
+
+}
+
+

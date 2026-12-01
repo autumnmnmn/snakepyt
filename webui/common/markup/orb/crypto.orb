@@ -1,0 +1,50 @@
+
+$theme {}
+
+$title { Cryptographic Happenings }
+
+$og_description { A response to CIRG's Nov. 2026 statement. }
+
+$og_image { /media/other/bits.png }
+
+$css { }
+
+article {
+
+
+hgroup {
+    h1 { Cryptographic Happenings }
+
+    A response to a[href=http://archive.today/63iLj]{a statement by the Cryptography Incident Review Group}, not-yet-published November 29 2026.
+}
+hr {}
+
+$contents {}
+
+section {
+
+$header[response]{
+    Response
+    $description
+
+    A response by Ponder ( a[href=https://ponder.ooo]{ponder.ooo} )
+}
+
+This response has not been published yet.
+
+}
+
+section {
+
+$header[addendum|numberless]{
+    Addendum, November 30 2026
+}
+
+When I first made this page, it was really just a joke, as CIRG's placeholder for a not-yet-published statement had been making the rounds and causing quite a stir. Now, however, they have actually published a statement, and so my jest lingers now as an obligation, it weighs heavily on me, I can hardly bear the thought of leaving the promise of a response unfulfilled. So, here goes:
+
+Having read CIRG's report, these happenings sound like no big deal and I really don't have anything else to say on the matter.
+
+}
+
+}
+

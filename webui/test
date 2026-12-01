@@ -1,38 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
 
-if [ -z "$1" ]; then
-    TARGET="sites/local"
-else
-    TARGET="sites/$1"
-fi
+root=$PWD
+name=${1:-local}
+site="$root/sites/$name"
+common="$root/common"
+[[ -d "$site/content" ]] || { echo "unknown site: $name" >&2; exit 1; }
 
-mkdir sites/_deploy/content
+scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/wrangler-$name.XXXXXX")
+mirror=$scratch/mirror stage=$scratch/stage out=$scratch/serve/content events=$scratch/events
+mkdir -p "$mirror/common" "$mirror/site" "$stage" "$out"
+mkfifo "$events"
 
-cat > sites/_deploy/content/_headers <<'EOF'
+ino= loop=
+cleanup() { kill "$ino" "$loop" 2>/dev/null || true; rm -rf "$scratch"; }
+trap cleanup EXIT   # installed early: a failed first sync no longer leaks tmpfs
+
+cat > "$scratch/serve/_headers" <<'EOF'
 /*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 EOF
 
-src="$(pwd)/$TARGET/content"
-find "$src" -path "$src/media/*/input" -prune -o -type f -print0 | while IFS= read -r -d '' f; do
-  rel="${f#"$src/"}"
-  dest="sites/_deploy/content/$rel"
-  mkdir -p "$(dirname "$dest")"
-  ln -sn "$f" "$dest"
-done
+cp $root/sites/_deploy/_worker.js $scratch/serve/_worker.js
+cp $site/wrangler.jsonc $scratch/serve/wrangler.jsonc
 
-cp -ans "$(pwd)"/common/* sites/_deploy/content/
+dirty=1
+sync() {
+  # '**' crosses slashes -> media/<any depth>/input, like the old find -path prune.
+  local ex=(--exclude='/media/**/input/') log
+  log=$(
+    rsync -aLi --delete "${ex[@]}" "$common/"       "$mirror/common/"
+    rsync -aLi --delete "${ex[@]}" "$site/content/" "$mirror/site/"
+  )
+  # no source change and nothing pending -> don't touch stage/out at all
+  [[ -n $log || $dirty == 1 ]] || return 0
 
-ln -s "$(pwd)/$TARGET/wrangler.jsonc" "./sites/_deploy/wrangler.jsonc"
+  rm -rf "$stage"; mkdir -p "$stage"
+  cp -al  "$mirror/site/."   "$stage/"
+  cp -aln "$mirror/common/." "$stage/"
 
-cd sites/_deploy || exit
+  rsync -a --delete --exclude='/_headers' "$stage/" "$out/"
+  dirty=0
+}
+
+tick=2      # heartbeat: worst-case staleness if an event is ever lost
+quiet=0.15  # debounce: publish after 150ms of silence
+cap=2       # ...but never starve during a continuous burst
+
+exec 3<> "$events"   # O_RDWR: neither end blocks on open, reader outlives writer
+
+inotifywait -m -r -q -e close_write,moved_to,moved_from,create,delete \
+  --exclude '/media/(.*/)?input(/|$)' \
+  "$common" "$site/content" >&3 &
+ino=$!
+
+sync   # watches already armed: edits during this sync are queued, not lost
+
+(
+  while :; do
+    if IFS= read -r -t "$tick" -u 3 line; then
+      end=$((SECONDS + cap))
+      while ((SECONDS < end)) && IFS= read -r -t "$quiet" -u 3 line; do :; done
+    fi
+    sync || echo "sync failed" >&2
+  done
+) &
+loop=$!
 
 export PATH="$HOME/.nvm/versions/node/v20.20.0/bin:$PATH"
 
-wrangler dev --live-reload --ip 0.0.0.0 --port 1313 --local-protocol https
-
-cd - || exit
-
-rm sites/_deploy/wrangler.jsonc
-rm -rf sites/_deploy/content
+wrangler dev --config "$scratch/serve/wrangler.jsonc" --assets "$out" \
+  --live-reload --ip 0.0.0.0 --port 1313 --local-protocol https
 

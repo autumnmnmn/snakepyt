@@ -88,6 +88,7 @@ $css {
         display: flex;
         flex-direction: row;
         max-width: calc(min(var(--content-width) + 20vw, 100%));
+        width: fit-content;
         overflow-x: scroll;
         gap: 1em;
         margin: auto;
@@ -317,6 +318,8 @@ P_4 = a^10b^5 - 16a^9b^5 + 96a^8b^5 + 32a^8b^4 - 256a^7b^5 - 384a^7b^4 + 256a^6b
 }
 
 While the first few of these can be worked out by hand (an exercise for the reader, of course), they grow in complexity very quickly. By the sixth iteration, there are already hundreds of terms, and by the tenth, a plaintext file containing the formula takes up several megabytes. I had an LLM agent use SymPy to produce the first ten iterations of polynomials, and while I didn't look at the code at all, the task was straightforward and the plots look correct:
+
+$figure[lyapunov|curve_composite] { composite }
 
 .carousel {
     img[src=/media/lyapunov/full/curve_composite.webp] {}

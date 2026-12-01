@@ -46,6 +46,7 @@
     --main-ghostly: #11223310;
     --main-visited: #112233;
     --main-solid-content: #DDDDDD;
+    --main-accent: #0850AA;
 
     --code-keyword: #8B4F99;
     --code-string: #B5651D;
@@ -90,6 +91,7 @@
     --main-ghostly: #EEDDEE10;
     --main-visited: #998899;
     --main-solid-content: #333333;
+    --main-accent: #B0E0FF;
 
     --code-keyword: #569cd6;
     --code-string: #ce9178;
