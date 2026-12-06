@@ -180,6 +180,7 @@ The Lyapunov exponent is where the Lyapunov fractal gets its traditional name. S
 At time of writing, most of the information one can find on the internet about the $scare{Lyapunov fractal} focuses exclusively on the variants based on the logistic map. This is a tragedy, as the concept of Lyapunov exponent is much more general, and so the full aesthetic range of these diagrams often goes overlooked.  As early as his 1990 publication cite{a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}}, Markus had begun exploring $noted{a different, discontinuous modification $note
 The discontinuous logistic map is defined piecewise as follows:
 $m {
+    block manual
     ident alpha:~ x r n
     text if:~
     op > leq:≤ + ( ) - = ·

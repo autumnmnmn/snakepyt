@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4D Complex Map Scanner</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #0c0c10;
+    font-family: system-ui, -apple-system, sans-serif; color: #e0e0e0;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; cursor: grab; }
+  #app.dragging { cursor: grabbing; }
+  canvas { display: block; position: absolute; top: 0; left: 0; }
+  #panel {
+    position: absolute; top: 20px; left: 20px;
+    background: rgba(20, 20, 28, 0.75);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 16px; border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    z-index: 10; user-select: none; width: 320px;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .status-text {
+    font-size: 11px; color: #a0a0b0; margin-bottom: 12px;
+    line-height: 1.5; word-break: break-all;
+    background: rgba(0,0,0,0.2); padding: 8px; border-radius: 6px;
+  }
+  .legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #a0a0b0;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;
+  }
+  .legend span { display: flex; align-items: center; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; }
+  select, input[type=range], button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; border-radius: 6px;
+  }
+  select { padding: 4px 8px; font-size: 12px; flex-grow: 1; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    height: 4px; border: none; outline: none; flex-grow: 1;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; cursor: pointer; border: none;
+  }
+  button { padding: 6px 12px; cursor: pointer; font-size: 11px; transition: background 0.2s; width: 100%; }
+  button:hover { background: rgba(255,255,255,0.2); }
+  .hint {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.5); padding: 6px 14px; border-radius: 20px;
+    z-index: 10; pointer-events: none;
+  }
+  
+  /* Orbit Panel */
+  .orbit-panel {
+    position: absolute; top: 20px; right: 20px;
+    width: 160px; height: 180px;
+    background: rgba(20, 20, 28, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    z-index: 10; pointer-events: none;
+    display: none; flex-direction: column;
+    align-items: center; padding-top: 8px;
+  }
+  .orbit-panel.visible { display: flex; }
+  .orbit-panel canvas {
+    position: relative; width: 140px; height: 140px;
+    border-radius: 6px; background: #08080c;
+  }
+  .orbit-label {
+    font-size: 11px; color: #a0a0b0; margin-top: 6px;
+  }
+
+  /* Hover Info */
+  .hover-info {
+    position: absolute; bottom: 20px; right: 20px;
+    background: rgba(20, 20, 28, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px; padding: 6px 12px;
+    font-size: 12px; font-family: monospace;
+    color: #a0a0b0; z-index: 10; pointer-events: none;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .hover-info.visible { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <canvas id="cv"></canvas>
+  <canvas id="overlay" style="pointer-events:none"></canvas>
+  
+  <div id="panel">
+    <div class="ctrl-row">
+      <span style="font-size:14px;font-weight:bold;flex-grow:1">4D Map Scanner</span>
+    </div>
+    
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">X Axis</span>
+      <select id="axisX">
+        <option value="z_re">Re(z0)</option>
+        <option value="z_im">Im(z0)</option>
+        <option value="c_re" selected>Re(c)</option>
+        <option value="c_im">Im(c)</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Y Axis</span>
+      <select id="axisY">
+        <option value="z_re">Re(z0)</option>
+        <option value="z_im" selected>Im(z0)</option>
+        <option value="c_re">Re(c)</option>
+        <option value="c_im">Im(c)</option>
+      </select>
+    </div>
+    
+    <div id="sliders"></div>
+
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Iters</span>
+      <select id="iterSelect" style="flex-grow:1">
+        <option value="200">200</option>
+        <option value="400" selected>400</option>
+        <option value="800">800</option>
+        <option value="1200">1200</option>
+      </select>
+    </div>
+    
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Color</span>
+      <select id="colorMode" style="flex-grow:1">
+        <option value="escape">Escape time (smooth)</option>
+        <option value="period" selected>Detected period</option>
+        <option value="hybrid">Hybrid</option>
+      </select>
+    </div>
+    
+    <div class="ctrl-row">
+      <button id="resetView">Reset View</button>
+    </div>
+    
+    <div class="status-text" id="status">Initializing...</div>
+    
+    <div class="legend">
+      <span><span class="dot" style="background:#3d7fd9"></span>escaping</span>
+      <span><span class="dot" style="background:#f2a114"></span>per 2</span>
+      <span><span class="dot" style="background:#5acc4d"></span>per 4</span>
+      <span><span class="dot" style="background:#4066e6"></span>per 6</span>
+      <span><span class="dot" style="background:#8b5cf6"></span>per 8+</span>
+      <span><span class="dot" style="background:#0c0c10;border:1px solid #444"></span>wander</span>
+    </div>
+  </div>
+
+  <div class="orbit-panel" id="orbitPanel">
+    <canvas id="orbitCv" width="140" height="140"></canvas>
+    <span class="orbit-label">orbit trace</span>
+  </div>
+
+  <div class="hover-info" id="hoverInfo"></div>
+  
+  <div class="hint">Drag to Pan &nbsp;·&nbsp; Scroll to Zoom &nbsp;·&nbsp; Click to Visualize Orbit</div>
+</div>
+
+<script>
+(function(){
+  var app = document.getElementById('app');
+  var canvas = document.getElementById('cv');
+  var overlay = document.getElementById('overlay');
+  var ctx = overlay.getContext('2d');
+  var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  
+  var orbitPanel = document.getElementById('orbitPanel');
+  var orbitCv = document.getElementById('orbitCv');
+  var hoverInfo = document.getElementById('hoverInfo');
+  
+  // --- 4D Parameter State ---
+  var labels = { z_re: 'Re(z0)', z_im: 'Im(z0)', c_re: 'Re(c)', c_im: 'Im(c)' };
+  var axisBounds = {
+    z_re: { min: -1.2, max: 0.3 },
+    z_im: { min: -0.8, max: 0.8 },
+    c_re: { min: 0.30, max: 1.05 },
+    c_im: { min: -0.8, max: 0.8 }
+  };
+  
+  var params = { z_re: 0.0, z_im: 0.0, c_re: 0.675, c_im: 0.0 };
+  var xAxis = 'c_re';
+  var yAxis = 'z_im';
+  
+  var viewCenter = [0.675, 0.0];
+  var viewZoom = 1.0;
+  
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0;
+
+  function getBounds() {
+    var ax = axisBounds[xAxis];
+    var ay = axisBounds[yAxis];
+    var aspect = W / H;
+    var baseSpanX = ax.max - ax.min;
+    var baseSpanY = ay.max - ay.min;
+    var baseAspect = baseSpanX / baseSpanY;
+
+    var spanX, spanY;
+    if (aspect > baseAspect) {
+      spanY = baseSpanY / viewZoom;
+      spanX = spanY * aspect;
+    } else {
+      spanX = baseSpanX / viewZoom;
+      spanY = spanX / aspect;
+    }
+    return {
+      minX: viewCenter[0] - spanX / 2, maxX: viewCenter[0] + spanX / 2,
+      minY: viewCenter[1] - spanY / 2, maxY: viewCenter[1] + spanY / 2
+    };
+  }
+
+  // --- WebGL Shader Setup ---
+  var vsSource = `attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0.0, 1.0); }`;
+
+  var fsSource = `
+    precision highp float;
+    uniform int u_axisX;
+    uniform int u_axisY;
+    uniform vec4 u_base_params; // x=z_re, y=z_im, z=c_re, w=c_im
+    uniform vec2 u_minBounds;
+    uniform vec2 u_maxBounds;
+    uniform vec2 u_resolution;
+    uniform int u_maxIter;
+    uniform int u_colorMode;
+
+    vec3 escapeColor(float t) {
+      if (t < 0.25) {
+        float u = t / 0.25;
+        return vec3(10.0 + u * 20.0, 20.0 + u * 60.0, 60.0 + u * 120.0) / 255.0;
+      } else if (t < 0.5) {
+        float u = (t - 0.25) / 0.25;
+        return vec3(30.0 + u * 40.0, 80.0 + u * 100.0, 180.0 - u * 60.0) / 255.0;
+      } else if (t < 0.75) {
+        float u = (t - 0.5) / 0.25;
+        return vec3(70.0 + u * 140.0, 180.0 + u * 60.0, 120.0 - u * 80.0) / 255.0;
+      } else {
+        float u = (t - 0.75) / 0.25;
+        return vec3(210.0 + u * 45.0, 240.0 - u * 40.0, 40.0 + u * 60.0) / 255.0;
+      }
+    }
+
+    vec3 getPeriodColor(int p) {
+      float idx = mod(float(p - 1), 10.0);
+      if (idx < 0.5) return vec3(61.0, 127.0, 217.0) / 255.0;
+      if (idx < 1.5) return vec3(242.0, 160.0, 20.0) / 255.0;
+      if (idx < 2.5) return vec3(90.0, 204.0, 77.0) / 255.0;
+      if (idx < 3.5) return vec3(64.0, 102.0, 230.0) / 255.0;
+      if (idx < 4.5) return vec3(139.0, 92.0, 246.0) / 255.0;
+      if (idx < 5.5) return vec3(38.0, 179.0, 191.0) / 255.0;
+      if (idx < 6.5) return vec3(217.0, 73.0, 73.0) / 255.0;
+      if (idx < 7.5) return vec3(242.0, 199.0, 40.0) / 255.0;
+      if (idx < 8.5) return vec3(204.0, 51.0, 191.0) / 255.0;
+      return vec3(140.0, 64.0, 217.0) / 255.0;
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+      float valX = mix(u_minBounds.x, u_maxBounds.x, uv.x);
+      float valY = mix(u_minBounds.y, u_maxBounds.y, uv.y);
+
+      vec4 p = u_base_params;
+      if (u_axisX == 0) p.x = valX; else if (u_axisX == 1) p.y = valX;
+      else if (u_axisX == 2) p.z = valX; else if (u_axisX == 3) p.w = valX;
+
+      if (u_axisY == 0) p.x = valY; else if (u_axisY == 1) p.y = valY;
+      else if (u_axisY == 2) p.z = valY; else if (u_axisY == 3) p.w = valY;
+
+      vec2 z = vec2(p.x, p.y);
+      vec2 c = vec2(p.z, p.w);
+
+      float bail2 = 100.0;
+      float tol2 = 1.6e-5;
+      int escIter = -1;
+
+      for (int k = 0; k < 1200; k++) {
+        if (k >= u_maxIter) break;
+        float r2 = dot(z, z) + 1e-12;
+        vec2 dz = vec2(z.x * z.x, z.x * z.y) / r2;
+        z = z + dz - c;
+        if (dot(z, z) > bail2) { escIter = k; break; }
+      }
+
+      if (escIter >= 0) {
+        float t = float(escIter) / float(u_maxIter);
+        if (u_colorMode == 1 || u_colorMode == 2) {
+          float gray = floor(30.0 + t * 40.0);
+          gl_FragColor = vec4((gray+10.0)/255.0, (gray+20.0)/255.0, (gray+50.0)/255.0, 1.0);
+        } else {
+          gl_FragColor = vec4(escapeColor(t), 1.0);
+        }
+        return;
+      }
+
+      vec2 ref = z;
+      int period = 0;
+      bool escLater = false;
+      int maxCheck = 120;
+      if (maxCheck > int(float(u_maxIter) * 0.3)) maxCheck = int(float(u_maxIter) * 0.3);
+
+      for (int k = 1; k <= 120; k++) {
+        if (k > maxCheck) break;
+        float r2 = dot(z, z) + 1e-12;
+        vec2 dz = vec2(z.x * z.x, z.x * z.y) / r2;
+        z = z + dz - c;
+        if (dot(z, z) > bail2) { escLater = true; break; }
+        if (dot(z - ref, z - ref) < tol2) { period = k; break; }
+      }
+
+      if (escLater) {
+        if (u_colorMode == 1 || u_colorMode == 2) {
+          gl_FragColor = vec4(45.0/255.0, 55.0/255.0, 85.0/255.0, 1.0);
+        } else {
+          gl_FragColor = vec4(escapeColor(0.92), 1.0);
+        }
+      } else if (period > 0) {
+        vec3 pc = getPeriodColor(period);
+        if (u_colorMode == 0) {
+          float bright = 0.6 + 0.4 * mod(float(period - 1), 3.0) / 2.0;
+          gl_FragColor = vec4(min(pc * bright, vec3(1.0)), 1.0); 
+        } else {
+          gl_FragColor = vec4(pc, 1.0);
+        }
+      } else {
+        if (u_colorMode == 2) {
+          gl_FragColor = vec4(18.0/255.0, 22.0/255.0, 35.0/255.0, 1.0);
+        } else {
+          gl_FragColor = vec4(12.0/255.0, 12.0/255.0, 16.0/255.0, 1.0);
+        }
+      }
+    }
+  `;
+
+  function compileShader(type, source) {
+    var shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(shader));
+    return shader;
+  }
+
+  var program = gl.createProgram();
+  gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+  gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+  gl.linkProgram(program);
+  gl.useProgram(program);
+
+  var positionBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var a_position = gl.getAttribLocation(program, "a_position");
+  gl.enableVertexAttribArray(a_position);
+  gl.vertexAttribPointer(a_position, 2, gl.FLOAT, false, 0, 0);
+
+  var u_axisX = gl.getUniformLocation(program, "u_axisX");
+  var u_axisY = gl.getUniformLocation(program, "u_axisY");
+  var u_base_params = gl.getUniformLocation(program, "u_base_params");
+  var u_minBounds = gl.getUniformLocation(program, "u_minBounds");
+  var u_maxBounds = gl.getUniformLocation(program, "u_maxBounds");
+  var u_resolution = gl.getUniformLocation(program, "u_resolution");
+  var u_maxIter = gl.getUniformLocation(program, "u_maxIter");
+  var u_colorMode = gl.getUniformLocation(program, "u_colorMode");
+
+  // --- UI & Overlay ---
+  function buildSliders() {
+    var allParams = ['z_re', 'z_im', 'c_re', 'c_im'];
+    var remaining = allParams.filter(p => p !== xAxis && p !== yAxis);
+    var container = document.getElementById('sliders');
+    container.innerHTML = '';
+    
+    remaining.forEach(p => {
+      var min = axisBounds[p].min;
+      var max = axisBounds[p].max;
+      var step = (max - min) / 1000;
+      var val = params[p];
+      container.insertAdjacentHTML('beforeend', `
+        <div class="ctrl-row">
+          <span style="font-size:12px;min-width:45px">${labels[p]}</span>
+          <input type="range" id="slider_${p}" min="${min}" max="${max}" step="${step}" value="${val}">
+          <span id="out_${p}" style="font-size:12px;min-width:35px;text-align:right">${val.toFixed(2)}</span>
+        </div>
+      `);
+    });
+    
+    remaining.forEach(p => {
+      document.getElementById('slider_'+p).addEventListener('input', function(e) {
+        params[p] = parseFloat(e.target.value);
+        document.getElementById('out_'+p).textContent = params[p].toFixed(2);
+        scheduleRender();
+      });
+    });
+  }
+
+  function drawOverlay() {
+    var b = getBounds();
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]);
+    
+    for (var n=2; n<=8; n++){
+      var xv = 1 - 1/n;
+      if (xAxis === 'c_re') {
+        if (xv < b.minX || xv > b.maxX) continue;
+        var px = (xv - b.minX) / (b.maxX - b.minX) * W;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+      }
+      if (yAxis === 'c_re') {
+        if (xv < b.minY || xv > b.maxY) continue;
+        var py = (b.maxY - xv) / (b.maxY - b.minY) * H;
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+      }
+    }
+    
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    if (0 >= b.minX && 0 <= b.maxX) {
+      var px0 = (0 - b.minX) / (b.maxX - b.minX) * W;
+      ctx.beginPath(); ctx.moveTo(px0, 0); ctx.lineTo(px0, H); ctx.stroke();
+    }
+    if (0 >= b.minY && 0 <= b.maxY) {
+      var py0 = (b.maxY - 0) / (b.maxY - b.minY) * H;
+      ctx.beginPath(); ctx.moveTo(0, py0); ctx.lineTo(W, py0); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  var needsRender = false;
+  function scheduleRender() {
+    if (needsRender) return;
+    needsRender = true;
+    requestAnimationFrame(function() {
+      needsRender = false;
+      render();
+    });
+  }
+
+  function render() {
+    var b = getBounds();
+    document.getElementById('status').innerHTML = 
+      '<b>X Axis:</b> ' + labels[xAxis] + ' [' + b.minX.toFixed(4) + ', ' + b.maxX.toFixed(4) + ']<br>' +
+      '<b>Y Axis:</b> ' + labels[yAxis] + ' [' + b.minY.toFixed(4) + ', ' + b.maxY.toFixed(4) + ']<br>' +
+      '<b>Zoom:</b> ' + viewZoom.toFixed(2) + 'x';
+
+    var axisInt = { z_re: 0, z_im: 1, c_re: 2, c_im: 3 };
+    var maxIter = parseInt(document.getElementById('iterSelect').value);
+    var colorMode = document.getElementById('colorMode').selectedIndex;
+    
+    gl.uniform1i(u_axisX, axisInt[xAxis]);
+    gl.uniform1i(u_axisY, axisInt[yAxis]);
+    gl.uniform4f(u_base_params, params.z_re, params.z_im, params.c_re, params.c_im);
+    gl.uniform2f(u_minBounds, b.minX, b.minY);
+    gl.uniform2f(u_maxBounds, b.maxX, b.maxY);
+    gl.uniform2f(u_resolution, canvas.width, canvas.height);
+    gl.uniform1i(u_maxIter, maxIter);
+    gl.uniform1i(u_colorMode, colorMode);
+    
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    drawOverlay();
+  }
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    overlay.width = canvas.width; overlay.height = canvas.height;
+    overlay.style.width = W + 'px'; overlay.style.height = H + 'px';
+    scheduleRender();
+  }
+
+  function resetView() {
+    var ax = axisBounds[xAxis]; var ay = axisBounds[yAxis];
+    viewCenter = [(ax.min + ax.max)/2, (ay.min + ay.max)/2];
+    viewZoom = 1.0;
+    scheduleRender();
+  }
+
+  // --- Mouse Interaction (Pan, Zoom, Hover, Click) ---
+  var isMouseDown = false;
+  var mouseDownPos = null;
+  var isDragging = false;
+
+  app.addEventListener('mousedown', function(e) {
+    if (e.target.closest('#panel')) return;
+    isMouseDown = true;
+    mouseDownPos = {x: e.clientX, y: e.clientY};
+    isDragging = false;
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    // Hover Info Update
+    if (W > 0 && !e.target.closest('#panel')) {
+      var b = getBounds();
+      var mx = e.clientX;
+      var my = e.clientY;
+      var mathX = b.minX + mx * (b.maxX - b.minX) / W;
+      var mathY = b.maxY - my * (b.maxY - b.minY) / H;
+      hoverInfo.innerHTML = labels[xAxis] + ': ' + mathX.toFixed(4) + '<br>' + labels[yAxis] + ': ' + mathY.toFixed(4);
+      hoverInfo.classList.add('visible');
+    } else {
+      hoverInfo.classList.remove('visible');
+    }
+
+    // Dragging logic
+    if (!isMouseDown) return;
+    var dx = e.clientX - mouseDownPos.x;
+    var dy = e.clientY - mouseDownPos.y;
+    
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      if (!isDragging) {
+        isDragging = true;
+        app.classList.add('dragging');
+      }
+    }
+
+    if (isDragging) {
+      var b = getBounds();
+      var dxMath = dx * (b.maxX - b.minX) / W;
+      var dyMath = dy * (b.maxY - b.minY) / H;
+      viewCenter[0] -= dxMath;
+      viewCenter[1] += dyMath;
+      mouseDownPos = {x: e.clientX, y: e.clientY};
+      scheduleRender();
+    }
+  });
+
+  window.addEventListener('mouseup', function(e) {
+    if (!isMouseDown) return;
+    if (!isDragging && !e.target.closest('#panel')) {
+      // It's a click! Visualize Orbit
+      var rect = canvas.getBoundingClientRect();
+      var mx = e.clientX - rect.left;
+      var my = e.clientY - rect.top;
+      var b = getBounds();
+      var mathX = b.minX + mx * (b.maxX - b.minX) / W;
+      var mathY = b.maxY - my * (b.maxY - b.minY) / H;
+
+      var clickParams = { ...params };
+      clickParams[xAxis] = mathX;
+      clickParams[yAxis] = mathY;
+      
+      drawOrbit(clickParams.z_re, clickParams.z_im, clickParams.c_re, clickParams.c_im);
+    }
+    isMouseDown = false;
+    isDragging = false;
+    app.classList.remove('dragging');
+  });
+
+  app.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    if (e.target.closest('#panel')) return;
+    var rect = canvas.getBoundingClientRect();
+    var mx = e.clientX - rect.left; 
+    var my = e.clientY - rect.top;
+    
+    var b = getBounds();
+    var mathX = b.minX + mx * (b.maxX - b.minX) / W;
+    var mathY = b.maxY - my * (b.maxY - b.minY) / H;
+
+    var zoomFactor = e.deltaY < 0 ? 1.15 : 1/1.15;
+    viewZoom *= zoomFactor;
+    viewZoom = Math.max(0.1, Math.min(viewZoom, 100000));
+
+    var newB = getBounds();
+    var newMathX = newB.minX + mx * (newB.maxX - newB.minX) / W;
+    var newMathY = newB.maxY - my * (newB.maxY - newB.minY) / H;
+
+    viewCenter[0] += mathX - newMathX;
+    viewCenter[1] += mathY - newMathY;
+    scheduleRender();
+  }, { passive: false });
+
+  // --- Orbit Visualization ---
+  function drawOrbit(zx0, zy0, ccx, ccy) {
+    var octx = orbitCv.getContext('2d');
+    octx.clearRect(0, 0, 140, 140);
+    octx.fillStyle = '#08080c';
+    octx.fillRect(0, 0, 140, 140);
+
+    var zx = zx0, zy = zy0;
+    if (Math.abs(zx) < 1e-9 && Math.abs(zy) < 1e-9) zy = 1e-6;
+    var pts = [];
+    var bail2 = 100;
+    
+    for (var k = 0; k < 80; k++) {
+      pts.push({x: zx, y: zy});
+      var r = Math.sqrt(zx * zx + zy * zy);
+      var th = Math.atan2(zy, zx);
+      var kick = r + Math.cos(th);
+      var nzx = kick * Math.cos(th) - ccx;
+      var nzy = kick * Math.sin(th) - ccy;
+      zx = nzx; zy = nzy;
+      if (zx * zx + zy * zy > bail2) break;
+    }
+
+    if (pts.length < 2) return;
+    var xs = pts.map(function(p){return p.x;});
+    var ys = pts.map(function(p){return p.y;});
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var pad = 0.15;
+    var rangeX = maxX - minX || 1;
+    var rangeY = maxY - minY || 1;
+    minX -= rangeX * pad; maxX += rangeX * pad;
+    minY -= rangeY * pad; maxY += rangeY * pad;
+    var scX = 130 / (maxX - minX);
+    var scY = 130 / (maxY - minY);
+    var sc = Math.min(scX, scY);
+    var offX = 5 + (130 - (maxX - minX) * sc) / 2 - minX * sc;
+    var offY = 5 + (130 - (maxY - minY) * sc) / 2 - minY * sc;
+
+    // Grid
+    octx.strokeStyle = 'rgba(255,255,255,0.06)';
+    octx.lineWidth = 1;
+    octx.beginPath();
+    for (var gx = Math.floor(minX); gx <= Math.ceil(maxX); gx++) {
+      var px = offX + gx * sc;
+      octx.moveTo(px, 0); octx.lineTo(px, 140);
+    }
+    for (var gy = Math.floor(minY); gy <= Math.ceil(maxY); gy++) {
+      var py = offY + gy * sc;
+      octx.moveTo(0, py); octx.lineTo(140, py);
+    }
+    octx.stroke();
+
+    // Path
+    octx.strokeStyle = 'rgba(61,127,217,0.7)';
+    octx.lineWidth = 1.5;
+    octx.beginPath();
+    for (var i = 0; i < pts.length; i++) {
+      var px = offX + pts[i].x * sc;
+      var py = offY + pts[i].y * sc;
+      if (i === 0) octx.moveTo(px, py); else octx.lineTo(px, py);
+    }
+    octx.stroke();
+
+    // Points
+    for (var i = 0; i < pts.length; i++) {
+      var px = offX + pts[i].x * sc;
+      var py = offY + pts[i].y * sc;
+      var alpha = 0.3 + 0.7 * (i / (pts.length - 1));
+      octx.fillStyle = i === 0 ? 'rgba(242,160,20,0.9)' : 'rgba(61,127,217,' + alpha + ')';
+      octx.beginPath();
+      octx.arc(px, py, i === 0 ? 3 : 2, 0, Math.PI * 2);
+      octx.fill();
+    }
+
+    orbitPanel.classList.add('visible');
+  }
+
+  // --- Event Listeners ---
+  function onAxisChange(changedId) {
+    var xVal = document.getElementById('axisX').value;
+    var yVal = document.getElementById('axisY').value;
+    if (xVal === yVal) {
+      var opts = ['z_re','z_im','c_re','c_im'];
+      for(var i=0; i<opts.length; i++) {
+        if(opts[i] !== xVal) {
+          if(changedId === 'axisX') {
+            yAxis = opts[i]; document.getElementById('axisY').value = yAxis;
+          } else {
+            xAxis = opts[i]; document.getElementById('axisX').value = xAxis;
+          }
+          break;
+        }
+      }
+    } else {
+      xAxis = xVal; yAxis = yVal;
+    }
+    buildSliders(); resetView();
+  }
+
+  document.getElementById('axisX').addEventListener('change', function() { onAxisChange('axisX'); });
+  document.getElementById('axisY').addEventListener('change', function() { onAxisChange('axisY'); });
+  document.getElementById('resetView').onclick = resetView;
+  document.getElementById('iterSelect').addEventListener('change', scheduleRender);
+  document.getElementById('colorMode').addEventListener('change', scheduleRender);
+  window.addEventListener('resize', resize);
+
+  // Init
+  buildSliders();
+  resize();
+})();
+</script>
+</body>
+</html>

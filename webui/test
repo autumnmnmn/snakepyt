@@ -7,16 +7,16 @@ site="$root/sites/$name"
 common="$root/common"
 [[ -d "$site/content" ]] || { echo "unknown site: $name" >&2; exit 1; }
 
-scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/wrangler-$name.XXXXXX")
+scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/dev_$name_XXXXXX")
 mirror=$scratch/mirror stage=$scratch/stage out=$scratch/serve/content events=$scratch/events
 mkdir -p "$mirror/common" "$mirror/site" "$stage" "$out"
 mkfifo "$events"
 
 ino= loop=
 cleanup() { kill "$ino" "$loop" 2>/dev/null || true; rm -rf "$scratch"; }
-trap cleanup EXIT   # installed early: a failed first sync no longer leaks tmpfs
+trap cleanup EXIT
 
-cat > "$scratch/serve/_headers" <<'EOF'
+cat > "$out/_headers" <<'EOF'
 /*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp

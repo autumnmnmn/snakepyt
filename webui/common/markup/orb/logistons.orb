@@ -12,8 +12,7 @@ $css {
 article {
 
 hgroup {
-    h1 {  }
-
+    h1 { The Logiston Experiments }
 }
 hr {}
 

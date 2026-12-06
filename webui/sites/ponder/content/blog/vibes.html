@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta property="og:image" content="/media/other/vibed.png">
+        <meta property="og:title" content="Vibes">
+        <meta property="og:description" content="The Slop Files :3">
+        <title>Vibes</title>
+        <link rel="icon" href="/media/favicon.png">
+        <link rel="preload" href="/media/latinmodern-math.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
+        <link id="themeLink" rel="stylesheet" type="text/css" href="/style/theme/themes.css">
+        <link rel="stylesheet" type="text/css" href="/style/main.css">
+    <style>
+
+.theme-panel {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 1;
+    font-size: 1rem;
+}
+
+.theme-panel button {
+    color: var(--main-solid);
+    background-color: var(--main-background);
+    border-radius: 0.2rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    line-height: 1.6rem;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    user-select: none;
+}
+
+[data-theme="whiteboard"] .theme-panel .button-wrapper.whiteboard {
+}
+
+[data-theme="blackboard"] .theme-panel button[data-theme="blackboard"],
+[data-theme="whiteboard"] .theme-panel button[data-theme="whiteboard"],
+[data-theme="volcano"] .theme-panel button[data-theme="volcano"],
+[data-theme="glacier"] .theme-panel button[data-theme="glacier"]
+{
+    text-decoration: underline;
+    border: 1px solid var(--main-faded);
+    line-height: 1.5rem;
+}
+
+</style><style>
+
+h3 a {
+    font-weight: normal;
+    color: var(--main-accent);
+}
+
+h3 a:visited {
+    color: var(--main-solid);
+}
+
+</style><style>
+    .math-inline {
+        display: inline-block;
+        vertical-align: bottom;
+    }
+
+    .math-inline math {
+        display: inline-block;
+    }
+
+    @supports (display: inline math) {
+        .math-inline math {
+            display: inline math;
+            padding-bottom: 0;
+        }
+    }
+
+    .math-block {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+
+    section > .math-block {
+        margin-left: calc(max((100% - var(--content-width)) / 2, 0px));
+    }
+
+    .math-block math {
+        display: block;
+        border-left: 3px double var(--main-faded);
+        padding-left: 0.75rem;
+    }
+
+    .math-block math:not(last-child) {
+        /*
+        padding-bottom: 0.5em;
+        */
+    }
+
+    @supports (display: math) {
+        .math-block math {
+            display: math;
+            width: max-content;
+            max-width: max-content;
+        }
+    }
+</style></head>
+    <body data-dynamic="false" data-theme="whiteboard" data-font="serif">
+        <script type="module">
+            document.body.dataset.dynamic = true;
+        </script>
+        <script src="/code/core.js"></script><div class="hell"></div>
+        <script type="module" src="/code/main.js"></script>
+        
+    
+
+
+
+
+<script class="to-replace">$replace(document.currentScript, "theme", ...[], "");</script><article><hgroup><h1> Vibe Projects</h1></hgroup><hr><nav class="contents" id="contents"><h2>Contents</h2><ol type="I"><li class="numberless"><a href="#intro">Caveat Emptor</a></li><li class="numberless"><a href="#math">Math Stuff</a></li><li class="numberless"><a href="#games">Games</a></li><li class="numberless"><a href="#other">Other</a></li></ol></nav><section><hgroup><h2 id="intro">❖ Caveat Emptor</h2><p><a href="#contents">↩ contents</a></p></hgroup><p> In the past few years I've occasionally had LLMs make little interactive demos for me, usually as standalone html pages, to satisfy my idle curiosity about one thing or another. This page is just a directory for these. None of these projects are especially polished, the UX is often somewhat bizarre, and in many cases I haven't even glanced at the code.</p></section><section><hgroup><h2 id="math">❖ Math Stuff</h2><p><a href="#contents">↩ contents</a></p></hgroup><h3> <a href="/vibe/cars.html"> BML Traffic Model</a></h3><p> The BML traffic model is a 2d cellular automaton that you can read about on its <a href="https://en.wikipedia.org/wiki/Biham%E2%80%93Middleton%E2%80%93Levine_traffic_model">wikipedia page</a>. It's a pretty simple set of rules and exhibits interesting phase-change behavior. This implementation allows the user to introduce more than just two types of cars, and change their movement vectors and colors. It also lets the user specify arbitrary boundary conditions, via an arcane and undocumented scheme that I've long since forgotten.</p><h3> <a href="/vibe/hyper_snowflake_6.html">Reiter's Snowflake CA</a></h3><p>A cellular automaton by Clifford Reiter in the paper “A local cellular model for snow crystal growth”. Originally, this is done on a hexagonal grid. In this implemenation, however, there are several topologies to choose from, including a hyperbolic plane, an icosphere, and some alternate tilings of the plane (though these last ones are broken and I haven't bothered to fix them).</p><h3> <a href="/vibe/lyap_3d.html">Lyapunov Sheets</a></h3><p>An unusual view of the logistic Lyapunov fractal; I have much to say on what that is, and will in the (hopefully near) future publish some posts about them, as well as a more typical (and more polished) interactive explorer. This 3d version allows the simultaneous visualization of different sequence offsets.</p><h3> <a href="/vibe/polynomials.html">Polynomials</a></h3><p>Eigenvalues of a random matrix (equivalently, solutions of a random polynomial) parametrized by points from various topologies; this can be understood ultimately as random smooth mappings of various primitive surfaces into a high-dimensional space, stretching and twisting them and such, then projecting back down to 2d. Heavily inspired by <a href="https://bsky.app/profile/sconradi.bsky.social/post/3m6a3ij6k5s2w">the incredible work of Simone Canradi</a>. Basically I couldn't immediately tell how the original image was made but thought it looked incredible and wanted to understand it, so I chatted with an LLM about it to figure out what the formulae in the linked image were getting at, and once I felt I understood that, I had a model cook up an interactive implementation of the idea, with various parameters for me to play with.</p><p>I highly recommend taking a look at <a href="https://profconradi.com/">Conradi's other work</a> as well, it's marvelous.</p><h3> <a href="/vibe/ps_sweep_final.html">3d Projective-Shift Visualization</a></h3><p>A visualization of a discontinuous discrete dynamical system I find interesting and will eventually be publishing a post about alongside a more polished 2d renderer of it; the system itself, which I've taken to calling the “projective shift map”, is 2d; a mapping from the plane to the plane that involves decomposing the plane into the set of lines through the origin and then moving those lines around, and composing this operation with an ordinary planar translation. This produces a discontinuity at the origin. Perhaps a more natural setting for the operation prior to the translation is as a fiber-preserving map on the real unoriented blowup construed as the tautological line bundle. Anyway, there's a particularly “simple” case of this type of map that I have taken a particular interest in, and it's parametrized by a real number between 0.5 and 1. In this visualization, we sweep across the entire range, and place a point wherever we detect by numerical simulation that the system has a bounded orbit.</p><h3> <a href="/vibe/bifur_scan_combined.html">2d Projective-Shift Visualization</a></h3><p>Another visualization; in this case, we allow a complex parameter; thus we have a complex “initial condition” <math><msub><mi>z</mi><mn>0</mn></msub></math>, and a complex parameter <math><mi>c</mi></math>, yielding a total of 4 real parameters to tune; the user can select which two parameters they want to sweep across for the visualization, and which two they want to pick one value at a time for.</p><p>If you set the x-axis and y-axis to Im(<math><msub><mi>z</mi><mn>0</mn></msub></math>) and Re(<math><msub><mi>z</mi><mn>0</mn></msub></math>) and set Im(<math><mi>c</mi></math>) to 0, this becomes the “classic” way of visualizing the most “canonical” projective shift map; that is, the one I've spent the most time looking at, fascinated by the figures that arise. Particularly interesting changes in the system's behavior arise at values of Re(<math><mi>c</mi></math>) near to <math><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>)</mo></mrow></math> for natural <math><mi>n</mi></math>. While the most general conception of projective shift maps that I've tried to define can be a bit of a pain to express, this most basic version of the map can be expressed simply as:</p><div class="math-block"><math><msub><mi>z</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><mo>(</mo><mrow><mo>|</mo><msub><mi>z</mi><mi>n</mi></msub><mo>|</mo></mrow><mo>+</mo><mi>cos</mi><mrow><mo>(</mo><mi>arg</mi><mrow><mo>(</mo><msub><mi>z</mi><mi>n</mi></msub><mo>)</mo></mrow><mo>)</mo></mrow><mo>)</mo></mrow><mi>exp</mi><mrow><mo>(</mo><mi>arg</mi><mrow><mo>(</mo><msub><mi>z</mi><mi>n</mi></msub><mo>)</mo></mrow><mi>i</mi><mo>)</mo></mrow></math></div></section><section><hgroup><h2 id="games">❖ Games</h2><p><a href="#contents">↩ contents</a></p></hgroup><h3> <a href="/vibe/checks.html"> Checks</a></h3><p> A little game about checking and unchecking boxes. Based on a puzzle posed in a Youtube short by Grant Sanderson.</p><h3> <a href="/vibe/tetris.html">Wretched Tetris</a></h3><p>All the tetrominos are rotated 45 degrees, or an eighth of a turn and thus <math><mfrac><mn>1</mn><mn>8</mn></mfrac><mi>τ</mi></math> radians, to use more natural units; or one might prefer the more traditional expression as a quarter-half-turn, <math><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>π</mi></math> radians. In actuality, in order to fit diagonally on the lattice, there is also a scaling-up by <math><msup><mn>2</mn><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msup></math>, so the most natural expression of the transformation is as a complex factor <math><msup><mn>2</mn><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msup><mo>·</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mrow><mi>τ</mi><mi>i</mi></mrow><mn>8</mn></mfrac><mo>)</mo></mrow></math>. But there is no way to express this transformation that makes it a good idea to do it to your tetrominos. The resulting game is absolutely miserable, an abomination.</p></section><section><hgroup><h2 id="other">❖ Other</h2><p><a href="#contents">↩ contents</a></p></hgroup><h3> <a href="/vibe/styleshoot.html"> Styleshoot</a></h3><p> A minimalist CSS playground. You can define a tree of nested divs; each line defines the classes that will be applied to the div, and the indentation determines the nesting. You can then write whatever CSS you want to be applied to the tree.</p></section></article></body></html>

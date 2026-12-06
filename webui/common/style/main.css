@@ -129,6 +129,14 @@ h3 {
     max-width: var(--content-width);
 }
 
+h2 {
+    max-width: var(--content-width);
+}
+
+section > h2 {
+    margin: auto;
+}
+
 hgroup p {
     padding-left: 1em;
     font-size: 0.8em;

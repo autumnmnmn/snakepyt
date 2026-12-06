@@ -1,38 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
 
-if [ -z "$1" ]; then
-    exit
-else
-    TARGET="sites/$1"
-fi
+root=$PWD
+name=${1:-}
+[[ -n $name ]] || { echo "usage: deploy <site>" >&2; exit 1; }
+site="$root/sites/$name"
+common="$root/common"
+[[ -d "$site/content" ]] || { echo "unknown site: $name" >&2; exit 1; }
 
-mkdir sites/_deploy/content
+scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/deploy_$name_XXXXXX")
+trap 'rm -rf "$scratch"' EXIT
 
-cat > sites/_deploy/content/_headers <<'EOF'
+serve=$scratch/serve content=$serve/content
+mkdir -p "$content"
+
+# '**' crosses slashes -> media/<any depth>/input never ships
+rsync -aL --exclude='/media/**/input/' "$site/content/" "$content/"
+# no-clobber, same as test's cp -aln: site content wins over common
+rsync -aL --ignore-existing --exclude='/media/**/input/' "$common/" "$content/"
+
+cat > "$content/_headers" <<'EOF'
 /*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 EOF
 
-src="$(pwd)/$TARGET/content"
-find "$src" -path "$src/media/*/input" -prune -o -type f -print0 | while IFS= read -r -d '' f; do
-  rel="${f#"$src/"}"
-  dest="sites/_deploy/content/$rel"
-  mkdir -p "$(dirname "$dest")"
-  ln -sn "$f" "$dest"
-done
-
-cp -ans "$(pwd)"/common/* sites/_deploy/content/
-
-ln -s "$(pwd)/$TARGET/wrangler.jsonc" "./sites/_deploy/wrangler.jsonc"
-
-cd sites/_deploy || exit
+cp "$root/sites/_deploy/_worker.js" "$serve/_worker.js"
+cp "$site/wrangler.jsonc" "$serve/wrangler.jsonc"
 
 export PATH="$HOME/.nvm/versions/node/v20.20.0/bin:$PATH"
 
+cd "$serve"
 wrangler deploy
-
-cd - || exit
-
-rm sites/_deploy/wrangler.jsonc
-rm -rf sites/_deploy/content
 

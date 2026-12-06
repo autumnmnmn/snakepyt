@@ -23,6 +23,9 @@ $css(`
         padding-top: 0.5rem;
         overflow-x: auto;
         padding-bottom: 0.5rem;
+    }
+
+    section > .math-block {
         margin-left: calc(max((100% - var(--content-width)) / 2, 0px));
     }
 

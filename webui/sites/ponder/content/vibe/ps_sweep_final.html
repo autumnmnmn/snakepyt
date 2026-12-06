@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4D Complex Map - 3D Point Cloud (GPU Compute)</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #0c0c10;
+    font-family: system-ui, -apple-system, sans-serif; color: #e0e0e0;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; }
+  #canvas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+  #panel {
+    position: absolute; top: 20px; left: 20px;
+    background: rgba(20, 20, 28, 0.75);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 16px; border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    z-index: 10; user-select: none; width: 320px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+  #panel::-webkit-scrollbar { width: 6px; }
+  #panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+
+  .section-title {
+    font-size: 12px; font-weight: bold; color: #fff;
+    margin-top: 15px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .status-text {
+    font-size: 11px; color: #a0a0b0; margin-bottom: 12px;
+    line-height: 1.5; word-break: break-all;
+    background: rgba(0,0,0,0.2); padding: 8px; border-radius: 6px;
+  }
+  .legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #a0a0b0;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;
+    margin-top: 10px;
+  }
+  .legend span { display: flex; align-items: center; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; }
+  select, input[type=range] {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; border-radius: 6px;
+  }
+  select { padding: 4px 8px; font-size: 12px; flex-grow: 1; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    height: 4px; border: none; outline: none; flex-grow: 1;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; cursor: pointer; border: none;
+  }
+  .hint {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.5); padding: 6px 14px; border-radius: 20px;
+    z-index: 10; pointer-events: none;
+  }
+  .axis-info {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(20, 20, 28, 0.75);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 10px 14px; border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px; color: #a0a0b0; z-index: 10;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="canvas-container"></div>
+
+  <div id="panel">
+    <div class="ctrl-row">
+      <span style="font-size:14px;font-weight:bold;flex-grow:1">4D Map Point Cloud</span>
+    </div>
+
+    <div class="section-title">Parameters</div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Im(c)</span>
+      <input type="range" id="im_c_slider" min="-1.5" max="1.5" step="0.01" value="0.00">
+      <span id="im_c_out" style="font-size:12px;min-width:35px;text-align:right">0.00</span>
+    </div>
+
+    <div class="section-title">Computation (GPU)</div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Iters</span>
+      <select id="iterSelect" style="flex-grow:1">
+        <option value="200">200</option>
+        <option value="400" selected>400</option>
+        <option value="800">800</option>
+        <option value="1200">1200</option>
+        <option value="2000">2000</option>
+      </select>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Density</span>
+      <select id="gridSelect" style="flex-grow:1">
+        <option value="64">64³ (262k)</option>
+        <option value="128" selected>128³ (2M)</option>
+        <option value="192">192³ (7M)</option>
+        <option value="256">256³ (16M)</option>
+        <option value="320">320³ (32M)</option>
+        <option value="384">384³ (56M)</option>
+      </select>
+    </div>
+
+    <div class="section-title">Visualization</div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Pt Size</span>
+      <input type="range" id="sizeSlider" min="0.1" max="8.0" step="0.1" value="1.5">
+      <span id="sizeOut" style="font-size:12px;min-width:35px;text-align:right">1.5</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Opacity</span>
+      <input type="range" id="opacitySlider" min="0.1" max="1.0" step="0.05" value="1.0">
+      <span id="opacityOut" style="font-size:12px;min-width:35px;text-align:right">1.00</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">C Stretch</span>
+      <input type="range" id="stretchSlider" min="1.0" max="10.0" step="0.1" value="3.0">
+      <span id="stretchOut" style="font-size:12px;min-width:35px;text-align:right">3.0</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:45px">Blend</span>
+      <select id="blendSelect" style="flex-grow:1">
+        <option value="additive" selected>Additive</option>
+        <option value="normal">Normal</option>
+      </select>
+    </div>
+
+    <div class="section-title">Bounds Configuration</div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:75px; color:#e74c3c">Re(z0) Min</span>
+      <input type="range" class="bound-slider" id="z_re_min" min="-3" max="3" step="0.05" value="-1.5">
+      <span class="bound-out" id="z_re_min_out" style="font-size:12px;min-width:35px;text-align:right">-1.50</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:75px; color:#e74c3c">Re(z0) Max</span>
+      <input type="range" class="bound-slider" id="z_re_max" min="-3" max="3" step="0.05" value="0.5">
+      <span class="bound-out" id="z_re_max_out" style="font-size:12px;min-width:35px;text-align:right">0.50</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:75px; color:#2ecc71">Im(z0) Min</span>
+      <input type="range" class="bound-slider" id="z_im_min" min="-3" max="3" step="0.05" value="-1.0">
+      <span class="bound-out" id="z_im_min_out" style="font-size:12px;min-width:35px;text-align:right">-1.00</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:75px; color:#2ecc71">Im(z0) Max</span>
+      <input type="range" class="bound-slider" id="z_im_max" min="-3" max="3" step="0.05" value="1.0">
+      <span class="bound-out" id="z_im_max_out" style="font-size:12px;min-width:35px;text-align:right">1.00</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:75px; color:#3498db">Re(c) Min</span>
+      <input type="range" class="bound-slider" id="c_re_min" min="-3" max="3" step="0.05" value="0.5">
+      <span class="bound-out" id="c_re_min_out" style="font-size:12px;min-width:35px;text-align:right">0.50</span>
+    </div>
+    <div class="ctrl-row">
+      <span style="font-size:12px;min-width:75px; color:#3498db">Re(c) Max</span>
+      <input type="range" class="bound-slider" id="c_re_max" min="-3" max="3" step="0.05" value="1.0">
+      <span class="bound-out" id="c_re_max_out" style="font-size:12px;min-width:35px;text-align:right">1.00</span>
+    </div>
+
+    <div class="status-text" id="status">Initializing GPU...</div>
+
+    <div class="legend">
+      <span><span class="dot" style="background:#3d7fd9"></span>per 1</span>
+      <span><span class="dot" style="background:#f2a014"></span>per 2</span>
+      <span><span class="dot" style="background:#5acc4d"></span>per 3</span>
+      <span><span class="dot" style="background:#4066e6"></span>per 4</span>
+      <span><span class="dot" style="background:#8b5cf6"></span>per 5+</span>
+    </div>
+  </div>
+
+  <div class="axis-info">
+    <b style="color:#e74c3c">X Axis:</b> Re(z0)<br>
+    <b style="color:#3498db">Y Axis:</b> Re(c)<br>
+    <b style="color:#2ecc71">Z Axis:</b> Im(z0)
+  </div>
+
+  <div class="hint">Drag to Rotate &nbsp;·&nbsp; Scroll to Zoom &nbsp;·&nbsp; Right-Click to Pan</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// --- Setup Scene ---
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0c10);
+scene.fog = new THREE.FogExp2(0x0c0c10, 0.05);
+
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+// Adjusted camera to view the new vertical Y axis nicely
+camera.position.set(6, 5, 8);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+container.appendChild(renderer.domElement);
+
+if (!renderer.capabilities.isWebGL2) {
+    alert("WebGL2 is required for this visualization.");
+}
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.update();
+
+// --- Bounding Box Wireframe ---
+const boxGeom = new THREE.BoxGeometry(1, 1, 1);
+const boxEdges = new THREE.EdgesGeometry(boxGeom);
+const boxLine = new THREE.LineSegments(boxEdges, new THREE.LineBasicMaterial({ color: 0x444444, transparent: true, opacity: 0.4 }));
+scene.add(boxLine);
+
+// --- GPU Compute Pass Setup ---
+const computeMaterial = new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3,
+  uniforms: {
+    uMinBounds: { value: new THREE.Vector3() },
+    uMaxBounds: { value: new THREE.Vector3() },
+    uCIm: { value: 0.0 },
+    uMaxIter: { value: 400 },
+    uGridRes: { value: 128 },
+    uTexWidth: { value: 1024 }
+  },
+  vertexShader: `
+    void main() {
+      gl_Position = vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    precision highp float;
+    uniform vec3 uMinBounds;
+    uniform vec3 uMaxBounds;
+    uniform float uCIm;
+    uniform int uMaxIter;
+    uniform int uGridRes;
+    uniform int uTexWidth;
+    out vec4 outColor;
+
+    void main() {
+      int x = int(gl_FragCoord.x);
+      int y = int(gl_FragCoord.y);
+      int idx = x + y * uTexWidth;
+
+      if (idx >= (uGridRes * uGridRes * uGridRes)) {
+        outColor = vec4(0.0, 0.0, 0.0, 0.0);
+        return;
+      }
+
+      int i = idx % uGridRes;
+      int jk = idx / uGridRes;
+      int j = jk % uGridRes;
+      int k = jk / uGridRes;
+
+      float z_re = mix(uMinBounds.x, uMaxBounds.x, float(i) / float(uGridRes - 1));
+      float z_im = mix(uMinBounds.y, uMaxBounds.y, float(j) / float(uGridRes - 1));
+      float c_re = mix(uMinBounds.z, uMaxBounds.z, float(k) / float(uGridRes - 1));
+
+      float zr = z_re, zi = z_im;
+      float cr = c_re, ci = uCIm;
+      bool escaped = false;
+
+      for (int it = 0; it < 3000; it++) {
+        if (it >= uMaxIter) break;
+        float r2 = zr*zr + zi*zi + 1e-12;
+        if (r2 > 100.0) { escaped = true; break; }
+        float dz_r = (zr*zr) / r2;
+        float dz_i = (zr*zi) / r2;
+        zr = zr + dz_r - cr;
+        zi = zi + dz_i - ci;
+      }
+
+      if (escaped) {
+        outColor = vec4(0.0, 0.0, 0.0, 0.0);
+        return;
+      }
+
+      float ref_r = zr, ref_i = zi;
+      int period = 0;
+      int maxCheck = 120;
+      if (maxCheck > int(float(uMaxIter) * 0.3)) maxCheck = int(float(uMaxIter) * 0.3);
+
+      for (int it = 1; it <= 120; it++) {
+        if (it > maxCheck) break;
+        float r2 = zr*zr + zi*zi + 1e-12;
+        if (r2 > 100.0) { escaped = true; break; }
+        float dz_r = (zr*zr) / r2;
+        float dz_i = (zr*zi) / r2;
+        zr = zr + dz_r - cr;
+        zi = zi + dz_i - ci;
+
+        float dr = zr - ref_r;
+        float di = zi - ref_i;
+        if (dr*dr + di*di < 1.6e-5) {
+          period = it;
+          break;
+        }
+      }
+
+      if (period > 0) {
+        // data.x = z_re, data.y = z_im, data.z = c_re
+        outColor = vec4(z_re, z_im, c_re, float(period));
+      } else {
+        outColor = vec4(0.0, 0.0, 0.0, 0.0);
+      }
+    }
+  `
+});
+
+const computeScene = new THREE.Scene();
+const computeQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), computeMaterial);
+computeScene.add(computeQuad);
+const computeCamera = new THREE.Camera();
+
+let renderTarget = null;
+function setupRenderTarget(texSize) {
+  if (renderTarget) renderTarget.dispose();
+  renderTarget = new THREE.WebGLRenderTarget(texSize, texSize, {
+    type: THREE.HalfFloatType,
+    format: THREE.RGBAFormat,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter
+  });
+}
+
+// --- Render Pass Setup (Point Cloud) ---
+const basePointMaterial = new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3,
+  uniforms: {
+    uDataTex: { value: null },
+    uGridRes: { value: 128 },
+    uTexWidth: { value: 1024 },
+    uStretchC: { value: 3.0 },
+    uPointSize: { value: 1.5 },
+    uOpacity: { value: 1.0 },
+    uVertexOffset: { value: 0 },
+    uHardEdges: { value: 0.0 } // 0.0 = soft glow (Additive), 1.0 = hard circle (Normal)
+  },
+  vertexShader: `
+    precision highp float;
+    uniform sampler2D uDataTex;
+    uniform int uGridRes;
+    uniform int uTexWidth;
+    uniform float uStretchC;
+    uniform float uPointSize;
+    uniform int uVertexOffset;
+    out vec3 vColor;
+
+    vec3 getPeriodColor(float p) {
+      float idx = mod(p - 1.0, 10.0);
+      if (idx < 0.5) return vec3(61.0, 127.0, 217.0) / 255.0;
+      if (idx < 1.5) return vec3(242.0, 160.0, 20.0) / 255.0;
+      if (idx < 2.5) return vec3(90.0, 204.0, 77.0) / 255.0;
+      if (idx < 3.5) return vec3(64.0, 102.0, 230.0) / 255.0;
+      if (idx < 4.5) return vec3(139.0, 92.0, 246.0) / 255.0;
+      if (idx < 5.5) return vec3(38.0, 179.0, 191.0) / 255.0;
+      if (idx < 6.5) return vec3(217.0, 73.0, 73.0) / 255.0;
+      if (idx < 7.5) return vec3(242.0, 199.0, 40.0) / 255.0;
+      if (idx < 8.5) return vec3(204.0, 51.0, 191.0) / 255.0;
+      return vec3(140.0, 64.0, 217.0) / 255.0;
+    }
+
+    void main() {
+      int idx = gl_VertexID + uVertexOffset;
+      if (idx >= (uGridRes * uGridRes * uGridRes)) {
+        gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+        gl_PointSize = 0.0;
+        return;
+      }
+
+      int i = idx % uTexWidth;
+      int j = idx / uTexWidth;
+      ivec2 texCoord = ivec2(i, j);
+      vec4 data = texelFetch(uDataTex, texCoord, 0);
+
+      if (data.a <= 0.0) {
+        gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+        gl_PointSize = 0.0;
+        return;
+      }
+
+      vColor = getPeriodColor(data.a);
+
+      // Swap axes: Re(c) (data.z) is now mapped to the Y axis (pos.y)
+      vec3 pos = vec3(data.x, data.z, data.y);
+      pos.y *= uStretchC; // Apply visual stretching to C axis (now Y)
+
+      vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+      gl_Position = projectionMatrix * mvPosition;
+
+      gl_PointSize = max(1.0, uPointSize * (30.0 / -mvPosition.z));
+    }
+  `,
+  fragmentShader: `
+    precision highp float;
+    in vec3 vColor;
+    uniform float uOpacity;
+    uniform float uHardEdges;
+    out vec4 fragColor;
+
+    void main() {
+      float d = length(gl_PointCoord - vec2(0.5));
+      if (d > 0.5) discard;
+
+      float alpha = uOpacity;
+      if (uHardEdges < 0.5) {
+        alpha *= smoothstep(0.5, 0.1, d); // Soft edges for additive glow
+      }
+
+      if (alpha < 0.01) discard;
+      fragColor = vec4(vColor, alpha);
+    }
+  `,
+  transparent: true,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+
+// --- Multi-Draw Chunking System ---
+const MAX_VERTS_PER_DRAW = 10000000;
+let pointMeshes = [];
+let currentTotalPoints = 0;
+
+function setupPointGeometry(totalPoints) {
+  pointMeshes.forEach(m => {
+    scene.remove(m);
+    m.geometry.dispose();
+    m.material.dispose();
+  });
+  pointMeshes = [];
+
+  let remaining = totalPoints;
+  let offset = 0;
+  while (remaining > 0) {
+    let count = Math.min(remaining, MAX_VERTS_PER_DRAW);
+
+    let geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count), 1));
+    geom.setDrawRange(0, count);
+
+    let mat = basePointMaterial.clone();
+    mat.uniforms.uVertexOffset.value = offset;
+
+    let mesh = new THREE.Points(geom, mat);
+    mesh.frustumCulled = false;
+
+    scene.add(mesh);
+    pointMeshes.push(mesh);
+
+    offset += count;
+    remaining -= count;
+  }
+}
+
+// --- UI Logic ---
+function getBoundsFromUI() {
+  let z_re_min = parseFloat(document.getElementById('z_re_min').value);
+  let z_re_max = parseFloat(document.getElementById('z_re_max').value);
+  let z_im_min = parseFloat(document.getElementById('z_im_min').value);
+  let z_im_max = parseFloat(document.getElementById('z_im_max').value);
+  let c_re_min = parseFloat(document.getElementById('c_re_min').value);
+  let c_re_max = parseFloat(document.getElementById('c_re_max').value);
+
+  if (z_re_min >= z_re_max) z_re_max = z_re_min + 0.1;
+  if (z_im_min >= z_im_max) z_im_max = z_im_min + 0.1;
+  if (c_re_min >= c_re_max) c_re_max = c_re_min + 0.1;
+
+  return {
+    z_re: [z_re_min, z_re_max],
+    z_im: [z_im_min, z_im_max],
+    c_re: [c_re_min, c_re_max]
+  };
+}
+
+function updateBoundingBox() {
+  const bounds = getBoundsFromUI();
+  const stretch = parseFloat(document.getElementById('stretchSlider').value);
+  const w = bounds.z_re[1] - bounds.z_re[0];
+  const h = bounds.z_im[1] - bounds.z_im[0];
+  const d = bounds.c_re[1] - bounds.c_re[0];
+
+  // Scale: X=z_re, Y=c_re*stretch, Z=z_im
+  boxLine.scale.set(w, d * stretch, h);
+  boxLine.position.set(
+    (bounds.z_re[0] + bounds.z_re[1]) / 2,
+    (bounds.c_re[0] + bounds.c_re[1]) / 2 * stretch,
+    (bounds.z_im[0] + bounds.z_im[1]) / 2
+  );
+
+  controls.target.set(
+    (bounds.z_re[0] + bounds.z_re[1]) / 2,
+    (bounds.c_re[0] + bounds.c_re[1]) / 2 * stretch,
+    (bounds.z_im[0] + bounds.z_im[1]) / 2
+  );
+  controls.update();
+}
+
+function generateCloud() {
+  const bounds = getBoundsFromUI();
+  const c_im = parseFloat(document.getElementById('im_c_slider').value);
+  const maxIter = parseInt(document.getElementById('iterSelect').value);
+  const gridRes = parseInt(document.getElementById('gridSelect').value);
+
+  const totalPoints = gridRes * gridRes * gridRes;
+  const texSize = Math.ceil(Math.sqrt(totalPoints));
+
+  if (currentTotalPoints !== totalPoints) {
+    setupPointGeometry(totalPoints);
+    currentTotalPoints = totalPoints;
+  }
+
+  document.getElementById('status').innerHTML = `<b style="color:#f2a014">Computing on GPU...</b><br>Grid: ${gridRes}³ (${(totalPoints).toLocaleString()} pts)<br>Im(c) = ${c_im.toFixed(2)}`;
+
+  if (!renderTarget || renderTarget.width !== texSize) {
+    setupRenderTarget(texSize);
+  }
+
+  computeMaterial.uniforms.uMinBounds.value.set(bounds.z_re[0], bounds.z_im[0], bounds.c_re[0]);
+  computeMaterial.uniforms.uMaxBounds.value.set(bounds.z_re[1], bounds.z_im[1], bounds.c_re[1]);
+  computeMaterial.uniforms.uCIm.value = c_im;
+  computeMaterial.uniforms.uMaxIter.value = maxIter;
+  computeMaterial.uniforms.uGridRes.value = gridRes;
+  computeMaterial.uniforms.uTexWidth.value = texSize;
+
+  pointMeshes.forEach(m => {
+    m.material.uniforms.uGridRes.value = gridRes;
+    m.material.uniforms.uDataTex.value = renderTarget.texture;
+    m.material.uniforms.uTexWidth.value = texSize;
+  });
+
+  renderer.setRenderTarget(renderTarget);
+  renderer.render(computeScene, computeCamera);
+  renderer.setRenderTarget(null);
+
+  document.getElementById('status').innerHTML = `<b style="color:#5acc4d">Ready</b><br>Grid: ${gridRes}³ (${(totalPoints).toLocaleString()} pts)<br>Im(c) = ${c_im.toFixed(2)}`;
+}
+
+// --- Event Listeners ---
+function setUniformOnMeshes(uniformName, value) {
+  pointMeshes.forEach(m => {
+    m.material.uniforms[uniformName].value = value;
+  });
+}
+
+document.getElementById('sizeSlider').addEventListener('input', function(e) {
+  const val = parseFloat(e.target.value);
+  setUniformOnMeshes('uPointSize', val);
+  document.getElementById('sizeOut').textContent = val.toFixed(1);
+});
+
+document.getElementById('opacitySlider').addEventListener('input', function(e) {
+  const val = parseFloat(e.target.value);
+  setUniformOnMeshes('uOpacity', val);
+  document.getElementById('opacityOut').textContent = val.toFixed(2);
+});
+
+document.getElementById('stretchSlider').addEventListener('input', function(e) {
+  const val = parseFloat(e.target.value);
+  setUniformOnMeshes('uStretchC', val);
+  document.getElementById('stretchOut').textContent = val.toFixed(1);
+  updateBoundingBox();
+});
+
+document.getElementById('blendSelect').addEventListener('change', function(e) {
+  const isNormal = (e.target.value === 'normal');
+  pointMeshes.forEach(m => {
+    m.material.blending = isNormal ? THREE.NormalBlending : THREE.AdditiveBlending;
+    m.material.depthWrite = isNormal;
+    m.material.uniforms.uHardEdges.value = isNormal ? 1.0 : 0.0;
+    m.material.needsUpdate = true;
+  });
+});
+
+document.getElementById('im_c_slider').addEventListener('input', function(e) {
+  document.getElementById('im_c_out').textContent = parseFloat(e.target.value).toFixed(2);
+});
+document.getElementById('im_c_slider').addEventListener('change', generateCloud);
+document.getElementById('iterSelect').addEventListener('change', generateCloud);
+document.getElementById('gridSelect').addEventListener('change', generateCloud);
+
+document.querySelectorAll('.bound-slider').forEach(slider => {
+  slider.addEventListener('input', function(e) {
+    document.getElementById(e.target.id + '_out').textContent = parseFloat(e.target.value).toFixed(2);
+  });
+  slider.addEventListener('change', function() {
+    updateBoundingBox();
+    generateCloud();
+  });
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// --- Animation Loop ---
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+// --- Init ---
+updateBoundingBox();
+generateCloud();
+animate();
+</script>
+
+</body>
+</html>
+

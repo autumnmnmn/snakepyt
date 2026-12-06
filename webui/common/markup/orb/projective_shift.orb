@@ -33,13 +33,11 @@ noscript.info-box {
 
 section {
 
-    h2 { Projective Shift Map }
-
-    header[section_i] {
+    $header[section_i] {
         Projective shifts
     }
 
-    div { $math/math {
+    $math/math {
         manual block
         ident z r cos theta:~ phi:~ psi:~ c n i e
         text where:~
@@ -48,7 +46,7 @@ section {
 
         z_{n+1} = (r + cos(theta-phi))e^{i theta psi} - c
         where z_n = r e^{i theta}
-    } }
+    }
 
     i{click and drag} to move around, i{scroll} to zoom in and out; i{press F} to go
     fullscreen

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>styleshoot</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 1rem;
+      background-color: #112233;
+      color: #EEDDEE;
+    }
+    textarea {
+      width: 100%;
+      margin-bottom: 0.5rem;
+      background-color: #333333;
+      color: #EEDDEE;
+      min-width: 30%;
+      min-height: 20em;
+    }
+    #output {
+      border: none;
+      padding: 1rem;
+      margin-top: 1rem;
+      min-height: 100px;
+      position: relative;
+    }
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+    button {
+      border: none;
+      color: #112233;
+      background-color: #EEDDEE;
+      margin-top: 1em;
+      margin-right: 2em;
+      padding: 0.5em 1em 0.5em 1em;
+      border-radius: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #EEEEEE;
+    }
+    a:visited {
+      color: #EE77EE;
+    }
+    a:link {
+      color: #7777EE;
+    }
+    input {
+      background-color: #333333;
+      color: #EEDDEE;
+      font-size: 1em;
+      padding: 0.1em;
+      margin-left: 1em;
+      margin-top: 0.75em;
+      margin-bottom: 0.75em;
+    }
+    </style>
+</head>
+<body>
+
+<h1>
+    styleshoot
+</h1>
+
+<p>style a tree of nested divs</p>
+
+<div style="display: flex; flex-direction: row; width: 100%">
+    <div style="width: 100%; margin: 1em; min-height: 10em;">
+        <h2>div classes</h2>
+        <textarea id="divSpec">
+base
+    blue circle
+        green box
+        teal box diag
+        teal box diag2
+        </textarea>
+    </div>
+    <div style="width: 100%; margin: 1em; min-height: 10em;">
+        <h2>css</h2>
+        <textarea id="cssSpec">
+/*css goes here*/
+.base { box-sizing: border-box; position: absolute; }
+.teal { background-color: teal; }
+.blue { background-color: blue; }
+.green { background-color: green; }
+.box { width: 100px; height: 100px; top: 50%; position: absolute; left: 50%; transform: translate(-50%, -50%); }
+.circle { width: 200px; height: 200px; border-radius: 50%; content-align: }
+.diag {  transform: translate(-50%, -50%) rotate(30deg); }
+.diag2 {  transform: translate(-50%, -50%) rotate(60deg); }
+        </textarea>
+    </div>
+</div>
+
+<div class="controls">
+  <button id="renderBtn">Render</button>
+</div>
+
+<div id="outputContainer">
+  <div id="output"></div>
+</div>
+
+<script type="module">
+
+    const divSpecInput = document.getElementById("divSpec");
+    const cssSpecInput = document.getElementById("cssSpec");
+    const output = document.getElementById("output");
+    const previewImg = document.getElementById("preview");
+
+    function renderDivs(divSpec, cssSpec, container) {
+    container.innerHTML = '';
+
+    const generated = document.createElement('div');
+    generated.id = 'generated';
+    container.appendChild(generated);
+
+    const lines = divSpec.split('\n').map(line => line.replace(/\r/, ''));
+    const divStack = [generated];
+
+    for (let line of lines) {
+        const indent = line.search(/\S|$/);
+        const depth = indent / 4;
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const classes = trimmed.split(/\s+/);
+        const div = document.createElement('div');
+        div.classList.add(...classes);
+
+        while (divStack.length > depth + 1) divStack.pop();
+            divStack[divStack.length - 1].appendChild(div);
+            divStack.push(div);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = cssSpec;
+        generated.appendChild(style);
+    }
+
+    function captureAsImage() {
+        const generated = document.getElementById("generated").firstChild;
+        return html2canvas(generated).then(canvas => canvas.toDataURL("image/png"));
+    }
+
+    document.getElementById("renderBtn").onclick = async () => {
+        renderDivs(divSpecInput.value, cssSpecInput.value, output);
+        window.last_render_image = await captureAsImage();
+    };
+
+    renderDivs(divSpecInput.value, cssSpecInput.value, output);
+    window.last_render_image = await captureAsImage();
+
+</script>
+
+</body>
+</html>
