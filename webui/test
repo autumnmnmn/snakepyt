@@ -7,7 +7,7 @@ site="$root/sites/$name"
 common="$root/common"
 [[ -d "$site/content" ]] || { echo "unknown site: $name" >&2; exit 1; }
 
-scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/dev_$name_XXXXXX")
+scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/dev_${name}_XXXXXX")
 mirror=$scratch/mirror stage=$scratch/stage out=$scratch/serve/content events=$scratch/events
 mkdir -p "$mirror/common" "$mirror/site" "$stage" "$out"
 mkfifo "$events"
@@ -16,12 +16,7 @@ ino= loop=
 cleanup() { kill "$ino" "$loop" 2>/dev/null || true; rm -rf "$scratch"; }
 trap cleanup EXIT
 
-cat > "$out/_headers" <<'EOF'
-/*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-EOF
-
+cp $root/sites/_deploy/_headers $out/_headers
 cp $root/sites/_deploy/_worker.js $scratch/serve/_worker.js
 cp $site/wrangler.jsonc $scratch/serve/wrangler.jsonc
 
@@ -70,6 +65,6 @@ loop=$!
 
 export PATH="$HOME/.nvm/versions/node/v20.20.0/bin:$PATH"
 
-wrangler dev --config "$scratch/serve/wrangler.jsonc" --assets "$out" \
-  --live-reload --ip 0.0.0.0 --port 1313 --local-protocol https
+(cd $scratch && wrangler dev --config "serve/wrangler.jsonc" --assets "$out" \
+  --live-reload --ip 0.0.0.0 --port 1313 --local-protocol https)
 

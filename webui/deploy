@@ -19,12 +19,7 @@ rsync -aL --exclude='/media/**/input/' "$site/content/" "$content/"
 # no-clobber, same as test's cp -aln: site content wins over common
 rsync -aL --ignore-existing --exclude='/media/**/input/' "$common/" "$content/"
 
-cat > "$content/_headers" <<'EOF'
-/*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-EOF
-
+cp "$root/sites/_deploy/_headers" "$content/_headers"
 cp "$root/sites/_deploy/_worker.js" "$serve/_worker.js"
 cp "$site/wrangler.jsonc" "$serve/wrangler.jsonc"
 

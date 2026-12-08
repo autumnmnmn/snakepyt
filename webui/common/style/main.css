@@ -448,6 +448,7 @@ figure {
 figure img {
     max-width: 100%;
     max-height: 50vh;
+    width: auto;
 }
 
 figure figcaption {
@@ -467,7 +468,7 @@ figure img + a {
     display: none;
 }
 
-figure:hover img + a {
+figure:not(.multifigure):hover img + a {
     display: block;
     font-family: var(--code-font);
     position: absolute;
@@ -480,6 +481,72 @@ figure:hover img + a {
     line-height: 0.8em;
     background-color: var(--main-background);
     text-decoration: none;
+}
+
+.carousel {
+    display: flex;
+    flex-direction: row;
+    max-width: calc(min(var(--content-width) + 20vw, 100%));
+    width: fit-content;
+    overflow-x: scroll;
+    gap: 1em;
+    margin: auto;
+}
+
+.multifigure .carousel {
+    padding-top: 0.5em;
+    padding-bottom: 0.25em;
+    padding-left: 1px;
+    padding-right: 1px;
+
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20em;
+    scroll-padding-right: 20em;
+
+    background-color: var(--main-ghostly);
+}
+
+.multifigure .carousel label {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8em;
+    flex-shrink: 0;
+    overflow: visible;
+    padding-left: 0.25em;
+    padding-right: 0.25em;
+    padding-top: 0.25em;
+    margin-bottom: 0.25em;
+
+    scroll-snap-align: center;
+}
+
+.multifigure .carousel img {
+    display: block;
+}
+
+.multifigure .carousel label:has(input:checked) {
+    outline: 1px solid var(--main-faded);
+}
+
+.multifigure .carousel label .selector {
+    width: fit-content;
+    margin: auto;
+}
+
+.multifigure .carousel label input {
+    margin-right: 0.5em;
+}
+
+.multifigure figure {
+    display: none;
+}
+
+.carousel img {
+    max-height: 10vh;
+    flex-shrink: 0;
 }
 
 @supports (scrollbar-width: auto) {

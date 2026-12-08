@@ -90,11 +90,11 @@ if [[ ${#images[@]} -eq 0 ]]; then
     exit 1
 fi
 
-mkdir -p "$DST_DIR/full" "$DST_DIR/lightbox" "$DST_DIR/card" "$DST_DIR/thumb"
+mkdir -p "$DST_DIR/full" "$DST_DIR/main" "$DST_DIR/card" "$DST_DIR/thumb"
 
 already_processed() {
     local base=$1 out
-    for out in "full/$base.webp" "lightbox/$base.webp" "card/$base.avif" "thumb/$base.avif"; do
+    for out in "full/$base.webp" "main/$base.webp" "card/$base.avif" "thumb/$base.avif"; do
         [[ -e "$DST_DIR/$out" ]] || return 1
     done
 }
@@ -117,9 +117,9 @@ process_image() {
         -resize '2560x2560>' \
         -define webp:lossless=true
 
-    # lightbox: lossless webp, largest dim capped at 2048
-    gen "$DST_DIR/lightbox/$base.webp" "$src" \
-        -resize '2048x2048>' \
+    # main: lossless webp, largest dim capped at 1440
+    gen "$DST_DIR/main/$base.webp" "$src" \
+        -resize '1440x1440>' \
         -define webp:lossless=true
 
     # card: shrink so smallest dim = 1024, then center-crop to 1024x1024
@@ -129,11 +129,9 @@ process_image() {
         -extent 1024x1024 \
         -quality 60
 
-    # thumb: 128x128, same logic
+    # thumb: 128x128
     gen "$DST_DIR/thumb/$base.avif" "$src" \
-        -resize '128x128^' \
-        -gravity Center \
-        -extent 128x128 \
+        -resize '256x256>' \
         -quality 60
 }
 
