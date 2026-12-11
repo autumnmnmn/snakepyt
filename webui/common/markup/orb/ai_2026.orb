@@ -414,67 +414,55 @@ Read the Zhuangzi.
 
 }
 
+section {
+
+$header[addendum_i|numberless]{
+    Addendum I - December 8, 2026
+}
+
+I began writing this post in October, but performed the bulk of the writing and editing during November, before finally feeling quite sick of the project and publishing it in late November. I find now in December that I have a few more things to say. The titular year is not yet over, but I still think it's more appropriate to inject these thoughts as an addendum than to make any changes to what I've already said.
+
+h3{On the work of Levent Alpöge}
+
+The primary topic I want to discuss is the work and publications of Levent Alpöge. Back in November, I was already nearly done with this piece when he dropped the GRH proof on the world; I incorporated a few of my early thoughts on that into the post, but now that some time has passed and more of the dust has settled, there are things I would like to have said that I did not think to say at the time, and qualifications I'd like to add to the things I did say. For instance, in the introduction to the post, I said this about his Riemann result:
+
+blockquote {
+Regardless of how reviews of it shake out, I can already say I appreciate Alpöge's general approach to communicating the result much more than I appreciate OpenAI's, for reasons I think will be made clear enough by what I've already written.
+}
+
+For the most part, I stand by this statement. I think with a bit of hindsight the only em{redaction} I would like to have made would be to strike out the word $scare{much}; and beyond that I would like to highlight the fact that a favorable comparison with OpenAI is rather faint praise, and to clarify what exactly about Alpöge's presentation of his work I find praiseworthy, and what I do not.
+
+I appreciate the fact that Alpöge chose to center the Lean proofs rather than any sloppy PDF as the result of interest. I appreciate that he made an effort in his initial publication on the matter to (roughly) sketch out the idea behind the proof, as he understood it, as well as to (even more roughly) sketch out how the model was used. This is a substantial improvement in transparency compared to OpenAI. A step in the right direction, to be sure. But I think, after some consideration, that we should still expect much more from people with that kind of access producing results like these. Especially now that, a few weeks after the GRH proof, Alpöge has announced via a tweet that he also has proofs of a number of major results across number theory, obtained in a collaborative effort with an anonymous colleague, and of course with a great deal of AI involvement. Nothing beyond the tweet has been published yet.
+
+The ideal would be em{full} transparency, not just em{more transparency than OpenAI}. Aside from the model involved and how it was trained, there's also the question of the harness. Are we to understand that Alpöge simply spun up Claude Code and got these results? It seems improbable; more likely there is a bespoke setup involved. How was that made? What does it do exactly? Where did the ideas behind the creation of that harness originate? How much inference compute was used in these results? How much did Alpöge have to pay, and how much would any em{other} mathematician have had to pay to accomplish the same? em{Could} any other mathematician, with the same degree of skill in mathematics as Alpöge, have gotten the same results from a generally-available model, or is Alpöge making such a name for himself primarily by em{having access to data and compute that others do not}, by virtue of being an insider in a company that is firmly opposed to that kind of data and compute ever becoming generally available to the public? The original $scare{remarks.pdf} in which the GRH proof was announced was, in retrospect, pretty rushed and incomplete, and in the days since the initial publication, Alpöge's public communication surrounding his results, which has primarily taken place via posts on twitter, has been needlessly unclear and perhaps a little combative. I don't particularly feel like picking apart individual posts here. This is just my personal assessment, go look at them for yourself if you like.
+
+I don't intend that question as an insinuation that Alpöge is lacking in mathematical ability, or deserves no credit for his achievements. I only intend to draw attention to the fact that what he has achieved has involved substantial access to resources that few other mathematicians have.
+
+I also think that his description of Claude's contributions leaves much to be desired. Rather than talking about what models were used, how they were trained, what kind of harness was built around them, how much compute was involved, &c, Alpöge seems to strongly prefer to just talk about the compute resources used as if they are just $scare{some guy} that lives in the computer and is named Claude. But Claude is not a guy; Claude is a brand. There are a number of distinct ML models that are called $scare{Claude}, of course, but that's the brand name, and each individual model also has its own model name. $scare{Claude} is also the name of a character described in instructions prepended to Anthropic's LLM inference contexts. This, too, is em{brand identity} for a company selling commodity compute resources. There is not an entity named $scare{Claude} that lives in Anthropic's servers and does math with Levent Alpöge in its spare time, and when Alpöge portrays the situation as being like that, he is not being forthright about what is really going on.
+
+Finally, it deserves scrutiny that Alpöge's GRH result was published nearly immediately upon Anthropic's initial public offering. In his initial writeup on it, he promises that he is pure of heart and unconcerned with how he and his coworkers stand to make a shitload of money. I don't think it really matters how pure his heart is. One need not be a $scare{cynical player} at heart to end up playing a cynical game in practice. Alpöge's timeline for publishing the result in the form in which he published it was, by his own admission, discussed with the CEO of Anthropic. The ways that the publication could legally or financially impact the company for which he works were absolutely part of how he made the decision about when to publish.
+
+h3{On perplexity}
+
+In my post, I spent only a little time discussing the idea of autoregressive LLM pretraining as a method for producing $scare{AGI} and considerably more time arguing against em{RL}. On the very next day after I published this, of course, the Chief Scientist at OpenAI published an essay, a[href=https://openai.com/index/perplexity-and-intelligence/]{Perplexity and Intelligence}, arguing essentially for the primary importance of pretraining rather than post-training as the source of $scare{general intelligence}, and showing how a handful of capability $scare{milestones} line up with a trend of improvement of a particular metric for evaluating base models. Since then, Anthropic has followed up with their own plot of the same metric on their base model. Just as I went to take a punch at the idea that impressive RL results are indicative of the dawn of AGI, the industry was already preparing to shift its stance; my fist, it seems, met empty air on that particular matter. Insofar as we are to attribute $scare{raw intellectual capability} to these models, the industry narrative is presently that that capability comes from improvements in pretraining, and post-training is merely how that capability is put to use. In retrospect it would have been prudent for me to have spent more time discussing pretraining, and why I don't think the autoregressive task captures everything one should care about about em{intelligence}. At this point, however, I think such a discussion would warrant its own separate post.
+
+But I also think that it's a bit reductive to attribute the $scare{general intelligence} of these models to one phase of training or the other. The $scare{intelligence} that is sold by AI companies is the finished product. Improvements in pretraining may be necessary to make certain capabilities possible to elicit, but RL remains necessary to choose em{which} capabilities (and tendencies) to elicit, in order to actualize the AI-concept according to their vision. While I may have focused too much on refuting a mindset of $scare{RL is all you need}, I stand by my previous writing and think that most of the post as it stands remains relevant.
+
+Anyway, I guess that's just about all I have to say for now.
+
+}
+
 
 
 $comment {
 
-section {
 
-$header[addendum|numberless]{
-    Addendum I - December 2026
-}
-
-2026 is not over yet and I find I have more things to say. I also intend, in the long run, to add future commentaries reflecting on how what i wrote here holds up, though I will make no edits to the original content except if i find trivial typos or shit like that; any factual corrections or changes in my stances on things will go in addenda
-
-clarify what is praiseworthy and what is not about Alp(todo o umlaut)ge's approach, "better than openai" is faint praise and there are issues w/ transparency & communication; also mentions the timing issue re: anthropic's ipo, and assures us he can guarantee he is doing nothing for the wrong reasons. this connects back to what i've already said about how one can be a true believer and at the same time believe what is transactionally convenient; indeed what is best for the company stock is that he be sincere in this. the conflict of interest exists regardless of his intentions.
-
-also critical of communication abt "250k was a joke guys", very strange and poorly communicated
-
-ponder
- @ponder.ooo
-· 38m
-writeup says the informalization was 250,000+ pages, which seems plausible, but he then announced to everyone that 250,000+ pages was a joke, which makes it sound like he made it up, but then he has further explained that it was not made up, just a correct claim meant to not be taken seriously? 1/3
-ponder
- @ponder.ooo
-· 41m
-it's also weird to phrase the explication of the joke as "250,000+ pages was a joke guys!" when, based on further responses he made to comments over on twitter, that figure was *not* actually made up after all, he says that is the actual number. just really perplexingly bad communication imo
-ponder
- @ponder.ooo
-· 35m
-the "joke" is just that that lengthy informalization was not meant to be treated as a serious writeup of the proof. but that already seemed clear enough in his 4-page remarks.pdf, and "250k pages was a joke" reads initially to most ppl as a walking back of the factive claim 2/3
-ponder
- @ponder.ooo
-· 35m
-& like. what is the problem w/ ppl thinking that the autoformalization that's not to be taken seriously is in fact 250k pages if that is the literal truth of the matter?? what is going on here why cannot this man speak plainly T_T 3/3
-ponder
- @ponder.ooo
-· 1h
-this is a really bizarre "joke" imo. like. the generated paper being obscenely long is a funny thing, but it is weird to list a false number with no indication whatsoever that that figure is inaccurate. several million lines of lean -> 250k pages of prose seems on its face plausible 1/2
-i of course amused myself, and hit 250,000+ pages
-ALT
-stupid things i did: 1. 250,000+ pages was a joke guys!
-ALT
-ponder
- @ponder.ooo
-· 1h
-i think it reads as though it's an amusing fact that's only worth mentioning for the sake of humor, but i don't see how a reader is meant to know, from the text, that the number itself is being reported inaccurately as a joke 2/2
-
-
-
-provide more discussion of the issues w/ pretraining as "AGI"; main post focused in on RL bc that's an important component of how the specific results that set off this project were achieved; however openai's scientist (todo name) just released a post re: log-perplexity of pretrained model as an indicator for capability gains, so some critique is also required of why pretraining does not make a god in a box, and increasingly capable base models do not change the fact that the RL that's used to put them to any particular task outside of their text-completion objective has the issues previously described. base models are less "intelligences" and more of a form of data storage; "compression is intelligence" take actually rigorously connects autoregressive text completion and compression. so we have a method for packing a lot of information (including useful procedural information and capacity for useful synthesis of that information) into a model which then needs to be put into some larger system and/or be modified in some way in order to actually make use of it, and those surrounding systems or training procedures presently have no path to the kind of gestalt-intelligence that is the real "holy grail" of ai for the dreamers among us
-
-
-https://www.youtube.com/watch?v=8JqJ4OyqBh4 raises important concerns!
-
-
-}
 
 }
 
 
 
 }
-
 
 
 

@@ -5,7 +5,7 @@ struct Uniforms /* buffer 0 0 */ {
     center_high: vec2f,
     zoom: f32,
     rotation: f32, // 0 to 1 = 0
-    c: vec2f, // 0 to 1 = 0.801,0
+    c: vec2f, // 0 to 10 = 0.801,0
     c2: vec2f,
     c3: vec2f,
     t: f32, // hard 0 to hard 1 = 0
@@ -20,7 +20,11 @@ struct Uniforms /* buffer 0 0 */ {
     neighborhood_radius: f32, // 0 to 0.2 = 0.01 $depend(origin_preimages=true)
     rad_mode: u32, // hard 0 to hard 1 = 0 $bool
     radmax: f32, // 0 to 10 = 4
-    radscale: f32 // 0 to 1 = 0.2
+    radscale: f32, // 0 to 1 = 0.2
+    returns: u32, // hard 0 to hard 1 = 0 $bool
+    return_radius: f32, // hard 0 to 1 = 0.01
+    mag_mode: u32, // hard 0 to hard 1 = 0 $bool
+    mag_scale: f32 // hard 0 to 2 = 2.0
 }
 
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
@@ -188,8 +192,13 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
     let sinTwist = sin(uniforms.twist);
 
     let rad_sq = uniforms.neighborhood_radius * uniforms.neighborhood_radius;
+    let ret_rad_sq = uniforms.return_radius * uniforms.return_radius;
 
     let orig_mag_sq = complex_mag_sq(orig_z);
+
+    var return_time = uniforms.iterations;
+
+    var mag_sum = 0.0;
 
     for (iter = 0u; iter < uniforms.iterations; iter = iter + 1u) {
         let mag_sq = complex_mag_sq(z);
@@ -213,7 +222,7 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
         var abs_df_z_p: array<f32, 10>;
         var avg_abs_df_z_p = f32(0.0);
 
-        var c = uniforms.c;
+        var c = vec2<f32>((1.0 - 1.0 / uniforms.c.x), uniforms.c.y);
         /*
         if (iter % 3 == 1) {
             c = uniforms.c2;
@@ -243,7 +252,15 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
             cavg = c_avg(cavg, log(avg_abs_df_z_p), u32(iter + 1 - transient_skip));
         }
 
+        mag_sum += sqrt(complex_mag_sq(z - f_z));
+
         z = f_z;
+
+        if (iter < return_time) {
+            if (complex_mag_sq(z - orig_z) < ret_rad_sq) {
+                return_time = iter;
+            }
+        }
         //z = avg_abs_df_z_p;
     }
 
@@ -258,6 +275,12 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
     } else if (uniforms.rad_mode == 1) {
         let rad_res = uniforms.radscale * (maxrad - minrad) / orig_mag_sq;
         color = vec4<f32>(rad_res, 0.0, uniforms.radmax - rad_res, 1.0);
+    } else if (uniforms.returns == 1) {
+        let scaled = f32(return_time) / f32(uniforms.iterations);
+        color = vec4<f32>(scaled, scaled, scaled, 1.0);
+    } else if (uniforms.mag_mode == 1) {
+        let scaled = f32(mag_sum) / (f32(uniforms.iterations) * uniforms.mag_scale);
+        color = vec4<f32>(scaled, scaled, scaled, 1.0);
     } else if (escaped) {
         let escape_speed = 1.0 - pow(f32(iter) / f32(uniforms.iterations), 2.0);
         color = vec4<f32>(escape_speed, escape_speed, escape_speed, 1.0);

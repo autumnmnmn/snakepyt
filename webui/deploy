@@ -8,7 +8,7 @@ site="$root/sites/$name"
 common="$root/common"
 [[ -d "$site/content" ]] || { echo "unknown site: $name" >&2; exit 1; }
 
-scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/deploy_$name_XXXXXX")
+scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/deploy_${name}_XXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 
 serve=$scratch/serve content=$serve/content

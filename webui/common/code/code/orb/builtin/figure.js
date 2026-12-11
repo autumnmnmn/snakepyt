@@ -105,9 +105,9 @@ export async function multifigure(node, state, args) {
         await preload.decode();
         image.width = preload.naturalWidth;
         image.height = preload.naturalHeight;
-        //image.style.aspectRatio = `${image.width} / ${image.height}`;
 
         const linkAligner = $div("linkAligner");
+        linkAligner.style.aspectRatio = `${image.width} / ${image.height}`;
 
         const fullSize = $element("a");
         fullSize.href = `/media/${figureSet}/full/${figureName}.webp`;
@@ -139,6 +139,7 @@ export async function multifigure(node, state, args) {
         const thumb = $element("img");
         thumb.src = `/media/${figureSet}/thumb/${figureName}.avif`;
         thumb.loading = "lazy";
+        thumb.draggable = false;
 
         const textualSelector = $div("selector");
 

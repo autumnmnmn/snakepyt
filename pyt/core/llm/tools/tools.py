@@ -4,6 +4,7 @@ import types
 import dataclasses
 import typing
 from pathlib import Path
+from functools import cache
 from typing import Any, Optional, List, Dict
 
 from pyt.core.llm.chatlog import AttrDict, chatEntry, load_chatlog
@@ -172,29 +173,21 @@ def _tool(name: str, description: str, properties: Dict) -> Dict:
         },
     }
 
-_cached_openrouter_key: Optional[str] = None
 
-def _get_openrouter_key() -> str:
-    global _cached_openrouter_key
-    if _cached_openrouter_key is not None:
-        return _cached_openrouter_key
+@cache
+def _get_api_key(key_source) -> str:
+    key_file = Path(key_source)
+    return key_file.read_text().strip()
 
-    key_file = Path("/home/ponder/ponder/openrouter")
-    if key_file.exists():
-        _cached_openrouter_key = key_file.read_text().strip()
-    else:
-        _cached_openrouter_key = os.environ.get("OPENROUTER_API_KEY", "")
 
-    return _cached_openrouter_key
-
-def tool_call(api, model, messages: List[Dict], tools: List[Dict],
+def tool_call(api, key_source, model, messages: List[Dict], tools: List[Dict],
               forced=False, jinja_args={}, request_timeout=None, **etc) -> Dict:
     try:
         import requests
     except ImportError:
         return {"error": {"message": "the 'requests' package is not installed; "
                                      "llm api calls are unavailable"}}
-    api_key = _get_openrouter_key()
+    api_key = _get_api_key(key_source)
     try:
         response = requests.post(
             f"{api}/v1/chat/completions",
