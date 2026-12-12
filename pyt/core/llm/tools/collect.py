@@ -1,9 +1,7 @@
 
 import subprocess
-from typing import Optional
 
 from pyt.core.llm.tools import tool, toolprop
-from pyt.core.llm.tools.files import Document
 
 
 @tool
@@ -39,9 +37,4 @@ class collect_source:
             error = result.stderr.strip() if result.stderr else "unknown error"
             return f"[collect failed: {error}]"
 
-        text = result.stdout
-
-        byte_count = len(text)
-        line_count = text.count('\n')
-        return text
-
+        return result.stdout

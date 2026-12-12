@@ -1,8 +1,33 @@
 
-from datetime import datetime
-from typing import Literal, Optional
+from typing import Optional
 
-from pyt.core.llm.tools import tool, toolprop, NonReturningToolSentinel
+from pyt.core.llm.engine import subagent_orientation, session_depth, now
+from pyt.core.llm.tools import (tool, toolprop, NonReturningToolSentinel,
+                                Refusal)
+
+# Guards against workers re-delegating their own task indefinitely.
+MAX_DELEGATION_DEPTH = 3
+
+
+def write_subagent_opening_message(session, opening):
+    """Append a sub-agent's opening message, prefixed with where it sits in
+    the delegation tree and what its predecessor was trying to do."""
+    session.messages.append({
+        "role": "user",
+        "content": subagent_orientation(session) + "\n\n" + opening,
+    })
+
+
+def delegation_limit_message(session):
+    """Non-None when this session is already too deep to delegate further."""
+    depth = session_depth(session)
+    if depth < MAX_DELEGATION_DEPTH:
+        return None
+    return (f"Delegation limit reached: you are already at recursion depth "
+            f"{depth} (maximum {MAX_DELEGATION_DEPTH}). Do this work yourself "
+            f"with your own tools, or report back to your predecessor with "
+            f"finish_work explaining what remains.")
+
 
 @tool
 class compact_context:
@@ -11,72 +36,18 @@ class compact_context:
     log_summary: str
 
     def handler(agent, session, args):
-        messages = [session.messages[0]]
+        if hasattr(session, "save_session"):
+            result = session.save_session("compaction")
+            if result.startswith("Session archive failed:"):
+                return result
 
         summary_msg = {
             "role": "user",
             "content": f"[automated message] Compacted context:\n\n{args.log_summary}"
         }
-
-        session.messages = messages + [summary_msg]
+        session.messages[:] = session.messages[:1] + [summary_msg]
 
         return NonReturningToolSentinel
-
-@tool
-class continue_to_think:
-    """Keep thinking. Don't repeat existing thoughts; cover new ground."""
-    thought: str = toolprop(desc="Your new thought.")
-
-    def handler(agent, session, args):
-        return f"Thought recorded: {args.thought}"
-
-
-@tool
-class write_code:
-    """Emit a snippet of code, which will be shown to Autumn."""
-    language:    str = toolprop(desc="the language your code is in")
-    code:        str = toolprop(desc="the code")
-    explanation: str = toolprop(desc="an explanation of the code you wrote")
-    thought:     str = toolprop(desc="describe the code you wrote")
-    scratchpad:  Optional[str] = toolprop(default=None,
-        desc="space to write intent before writing code. optional.")
-
-    def handler(agent, session, args):
-        return (f"Code received ({args.language}):\n```\n{args.code}\n```\n"
-                f"Explanation: {args.explanation}")
-
-
-def now():
-    fmt = "%d.%m.%Y t%H.%M.%S"
-    return datetime.now().strftime(fmt)
-
-@tool
-class launch_archivist:
-    """Launch an Archivist sub-agent. The Archivist specializes in
-    filesystem access and organization."""
-    task: str = toolprop(desc="What do you want the archivist to do?")
-
-    def handler(agent, session, args):
-        session.push()
-        session.task = args.task + f"\n\nGiven at {now()}"
-
-        if session.mode.__name__ != "ArchivistMode":
-            session.archivist_warning = (
-                "If the task involves micromanagement of the filesystem, "
-                "use your `refusal` tool. Organization is your concern."
-            )
-        else:
-            session.archivist_warning = ""
-
-        session.files    = {**session.files}
-        session.commands = {}
-        session.set_mode("archivist")
-
-        session.messages.append({
-            "role": "user",
-            "content": f"Your task: {session.task}"
-        })
-        return f"Launched archivist sub-agent. Task: {args.task}"
 
 
 @tool
@@ -86,39 +57,18 @@ class launch_worker:
     name: str = toolprop(desc="A name for your worker")
 
     def handler(agent, session, args):
+        blocked = delegation_limit_message(session)
+        if blocked:
+            return blocked
         session.push()
         session.task     = args.task + f"\n\nGiven at {now()}"
         session.files    = {**session.files}
         session.commands = {}
         session.name     = args.name
         session.set_mode("worker")
-
-        session.messages.append({
-            "role": "user",
-            "content": f"Your task: {session.task}"
-        })
-        return f"Launched worker '{args.name}'. Task: {args.task}"
-
-
-@tool
-class launch_writer:
-    """Launch a dedicated writer agent. Focused on creative writing and
-    editing open files. Cannot perform file operations."""
-    task:  str = toolprop(desc="What do you want the writer to do?")
-    style: Optional[str] = toolprop(default=None,
-        desc="Writing style instructions. Blank = use style.md.")
-
-    def handler(agent, session, args):
-        session.push()
-        session.task = args.task + f"\n\nGiven at {now()}"
-        session.set_mode("writer")
-        if "style" in args:
-            session.style = args.style
-        session.messages.append({
-            "role": "user",
-            "content": f"Your task: {session.task}"
-        })
-        return f"Launched writer sub-agent. Task: {args.task}"
+        write_subagent_opening_message(session, f"Your task: {session.task}")
+        return (f"Launched worker '{args.name}' at recursion depth "
+                f"{session_depth(session)}. Task: {args.task}")
 
 
 @tool
@@ -130,15 +80,8 @@ class finish_work:
     def handler(agent, session, args):
         explanation = args.get("explanation_of_work") or "Task completed."
         session.pop()
-        # agent_step will append this as a tool result to the sub-agent's
-        # messages and also as a system message to the parent's messages.
+        # execute_tool_calls routes the result to the child and its parent.
         return explanation
-
-
-class Refusal(Exception):
-    def __init__(self, reason):
-        super().__init__()
-        self.reason = reason
 
 
 @tool
@@ -164,10 +107,7 @@ class think_creatively:
         session.push()
         session.topic = args.topic
         session.set_mode("creative")
-        session.messages.append({
-            "role": "user",
-            "content": f"Topic for creative exploration: {args.topic}"
-        })
+        write_subagent_opening_message(session, f"Topic for creative exploration: {args.topic}")
         return f"Launched creative sub-agent on: {args.topic}"
 
 
@@ -182,30 +122,6 @@ class creative_thought:
 
 
 @tool
-class think_critically:
-    """Launch a critical feedback sub-agent."""
-
-    def handler(agent, session, args):
-        session.push()
-        session.set_mode("critical")
-        session.messages.append({
-            "role": "user",
-            "content": "Provide critical feedback on the current situation."
-        })
-        return "Launched critical thinking sub-agent."
-
-
-@tool
-class criticize:
-    """Provide sharp but constructive feedback."""
-    criticism: str
-
-    def handler(agent, session, args):
-        session.pop()
-        return f"Critical feedback: {args.criticism}"
-
-
-@tool
 class post:
     """Publish a short message."""
     post: str = toolprop(desc="no more than 300 characters")
@@ -213,4 +129,3 @@ class post:
     def handler(agent, session, args):
         # TODO: actual posting integration
         return f"Posted: {args.post}"
-

@@ -7,9 +7,19 @@ from pathlib import Path
 from functools import cache
 from typing import Any, Optional, List, Dict
 
-from pyt.core.llm.chatlog import AttrDict, chatEntry, load_chatlog
 
 NonReturningToolSentinel = object()
+
+
+class Refusal(Exception):
+    """Raised by the refusal tool to end the current agent's run. Lives in the
+    base tools module so the agent loop can catch it without importing the
+    agent tool definitions (which import the engine for delegation briefings).
+    """
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
 
 def _sanitize_messages(messages):
     """Return a copy of *messages* enforcing strict OpenAI tool-message ordering
@@ -78,14 +88,6 @@ _type_map = {
     str: toolprop_string,
     bool: toolprop_bool,
 }
-
-tp = AttrDict({
-    "enum":   toolprop_enum,
-    "string": toolprop_string,
-    "number": toolprop_number,
-    "object": toolprop_object,
-    "bool":   toolprop_bool,
-})
 
 def toolprop(default=dataclasses.MISSING,
              default_factory=dataclasses.MISSING,
@@ -162,17 +164,6 @@ def tool(c=None, *, desc=None):
         dc.tool = dataclass_to_tool(dc)
         return dc
     return decorator(c) if c is not None else decorator
-
-def _tool(name: str, description: str, properties: Dict) -> Dict:
-    return {
-        "type": "function",
-        "function": {
-            "name": name,
-            "description": description,
-            "parameters": toolprop_object(properties, []),
-        },
-    }
-
 
 @cache
 def _get_api_key(key_source) -> str:
