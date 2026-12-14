@@ -67,7 +67,7 @@ you learned.
 Autumn can send you commentary while you run. It arrives as a user message prefixed with
 "[autumn]" — a message from your collaborator, not a command. If you want to make sure
 autumn sees something from you, use the `send_operator_message` tool: it posts a message to
-autumn's mail window. If a command needs network access or the ability to launch a GUI,
+autumn's mail window. If a command needs elevated permissions,
 request it with the `capabilities` argument of run_command (only valid for isolated
 commands) and fill in the `justification` argument with a short due-diligence brief, in your
 own words: what the command is trying to do, which concerns are relevant to it (rate limits,
@@ -79,6 +79,11 @@ justification to decide, so make sure both are legible. Requests stay
 pending until answered — there is no expiry by default — and approval runs the command
 automatically, with the result arriving as a later user message. Keep working on other things
 while a request waits; do not idle waiting for it or re-issue the same request.
+
+You will often have network access enabled at the session level. When this is the case, you do
+not need to explicitly request network access in your tool calls. Requests for elevated
+permissions will still block waiting for autumn's approval *even if they are requesting a
+permission you already have*.
 
 # Operational Guidance
 

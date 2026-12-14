@@ -4,9 +4,10 @@ Vibecoded - GLM 5.2
 
 Pyt commands wrapping snapbox boxing operations.
 
-These commands shell out to the snapbox CLI (`box`, `at-box`, `in-box`,
-`peek`, `take`, `rmbox`, `rebox`, `lsbox`, `lssnap`, `snap`, `rmsnap`,
-`save`, `collect`, `agent`). Favorite-directory shorthand (configured via
+Every pyt command maps to one snapbox-rs subcommand: box, snap, at-box,
+in-env, peek, take, rmbox, rebox (--trample), rmsnap, save, ls (pyt: lsbox),
+snaps (pyt: lssnap), collect, agent.
+Favorite-directory shorthand (configured via
 `session.favorite_dirs` in pytrc.py) is resolved for path-like arguments so
 you can refer to faved directories by name instead of typing full paths.
 
@@ -25,10 +26,11 @@ Example pyt repl usage:
     take dev                # promote changes back to the origin
     rmbox dev               # destroy the box
     lsbox                   # list all boxes
-    in-box dev --home sketches -- bash
+    in-env dev --home sketches -- bash
     collect webui           # collect textual files from webui faved dir
 """
 
+import os
 import shlex
 import subprocess
 
@@ -42,7 +44,11 @@ def register_builtins(group):
 
 
 # Options whose values are paths and should be faved-dir-resolved when present.
-_PATH_OPTS = {"--home", "--bind", "--agent-externals", "--config-dir"}
+_PATH_OPTS = {"--home", "--bind", "--config-dir"}
+
+# Legacy in-env options with no snapbox-rs equivalent; dropped with a warning
+# rather than passed through (clap would reject them as unknown arguments).
+_LEGACY_ONLY_OPTS = {"--agent-externals", "--agent-bindings"}
 
 
 def _split_args(args_str):
@@ -125,24 +131,55 @@ def _resolve_faves(session, parts, positional_mode="all"):
     return result
 
 
-def _run(session, cmd_name, parts, cwd=None):
-    log = session.log.tag(cmd_name)
-    display_parts = [cmd_name] + [shlex.quote(a) for a in parts]
+def _drop_legacy_opts(session, parts):
+    """Strip in-env options that snapbox-rs no longer supports."""
+    kept = []
+    skip_next = False
+    after_double_dash = False
+    for arg in parts:
+        if after_double_dash:
+            kept.append(arg)
+            continue
+        if arg == "--":
+            after_double_dash = True
+            kept.append(arg)
+            continue
+        if skip_next:
+            skip_next = False
+            continue
+        base = arg.split("=", 1)[0]
+        if base in _LEGACY_ONLY_OPTS:
+            session.log.tag("in-env")(
+                f"ignoring {arg}: not supported by snapbox-rs", mode="info"
+            )
+            if "=" not in arg:
+                skip_next = True
+            continue
+        kept.append(arg)
+    return kept
+
+
+# The Rust CLI exposes every operation as a subcommand of a single binary.
+SNAPBOX_RS = os.environ.get("WHIM_SNAPBOX_RS", "snapbox-rs")
+
+
+def _run(session, cmd_name, parts, cwd=None, pyt_name=None):
+    """Run `snapbox-rs <cmd_name> <parts...>` and return its exit status.
+
+    `pyt_name` is the pyt-facing alias used for display; it defaults to the
+    snapbox-rs subcommand itself.
+    """
+    display_name = pyt_name or cmd_name
+    log = session.log.tag(display_name)
+    display_parts = [display_name] + [shlex.quote(a) for a in parts]
     display = " ".join(display_parts)
     log(f"$ {display}", mode="info")
 
     try:
-        # We use `bash -c` to execute the command so that PATH is searched
-        # properly, and we bypass potential "Exec format error" issues if
-        # the snapbox scripts have a shebang issue (e.g. CRLF line endings).
-        # `"$@"` ensures properly quoted arguments are passed through safely.
-        result = subprocess.run(
-            ["bash", "-c", f'{cmd_name} "$@"', cmd_name, *parts],
-            cwd=cwd
-        )
+        result = subprocess.run([SNAPBOX_RS, cmd_name, *parts], cwd=cwd)
         return result.returncode
     except FileNotFoundError:
-        log(f"'bash' or '{cmd_name}' not found. is snapbox installed?", mode="error")
+        log(f"'{SNAPBOX_RS}' not found. is snapbox-rs installed?", mode="error")
         return 127
 
 
@@ -211,24 +248,25 @@ def _in_box(session, args):
     """Launch an agent process with one or more boxes bound into its home.
 
     Box specs (positional args) are passed through unchanged, but path-like
-    options (--home, --bind, --agent-externals, --config-dir) have faved dir
-    shorthand resolved. Anything after `--` (the command to run) is left
-    untouched.
+    options (--home, --bind, --config-dir) have faved dir shorthand resolved.
+    Anything after `--` (the command to run) is left untouched. The legacy
+    --agent-externals/--agent-bindings options have no snapbox-rs equivalent
+    and are dropped with a warning.
 
     Example:
-      in-box dev --home sketches -- bash
+      in-env dev --home sketches -- bash
       ib dev,other --as myagent -- python script.py
     """
     parts = _split_args(args)
     resolved = _resolve_faves(session, parts, positional_mode="none")
-    _run(session, "in-env", resolved)
+    _run(session, "in-env", _drop_legacy_opts(session, resolved))
 
 
 @_builtin("peek")
 def _peek(session, args):
     """View changes in a box without modifying the origin.
 
-    Arguments (box name + optional file globs) are passed through verbatim.
+    Usage: peek [-v|--verbose] <box_name>
     """
     parts = _split_args(args)
     _run(session, "peek", parts)
@@ -259,10 +297,11 @@ def _rmbox(session, args):
 def _rebox(session, args):
     """Re-snap the origin and re-mount the box on top of the fresh snap.
 
-    Use `rebox <name> trample` to discard agent changes; without `trample`,
-    agent changes in the upper layer are preserved.
+    Use `rebox <name> --trample` to discard agent changes; without it, agent
+    changes in the upper layer are preserved. The legacy positional `trample`
+    spelling is still accepted and translated to the flag.
     """
-    parts = _split_args(args)
+    parts = ["--trample" if a == "trample" else a for a in _split_args(args)]
     _run(session, "rebox", parts)
 
 
@@ -288,14 +327,14 @@ def _save(session, args):
 def _lsbox(session, args):
     """List all boxes."""
     parts = _split_args(args)
-    _run(session, "lsbox", parts)
+    _run(session, "ls", parts, pyt_name="lsbox")
 
 
 @_builtin("lssnap", "snaps")
 def _lssnap(session, args):
     """List all snaps."""
     parts = _split_args(args)
-    _run(session, "lssnap", parts)
+    _run(session, "snaps", parts, pyt_name="lssnap")
 
 
 # ──────────────────────────────────────────────────────────────────
@@ -320,10 +359,15 @@ def _collect(session, args):
 
 @_builtin("agent")
 def _agent(session, args):
-    """Manage agent profiles or launch an agent in a box.
+    """Manage agent profiles, or launch an agent with `agent <name> [args...]`.
 
-    Subcommands: register, unregister, list, or <name> [command...]
+    Subcommands: register, unregister, list, show. The bare-profile form
+    `agent <name> [args...]` is shorthand for `in-env --as <name> [args...]`.
     """
     parts = _split_args(args)
-    _run(session, "agent", parts)
+    subcommands = {"register", "unregister", "list", "show", "-h", "--help"}
+    if parts and parts[0] not in subcommands:
+        _run(session, "in-env", ["--as", *parts])
+    else:
+        _run(session, "agent", parts)
 

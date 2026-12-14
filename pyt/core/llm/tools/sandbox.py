@@ -55,7 +55,7 @@ class BashSession:
         self.start_time = datetime.now()
 
         cmd = [
-            "/usr/local/bin/in-env",
+            "/usr/local/bin/snapbox-rs", "in-env",
             "--as", self.agent_name,
             "--capability", "gpu",
             "--no-pty",
@@ -206,7 +206,7 @@ class IsolatedCommand:
         self.start_time = datetime.now()
 
         cmd = [
-            "/usr/local/bin/in-env",
+            "/usr/local/bin/snapbox-rs", "in-env",
             "--as", self.agent_name,
             "--capability", "gpu",
             *self.extra_args,

@@ -18,7 +18,10 @@ class collect_source:
 
     def handler(agent, session, args):
 
-        cmd = ["in-env", "--as", agent.name, "--no-pty", "--", "collect", "--local", "-f"]
+        cmd = [
+            "snapbox-rs", "in-env", "--as", agent.name, "--no-pty", "--",
+            "snapbox-rs", "collect", "--local", "-f",
+        ]
 
         if args.path:
             cmd.append(args.path)

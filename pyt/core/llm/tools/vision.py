@@ -1,10 +1,11 @@
 """Vision tool: ask a vision-capable model to describe an image.
 
 Image paths are resolved INSIDE the agent's snapbox: the handler enters the
-box with in-box(1) and pumps the file back over stdout as base64 between
-sentinel lines, so stray wrapper noise on the stream cannot silently corrupt
-the image. Path resolution anchors at the box home — the spawn's working
-directory, which is where in-box always binds the home content. The pump
+box with `snapbox-rs in-env` and pumps the file back over stdout as base64
+between sentinel lines, so stray wrapper noise on the stream cannot silently
+corrupt the image. Path resolution anchors at the box home — the spawn's
+working directory, which is where in-env always binds the home content. The
+pump
 runs in a FRESH sibling environment: it has the same content as the agent's
 environment, but not the same absolute path layout ($HOME proved unreliable
 in --pipe spawns, and a sibling's view of absolute paths such as
@@ -28,7 +29,7 @@ immediately either. Permanent failures (4xx) are not retried at all.
 Model/provider/plumbing are configurable via env:
   WHIM_VISION_MODEL     (default: qwen/qwen3-vl-235b-a22b-instruct)
   WHIM_VISION_PROVIDER  (optional provider order, fallbacks disabled)
-  WHIM_IN_BOX           (in-box binary, default /usr/local/bin/in-box)
+  WHIM_SNAPBOX_RS       (snapbox-rs binary, default /usr/local/bin/snapbox-rs)
 """
 
 import base64
@@ -51,7 +52,7 @@ API = os.environ.get("OPENROUTER_API_BASE", "https://openrouter.ai/api")
 VISION_MODEL = os.environ.get("WHIM_VISION_MODEL",
                               "qwen/qwen3-vl-235b-a22b-instruct")
 VISION_PROVIDER = os.environ.get("WHIM_VISION_PROVIDER")
-IN_BOX = os.environ.get("WHIM_IN_BOX", "/usr/local/bin/in-env")
+SNAPBOX_RS = os.environ.get("WHIM_SNAPBOX_RS", "/usr/local/bin/snapbox-rs")
 # Host constant of the snapbox installation; absolute paths under
 # <root>/runs/<home>/ are rebased onto the box home by the pump.
 SNAPBOX_ROOT = os.environ.get("WHIM_SNAPBOX_ROOT", "/snapbox")
@@ -116,7 +117,7 @@ echo '__WHIM_DESCRIBE_IMAGE_END__'
 
 
 class _PumpError(Exception):
-    """The in-box read failed."""
+    """The in-env read failed."""
 
 class _PumpNotFound(_PumpError):
     """No such file inside the box."""
@@ -141,16 +142,17 @@ def _extract_payload(stdout: bytes) -> bytes:
 
 
 def _pump_from_box(agent_name, path_str) -> bytes:
-    """Read *path_str* out of the agent's snapbox via in-box(1)."""
-    cmd = [IN_BOX]
+    """Read *path_str* out of the agent's snapbox via `snapbox-rs in-env`."""
+    cmd = [SNAPBOX_RS, "in-env"]
     if agent_name:
         cmd += ["--as", str(agent_name)]
     cmd += ["--no-pty", "--quiet", "--",
             "bash", "-c", _PUMP_SCRIPT, "describe_image", path_str]
     try:
-        proc = subprocess.run(cmd, capture_output=True, timeout=PUMP_TIMEOUT)
+        proc = subprocess.run(cmd, stdin=subprocess.DEVNULL,
+                          capture_output=True, timeout=PUMP_TIMEOUT)
     except FileNotFoundError:
-        raise _PumpError(f"{IN_BOX} not found on the harness host")
+        raise _PumpError(f"{SNAPBOX_RS} not found on the harness host")
     except subprocess.TimeoutExpired:
         raise _PumpError(f"timed out after {PUMP_TIMEOUT}s reading "
                          f"{path_str!r} from the sandbox")
@@ -161,7 +163,7 @@ def _pump_from_box(agent_name, path_str) -> bytes:
         raise _PumpTooLarge(proc.stderr.decode(errors="replace").strip())
     if proc.returncode != 0:
         err = proc.stderr.decode(errors="replace").strip()
-        raise _PumpError(f"in-box exited {proc.returncode}: {err[:300]}")
+        raise _PumpError(f"in-env exited {proc.returncode}: {err[:300]}")
     return _extract_payload(proc.stdout)
 
 
@@ -266,7 +268,7 @@ def _normalize_box_path(path_str):
     The pump runs with its CWD set to the agent's box home, so a plain
     relative path means "inside the box home". A leading-~ path and a
     /snapbox/runs/<home>/... path are the same thing spelled differently;
-    normalize them here because the in-box/systemd-run argument chain mangles
+    normalize them here because the in-env/systemd-run argument chain mangles
     a literal leading '~' (observed live: the pump resolved '~/x' as '.',
     firing its '~'-only branch). A plain relative path is proven to survive
     the chain intact.
