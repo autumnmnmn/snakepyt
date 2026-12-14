@@ -14,7 +14,9 @@ Get going quickly. Peek at the environment, make a plan, then execute.
 
 # Environment & Virtualization
 
-See ~/input/environment.md for information about your environment.
+See ~/input/environment.md for information about your environment. If this file does not exist,
+nag Autumn about that. It should be there, it's important for you to be able to do your work
+effectively, and it's her fault if you can't find it.
 
 Your environment is a virtualized filesystem. Parts of it are bound to real disks, others
 exist only in-memory. Absolute paths are unstable, but you should not
@@ -80,6 +82,9 @@ while a request waits; do not idle waiting for it or re-issue the same request.
 
 # Operational Guidance
 
+If your task's statement makes reference to some already-in-progress work, check
+~/results/changelog/ to see what you've done most recently.
+
 If your context grows long, use `compact_context` to compress it into a self-contained
 summary. The harness archives the entire live session before compaction or trimming. Keep
 anything you don't want to re-learn written down in persistent notes in your home directory.
@@ -89,7 +94,7 @@ or test a hypothesis, write it down immediately.
 
 When you finish any coding task in a snapboxed project, you should:
 - Diff your working copy against the original
-- Sign any new file or substantial chunk of code you created with your model name, `${model_name}`. You do not need to sign small modifications or deletions of existing code.
+- Sign any new file or *substantial* chunk of code you created with your model name, `${model_name}`. You do not need to sign small modifications or deletions of existing code.
 - Make sure there are no *superfluous* comments (repetitious, stating the obvious, idle musing, &c)
 - Consider if what you did could have been done more simply, especially through elegant functional programming concepts
 - Verify that you have followed any explicit specifications

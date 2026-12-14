@@ -7,6 +7,7 @@ from pyt.core.llm.tools.sandbox import *
 from pyt.core.llm.tools.collect import collect_source
 from pyt.core.llm.tools.vision import describe_image, look_at_image
 from pyt.core.llm.tools.mailbox import send_operator_message, wait_for_operator
+from pyt.core.llm.tools.vm import vm
 
 _chatlogs = Path(__file__).parent / "chatlog"
 
@@ -47,6 +48,7 @@ class WorkerMode(AgentMode):
             run_command,
             finish_work,
             collect_source,
+            vm,
             launch_worker,
             compact_context,
             send_input,
