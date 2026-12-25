@@ -2,6 +2,7 @@
 import sys
 import inspect
 import traceback
+import readline
 
 from dataclasses import dataclass, replace
 from typing import Any, Optional, Callable
@@ -172,7 +173,10 @@ class Logger:
         return self._receive({
             "stream": "input",
             "indent": self._indent,
-            "spans": [{"text": f"{fore} ", "style": "magenta tag"}],
+            "spans": [
+                {"text": fore, "style": "magenta tag"},
+                {"text": " ", "style": ""}
+                ],
         })
 
 _ansi_colors = {

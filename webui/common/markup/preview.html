@@ -46,7 +46,7 @@
             }
 
             if (orb) {
-                $apply("code/orb", document.body, `/markup/orb/${orb}.orb`)
+                $apply("code/orb", document.body, `/markup/${orb}.orb`)
                     .then(async () => {
                         if (params.has("bake")) {
                             await Promise.allSettled(document.$replaces);

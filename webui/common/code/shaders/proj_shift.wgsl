@@ -5,7 +5,7 @@ struct Uniforms /* buffer 0 0 */ {
     center_high: vec2f,
     zoom: f32,
     rotation: f32, // 0 to 1 = 0
-    c: vec2f, // 0 to 10 = 3,0
+    c: vec2f, // 0 to 1 = 0.8,0
     c2: vec2f,
     c3: vec2f,
     t: f32, // hard 0 to hard 1 = 0
@@ -315,7 +315,7 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
 
     // Preserve the existing parameter convention:
     // uniforms.c.x = n and Re(c) = 1 - 1/n.
-    let delta = 1.0 / uniforms.c.x;
+    let delta = 1.0 - uniforms.c.x;
     let c_imag = uniforms.c.y;
 
     let affine_identity =

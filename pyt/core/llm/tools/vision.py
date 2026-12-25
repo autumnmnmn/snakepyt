@@ -41,7 +41,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from pyt.core.llm.tools import tool, toolprop, tool_call
+from pyt.core.llm.tools import tool, toolprop, completion
 from pyt.core.llm.tools.images import (
     image_content_entry, bytes_content_entry, media_type_for_extension,
 )
@@ -143,7 +143,7 @@ def _extract_payload(stdout: bytes) -> bytes:
 
 def _pump_from_box(agent_name, path_str) -> bytes:
     """Read *path_str* out of the agent's snapbox via `snapbox-rs in-env`."""
-    cmd = [SNAPBOX_RS, "in-env"]
+    cmd = ["in-env"]
     if agent_name:
         cmd += ["--as", str(agent_name)]
     cmd += ["--no-pty", "--quiet", "--",
@@ -168,12 +168,12 @@ def _pump_from_box(agent_name, path_str) -> bytes:
 
 
 def _failure(response):
-    """None if the tool_call response is usable, else (message, code|None).
+    """None if the completion response is usable, else (message, code|None).
 
     OpenRouter reports errors either as a top-level "error" or (mid-stream /
     provider-side) inside choices[0].error; the code may be int or numeric
     string. Request-level failures (network/timeout) come back from
-    tool_call as an error dict without a code -> treated as retryable.
+    completion as an error dict without a code -> treated as retryable.
     """
     err = response.get("error")
     if err is None:
@@ -223,8 +223,8 @@ def _vision_call(messages):
     attempt = 0
     while True:
         attempt += 1
-        response = tool_call(API, VISION_MODEL, messages, [],
-                             request_timeout=REQUEST_TIMEOUT, **extra)
+        response = completion(API, VISION_MODEL, messages,
+                              request_timeout=REQUEST_TIMEOUT, **extra)
         failure = _failure(response)
         if failure is None:
             return response, None

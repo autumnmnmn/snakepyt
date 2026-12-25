@@ -69,6 +69,16 @@ class ChatCollector(Collector):
 
 def apply_substitutions(source, substitutions: Dict, mode="chat"):
 
+    if mode == "raw":
+        # Alias for prose interpolation over a chatlog's entries. "str" now
+        # interpolates strings verbatim, so raw is just str applied per entry.
+        if isinstance(source, str):
+            return apply_substitutions(source, substitutions, mode="str")
+        return [chatEntry(entry.role,
+                          apply_substitutions(entry.content, substitutions,
+                                              mode="str"))
+                for entry in source]
+
     if mode == "chat":
         return [
             chatEntry(apply_substitutions(entry.role, substitutions, mode="str"), apply_substitutions(entry.content, substitutions, mode="content"))
@@ -80,7 +90,9 @@ def apply_substitutions(source, substitutions: Dict, mode="chat"):
             key = match.group(1)
             if key not in substitutions:
                 return match.group(0)
-            return json.dumps(substitutions[key], indent=4)
+            value = substitutions[key]
+            # Strings interpolate verbatim; only structured values are encoded.
+            return value if isinstance(value, str) else json.dumps(value, indent=4)
         return re.sub(r'\$\{\s*([^}]+?)\s*\}', replacer, source)
 
     if mode == "content":

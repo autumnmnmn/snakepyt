@@ -4,6 +4,7 @@ from typing import Optional
 from pyt.core.llm.engine import subagent_orientation, session_depth, now
 from pyt.core.llm.tools import (tool, toolprop, NonReturningToolSentinel,
                                 Refusal)
+from pyt.core.llm.tools.creative import think_creatively
 
 # Guards against workers re-delegating their own task indefinitely.
 MAX_DELEGATION_DEPTH = 3
@@ -95,30 +96,6 @@ class refusal:
         reason = args.get("reason") or "no reason provided"
         session.pop()
         return f"Sub-agent refused: {reason}"
-
-
-@tool
-class think_creatively:
-    """Launch a creative sub-agent for open-ended ideation.
-    Its output may be somewhat insane — a mad prophet."""
-    topic: str = toolprop(desc="A topic for the sub-agent to muse on.")
-
-    def handler(agent, session, args):
-        session.push()
-        session.topic = args.topic
-        session.set_mode("creative")
-        write_subagent_opening_message(session, f"Topic for creative exploration: {args.topic}")
-        return f"Launched creative sub-agent on: {args.topic}"
-
-
-@tool
-class creative_thought:
-    """Record the output of your creative thinking sub-agent."""
-    thought: str = toolprop(desc="Your creative thought")
-
-    def handler(agent, session, args):
-        session.pop()
-        return f"Creative thought: {args.thought}"
 
 
 @tool

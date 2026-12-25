@@ -166,38 +166,34 @@ def tool(c=None, *, desc=None):
     return decorator(c) if c is not None else decorator
 
 @cache
-def _get_api_key(key_source) -> str:
+def _get_api_key(key_source) -> Optional[str]:
+    if key_source is None:
+        return None
     key_file = Path(key_source)
     return key_file.read_text().strip()
 
 
-def tool_call(api, key_source, model, messages: List[Dict], tools: List[Dict],
-              forced=False, jinja_args={}, request_timeout=None, **etc) -> Dict:
+def _chat_request(api, key_source, payload, request_timeout) -> Dict:
     try:
         import requests
     except ImportError:
         return {"error": {"message": "the 'requests' package is not installed; "
                                      "llm api calls are unavailable"}}
     api_key = _get_api_key(key_source)
+    headers = {
+        "Content-Type":  "application/json",
+        "HTTP-Referer":  "https://ponder.ooo",
+        "X-Title":       "snakepyt",
+    }
+    if api_key is not None:
+        headers["Authorization"] = f"Bearer {api_key}"
     try:
         response = requests.post(
             f"{api}/v1/chat/completions",
-            headers={
-                "Content-Type":  "application/json",
-                "Authorization": f"Bearer {api_key}",
-                "HTTP-Referer":  "https://ponder.ooo",
-                "X-Title":       "snakepyt",
-            },
+            headers=headers,
             json={
-                "model": model,
-                "messages": _sanitize_messages(messages),
-                "tools": tools,
-                "chat_template_kwargs": {
-                    "enable_thinking": False,
-                    **jinja_args,
-                },
-                "tool_choice": "required" if forced else "auto",
-                **etc,
+                **payload,
+                "messages": _sanitize_messages(payload["messages"]),
             },
             timeout=request_timeout,
         )
@@ -213,4 +209,32 @@ def tool_call(api, key_source, model, messages: List[Dict], tools: List[Dict],
         return {"error": {"message": f"HTTP {response.status_code}: non-JSON "
                                      f"response: {response.text[:300]}",
                           "code": response.status_code}}
+
+
+def tool_call(api, key_source, model, messages: List[Dict], tools: List[Dict],
+              forced=False, jinja_args={}, request_timeout=None, **etc) -> Dict:
+    return _chat_request(api, key_source, {
+        "model": model,
+        "messages": messages,
+        "tools": tools,
+        "chat_template_kwargs": {
+            "enable_thinking": False,
+            **jinja_args,
+        },
+        "tool_choice": "required" if forced else "auto",
+        **etc,
+    }, request_timeout)
+
+
+def completion(api, key_source, model, messages: List[Dict],
+               jinja_args={}, request_timeout=None, **etc) -> Dict:
+    return _chat_request(api, key_source, {
+        "model": model,
+        "messages": messages,
+        "chat_template_kwargs": {
+            "enable_thinking": False,
+            **jinja_args,
+        },
+        **etc,
+    }, request_timeout)
 

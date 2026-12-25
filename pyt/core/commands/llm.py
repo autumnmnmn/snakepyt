@@ -60,6 +60,17 @@ def badfunc():
     except ZeroDivisionError as e:
         raise RuntimeError("record processing pipeline failed") from e
 
+@_builtin("oracle")
+def oracle(session, args):
+    from pyt.core.llm.tools.oracle import oracle_reading
+    result = oracle_reading(args)
+    session.log(result)
+
+@_builtin("riff", "ramble")
+def riff(session, args):
+    from pyt.core.llm.tools.creative import ramble
+    session.log(ramble(args))
+
 @_builtin("debug_agent", "debug", "why", "wtf", "what")
 def test_debug_agent(session, args):
     import json

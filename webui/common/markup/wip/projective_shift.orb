@@ -48,6 +48,11 @@ section {
         where z_n = r e^{i theta}
     }
 
+    $m {
+        block
+        z_{n+1} = (|z| + cos(Arg(z)))e^{i Arg(z)} - c
+    }
+
     i{click and drag} to move around, i{scroll} to zoom in and out; i{press F} to go
     fullscreen
 

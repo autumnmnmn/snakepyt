@@ -18,8 +18,14 @@ export async function figure(node, state, args) {
     const image = $element("img");
     image.src = `/media/${figureSet}/full/${figureName}.webp`;
     image.loading = "lazy";
+    const preload = new Image();
+    preload.src = image.src;
+    await preload.decode();
+    image.width = preload.naturalWidth;
+    image.height = preload.naturalHeight;
 
     const linkAligner = $div("linkAligner");
+    linkAligner.style.aspectRatio = `${image.width} / ${image.height}`;
 
     const fullSize = $element("a");
     fullSize.href = `/media/${figureSet}/full/${figureName}.webp`;

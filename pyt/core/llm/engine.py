@@ -3,6 +3,7 @@
 Sessions, archiving, API calls, tools, and delegation live here; a sketch
 supplies configuration, monitors, and main().
 """
+import copy
 import json
 import os
 import queue
@@ -113,6 +114,8 @@ def is_context_error(response):
 
 
 # ── session stack ────────────────────────────────────────────────
+
+# this looks ripe for reification as a class tbh: several fns that all take "session" as first input. signature of an ad-hoc class
 
 def new_session(snapbox_name, task, mode, messages=None):
     return AttrDict({
@@ -270,11 +273,49 @@ def serialize_session_chain(context):
 
 # ── archiving ────────────────────────────────────────────────────
 
-def make_archiver(directory, model, resumed_from=None):
-    """Maintain a resumable latest archive and append-only history snapshots.
+# Session-history retention by kimi-k3.1-pro. Timestamps, status and counters
+# describe an archive, but are not recoverable conversation content.
+_ARCHIVE_METADATA = {"updated", "status", "step", "operation"}
 
-    Pre-compaction/pre-trimming calls archive before mutation. Completed child
-    sessions remain in completed_sessions without changing normal restoration.
+
+def archive_extends(previous, current):
+    """Whether *current* retains all conversation data from *previous*.
+
+    Only appends to existing message lists or completed sessions are
+    nondestructive. Changing the live session stack or any session metadata
+    preserves the old archive even if its messages are a prefix.
+    """
+    if not isinstance(previous, dict) or not isinstance(current, dict):
+        return False
+    volatile = _ARCHIVE_METADATA | {"sessions", "completed_sessions"}
+    if any(previous.get(key) != current.get(key)
+           for key in previous.keys() | current.keys() if key not in volatile):
+        return False
+    old_sessions = previous.get("sessions", [])
+    new_sessions = current.get("sessions", [])
+    if len(old_sessions) != len(new_sessions):
+        return False
+    for old, new in zip(old_sessions, new_sessions):
+        if any(old.get(key) != new.get(key)
+               for key in old.keys() | new.keys()
+               if key != "messages"):
+            return False
+        messages = old.get("messages", [])
+        if len(new.get("messages", [])) < len(messages):
+            return False
+        if new.get("messages", [])[:len(messages)] != messages:
+            return False
+    completed = previous.get("completed_sessions", [])
+    return (len(current.get("completed_sessions", [])) >= len(completed)
+            and current.get("completed_sessions", [])[:len(completed)] == completed)
+
+
+def make_archiver(directory, model, resumed_from=None):
+    """Maintain a resumable latest archive without duplicating growing history.
+
+    A checkpoint replaces the latest history file while it retains everything
+    in that file. Destructive edits, compaction and trimming start a new file,
+    leaving the last archive that contains the displaced data untouched.
     """
     directory = Path(directory)
     path = directory / "session.json"
@@ -282,11 +323,13 @@ def make_archiver(directory, model, resumed_from=None):
     started = now()
     sequence = 0
     remembered = {}
+    previous_payload = None
+    history_path = None
     lock = threading.RLock()
     print(f"archiving session to {path}; history in {directory / 'history'}")
 
     def checkpoint(context, status="running", step=0, operation="checkpoint"):
-        nonlocal sequence
+        nonlocal sequence, previous_payload, history_path
         with lock:
             number = sequence
             sequence += 1
@@ -307,15 +350,24 @@ def make_archiver(directory, model, resumed_from=None):
                 }
                 if finished:
                     payload["completed_sessions"] = [e["state"] for e in finished]
-                history_path = directory / "history" / (
-                    f"{session_id}_{number:06d}_{operation}.json")
-                tmp = history_path.with_suffix(f".{threading.get_ident()}.tmp")
-                history_path.parent.mkdir(parents=True, exist_ok=True)
-                tmp.write_text(json.dumps(payload, indent=2, default=str))
-                os.replace(tmp, history_path)
-                tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
-                tmp.write_text(json.dumps(payload, indent=2, default=str))
-                os.replace(tmp, path)
+                next_history_path = history_path
+                if (history_path is None
+                        or not history_path.is_file()
+                        or not archive_extends(previous_payload, payload)):
+                    next_history_path = directory / "history" / (
+                        f"{session_id}_{number:06d}_{operation}.json")
+                serialized = json.dumps(payload, indent=2, default=str)
+                # Commit the selected path only after both writes succeed.
+                next_history_path.parent.mkdir(parents=True, exist_ok=True)
+                for target in (next_history_path, path):
+                    tmp = target.with_name(
+                        f"{target.name}.{threading.get_ident()}.tmp")
+                    tmp.write_text(serialized)
+                    os.replace(tmp, target)
+                history_path = next_history_path
+                # Serialization returns live message lists; detach our baseline
+                # so later in-place edits cannot retroactively change it.
+                previous_payload = copy.deepcopy(payload)
             except Exception as e:
                 print(f"session archive failed: {e}")
                 return f"Session archive failed: {e}"

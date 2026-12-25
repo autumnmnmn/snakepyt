@@ -2,6 +2,7 @@
 import random
 
 from dataclasses import dataclass, field
+from typing import Callable
 
 _none = lambda: field(default_factory=lambda: { "": 1.0 })
 

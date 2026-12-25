@@ -8,6 +8,7 @@ from pyt.core.llm.tools.collect import collect_source
 from pyt.core.llm.tools.vision import describe_image, look_at_image
 from pyt.core.llm.tools.mailbox import send_operator_message, wait_for_operator
 from pyt.core.llm.tools.vm import vm
+from pyt.core.llm.tools.oracle import consult_oracle
 
 _chatlogs = Path(__file__).parent / "chatlog"
 
@@ -59,7 +60,9 @@ class WorkerMode(AgentMode):
             discard_command,
             send_operator_message,
             wait_for_operator,
-            refusal
+            consult_oracle,
+            think_creatively,
+            refusal,
         ]
 
         # Past the delegation limit, don't even offer the tool: a worker that

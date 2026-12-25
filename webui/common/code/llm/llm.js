@@ -95,7 +95,8 @@ function applySubstitutions(source, substitutions) {
             return "";
         }
         else {
-            return JSON.stringify(substitutions[key], null, 4);
+            const value = substitutions[key];
+            return typeof value === "string" ? value : JSON.stringify(value, null, 4);
         }
     });
 }

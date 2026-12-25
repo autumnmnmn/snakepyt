@@ -442,7 +442,7 @@ export async function main() {
             existingPath.remove();
         }
 
-        if (showTrajectory && trajectory.length > 1) {
+        if (showTrajectory && trajectory.length > 1 && false) {
             const path = $svgElement("path");
             path.setAttribute("class", "trajectory-path");
             path.setAttribute("fill", "none");
@@ -471,6 +471,33 @@ export async function main() {
             if (pathData !== "") {
                 path.setAttribute("d", pathData);
                 overlay.appendChild(path);
+            }
+        }
+
+        if (showTrajectory && trajectory.length > 1) {
+            const group = $svgElement("g");
+            group.setAttribute("class", "trajectory-path");
+
+            for (let i = 0; i < trajectory.length; i++) {
+                const pixel = trajectory[i].toPixel(dims, center, rotation, scale);
+
+                // Skip points outside visible area
+                if (pixel.x < -10 || pixel.x > width + 10 ||
+                    pixel.y < -10 || pixel.y > height + 10) {
+                    continue;
+                }
+
+                const point = $svgElement("circle");
+                point.setAttribute("cx", pixel.x);
+                point.setAttribute("cy", pixel.y);
+                point.setAttribute("r", "2");
+                point.setAttribute("fill", "lime");
+
+                group.appendChild(point);
+            }
+
+            if (group.hasChildNodes()) {
+                overlay.appendChild(group);
             }
         }
 
