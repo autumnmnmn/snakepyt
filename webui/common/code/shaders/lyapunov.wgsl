@@ -15,8 +15,6 @@ struct Uniforms /* buffer 0 0 */ {
     offset_mode: u32, // hard 0 to hard 3 = 0 $select(single, minimum, maximum, average, min_abs, count_distinct, avgAbsDiff)
     do_discont: u32, // hard 0 to hard 1 = 0 $bool $test
     discont_alpha: f32, // 0 to 1 = 0.907 $depend(do_discont=true)
-    do_tent: u32, // hard 0 to hard 1 = 0 $bool
-    do_neg: u32, // hard 0 to hard 1 = 0 $bool
     stochasticity: u32, // hard 0 to 1 = 0 $bool
     stochastic_modulus: u32, // 1 to 200 = 100 $depend(stochasticity=true)
     rotation: f32, // 0 to 1 = 0
@@ -80,12 +78,6 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
 
             var r = select(r_vals.x, r_vals.y, cond);
             var x_next = r * x[offset] * (1.0 - x[offset]);
-            if (uniforms.do_tent == 1) {
-                x_next = r * min(x[offset], 1.0 - x[offset]);
-            }
-            if (uniforms.do_neg == 1) {
-                x_next = 1.0 - x_next;
-            }
             if (uniforms.do_discont == 1 && x[offset] <= 0.5) {
                 x_next = x_next + (uniforms.discont_alpha - 1.0) * (r - 2.0) / 4.0;
             }
