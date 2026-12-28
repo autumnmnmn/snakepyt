@@ -6,6 +6,7 @@ pyt/sketch
 webui/sites/_deploy
 webui/sites/local
 webui/common/media
+webui/sites/*/content/media
 
 .legacy
 node_modules

@@ -1,156 +1,107 @@
-
 #!/usr/bin/env bash
+# kimi-k3.1-pro
 set -euo pipefail
+
+HELP=$(cat <<'EOF'
+walks {INPUT_DIR}/{sitename}/{projectname}/{gallery|figure|multifigure|opengraph}/*
+and writes to:
+  common: {OUTPUT_DIR}/common/media/{projectname}/{variant}/{filename}.{format}
+  others: {OUTPUT_DIR}/sites/{sitename}/content/media/{projectname}/{variant}/{filename}.{format}
+
+  gallery      -> card + full
+  figure       -> main + full
+  multifigure  -> thumb + main + full
+  opengraph    -> TODO
+
+outputs that already exist are skipped; --trample regenerates them.
+EOF
+)
+
+INPUT_DIR="/workspace/pyt/in/sites"
+OUTPUT_DIR="."
 
 TRAMPLE=0
 
-usage() {
-    cat <<EOF
-usage: $(basename "$0") [--trample] <source>... <destination-dir>
-
-  each <source> may be:
-    - a .png file
-    - a directory (every .png inside it is used)
-    - a glob pattern, quoted or unquoted
-
-  images whose outputs already exist in <destination-dir> are skipped;
-  --trample regenerates them anyway.
-
-examples:
-  $(basename "$0") ~/path/or/glob/of/source/images/foo_* ./path/of/destination/dir
-  $(basename "$0") --trample '~/path/or/glob/of/source/images/foo_*' ./out
-EOF
-}
-
-positionals=()
 for arg in "$@"; do
     case $arg in
         --trample)  TRAMPLE=1 ;;
-        -h|--help)  usage; exit 0 ;;
-        *)          positionals+=("$arg") ;;
+        -h|--help)  printf '%s\n' "$HELP"; exit 0 ;;
+        *)          echo "error: unexpected argument: $arg (paths are hardcoded)" >&2; exit 1 ;;
     esac
 done
 
-if [[ ${#positionals[@]} -lt 2 ]]; then
-    usage >&2
+if [[ ! -d $INPUT_DIR ]]; then
+    echo "error: input directory not found: $INPUT_DIR" >&2
     exit 1
 fi
 
-n=${#positionals[@]}
-DST_DIR=${positionals[n-1]}
-specs=("${positionals[@]:0:$((n - 1))}")
+# magick arguments for each variant; output extension is keyed off the variant name
+full_spec=(-resize '2560x2560>' -define webp:lossless=true)
+main_spec=(-resize '1440x1440>' -define webp:lossless=true)
+card_spec=(-resize '1024x1024^' -gravity Center -extent 1024x1024 -quality 60)
+thumb_spec=(-resize '256x256>' -quality 60)
 
-images=()
-
-add_image() {
-    local f=$1
-    case $f in
-        *.png)
-            if [[ -f $f ]]; then
-                images+=("$f")
-            else
-                echo "warning: not a regular file, ignoring: $f" >&2
-            fi
-            ;;
-        *)
-            echo "warning: not a .png, ignoring: $f" >&2
-            ;;
+ext_for() {
+    case $1 in
+        full|main)  echo webp ;;
+        card|thumb) echo avif ;;
     esac
 }
 
-add_dir() {
-    local dir=$1 f found=0
-    for f in "$dir"/*.png; do
-        [[ -e $f ]] || continue
-        found=1
-        add_image "$f"
-    done
-    (( found )) || echo "warning: no .png files in $dir" >&2
-}
-
-add_pattern() {
-    local pat=$1 line found=0
-    while IFS= read -r line; do
-        found=1
-        add_image "$line"
-    done < <(compgen -G "$pat")
-    (( found )) || echo "warning: no matches for: $pat" >&2
-}
-
-for spec in "${specs[@]}"; do
-    spec=${spec/#~/$HOME}
-    if   [[ -d $spec ]]; then add_dir "$spec"
-    elif [[ -f $spec ]]; then add_image "$spec"
-    else                      add_pattern "$spec"
-    fi
-done
-
-if [[ ${#images[@]} -eq 0 ]]; then
-    echo "error: no source images found" >&2
-    exit 1
-fi
-
-mkdir -p "$DST_DIR/full" "$DST_DIR/main" "$DST_DIR/card" "$DST_DIR/thumb"
-
-already_processed() {
-    local base=$1 out
-    for out in "full/$base.webp" "main/$base.webp" "card/$base.avif" "thumb/$base.avif"; do
-        [[ -e "$DST_DIR/$out" ]] || return 1
-    done
-}
-
-gen() {
-    local dst=$1
-    shift
-    if [[ $TRAMPLE -eq 0 && -e $dst ]]; then
-        echo "    already exists, keeping: $dst"
-        return 0
-    fi
-    magick "$@" "$dst"
+variants_for() {
+    case $1 in
+        gallery)     echo "card full" ;;
+        figure)      echo "main full" ;;
+        multifigure) echo "thumb main full" ;;
+    esac
 }
 
 process_image() {
-    local src=$1 base=$2
-
-    # full: lossless webp, largest dim capped at 2560
-    gen "$DST_DIR/full/$base.webp" "$src" \
-        -resize '2560x2560>' \
-        -define webp:lossless=true
-
-    # main: lossless webp, largest dim capped at 1440
-    gen "$DST_DIR/main/$base.webp" "$src" \
-        -resize '1440x1440>' \
-        -define webp:lossless=true
-
-    # card: shrink so smallest dim = 1024, then center-crop to 1024x1024
-    gen "$DST_DIR/card/$base.avif" "$src" \
-        -resize '1024x1024^' \
-        -gravity Center \
-        -extent 1024x1024 \
-        -quality 60
-
-    # thumb: 128x128
-    gen "$DST_DIR/thumb/$base.avif" "$src" \
-        -resize '256x256>' \
-        -quality 60
+    local src=$1 out_base=$2 kind=$3
+    local variant ext dst spec_name
+    for variant in $(variants_for "$kind"); do
+        spec_name="${variant}_spec[@]"
+        ext=$(ext_for "$variant")
+        dst="$out_base/$variant/$(basename "${src%.*}").$ext"
+        if [[ $TRAMPLE -eq 0 && -e $dst ]]; then
+            echo "    already exists, keeping: $dst"
+            continue
+        fi
+        mkdir -p "$(dirname "$dst")"
+        magick "$src" "${!spec_name}" "$dst"
+    done
 }
 
 processed=0
-skipped=0
+failed=0
 
-for src in "${images[@]}"; do
-    base=$(basename "$src" .png)
+while IFS= read -r -d '' src; do
+    rel=${src#"$INPUT_DIR"/}
+    site=${rel%%/*};    rel=${rel#*/}
+    project=${rel%%/*}; rel=${rel#*/}
+    kind=${rel%%/*}
 
-    if [[ $TRAMPLE -eq 0 ]] && already_processed "$base"; then
-        echo "skipping $base (already processed; --trample to redo)"
-        skipped=$((skipped + 1))
+    if [[ $site == common ]]; then
+        out_base="$OUTPUT_DIR/common/media/$project"
+    else
+        out_base="$OUTPUT_DIR/sites/$site/content/media/$project"
+    fi
+
+    if [[ $kind == opengraph ]]; then
+        echo "TODO: opengraph processing not implemented, skipping: $src" >&2
         continue
     fi
 
-    echo "processing $base..."
-    process_image "$src" "$base"
-    processed=$((processed + 1))
-done
+    echo "processing $site/$project/$kind/$(basename "$src")..."
+    if process_image "$src" "$out_base" "$kind"; then
+        processed=$((processed + 1))
+    else
+        echo "error: failed: $src" >&2
+        failed=$((failed + 1))
+    fi
+done < <(find "$INPUT_DIR" -mindepth 4 -maxdepth 4 -type f \
+             \( -path '*/gallery/*' -o -path '*/figure/*' \
+                -o -path '*/multifigure/*' -o -path '*/opengraph/*' \) \
+             -print0 | sort -z)
 
-echo "done: $processed processed, $skipped skipped"
-
+echo "done: $processed processed, $failed failed"

@@ -58,10 +58,6 @@ export async function figure(node, state, args) {
 }
 
 export async function multifigure(node, state, args) {
-    console.log(node);
-    console.log(state);
-    console.log(args);
-
     if (state.upper.figureCount === undefined) {
         state.upper.figureCount = 0;
     }
