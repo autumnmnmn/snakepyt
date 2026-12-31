@@ -155,6 +155,7 @@ map with periodic forcing}}. It is a visualization of the iterated a[href=https:
 
 $m{block lambda = under{ lim {n arrowr inf}} 1/n underover{ sum {i=1} {n} } log|f'_i(x_i)| }
 
+$figure[lyapunov|classic_region_monochrome] { The classic logistic Lyapunov fractal. Forcing sequence $scare{AB}, with $m{a , b in [0 , 4]}. A monochrome gradient, black represents $m{lambda = -inf } and white represents the maximum value $m{lambda = ln(2)} }
 
 
 These exponents are then mapped to a color gradient. A negative exponent indicates convergence of perturbed trajectories, while a positive exponent indicates divergence of perturbed trajectories. $noted { Speaking less precisely $note See a[href=https://en.wikipedia.org/wiki/Lyapunov_exponent#Perron_effects_of_largest_Lyapunov_exponent_sign_inversion]{ the discussion of Perron's counterexample on the Lyapunov exponent's Wikipedia page} for details on why em{stability vs chaos} is an imprecise characterization. }, this can be interpreted as em{stability vs. chaos}. Often, distinct color schemes are applied to the positive and negative cases. $noted { The values are unbounded $note Unbounded below, at least. Inside the parameter range $m { [0,4] cross [0,4] } the Lyapunov exponent takes on a maximum value which, in the case of the classic i{AB} fractal, is $m { lambda = log 2 }, at $m { a = b = 4}. }, so some normalization is required.
@@ -240,45 +241,10 @@ $footnotes { Section I Footnotes }
 
 
 
-
-section{
-
-$header[section_ii] {
-    Sequence Offsets
-$description
-    We consider ways of visualizing the effect of offsetting the starting index of the
-    forcing sequence.
-}
-
-Consider a λ-diagram with periodic forcing sequence i{AB}, and another with sequence i{BA}. If all we could see was a segment in the middle of the ongoing sequence: i{...ABABABABAB...}. We wouldn't be able to tell which of these systems we were looking at. And indeed when we look at the i{AB} and i{BA} logistic λ-diagrams, we find they are substantially similar:
-
-$figure[lyapunov|ab_ba_comparison]{ Comparison, Logistic λ-diagram AB (left) vs BA (right) }
-
-They disagree only in a small region, and basically only on which $scare{overlapping stalk} is $scare{on top}. More generally than the i{AB}/ i{BA} case, the same sort of pattern holds for any sequences which only differ up to em{starting offset within the sequence}. For instance, the sequences i{ABA}, i{BAA}, i{AAB} all belong to the same family, the middle of the sequence looking something like i{...ABAABAABAABA...}.
-
-In the interactive renderer, you can quickly cycle through these offsets by setting the i{offset mode} to $scare{single} and then adjusting the $scare{seq offset} slider.
-
-a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}, in addition to investigating
-
-
-
-The other idea he introduced was to apply a little (pseudo-)random variation to the sequence of A's and B's. The exact details of how that variation is implemented are a little bit hard to parse, in my opinion, but I believe I have settled on an implementation which closely matches the results of Markus's paper. TODO describe this explain the parameter
-
-A somewhat more common modification is to include a third value, C, corresponding either to a third spatial dimension or time. a[href=https://gidden.net/2017/03/09/exploring-lyapunov-space/]{Tom Gidden's 2017 blog post} provides a more in-depth description of that, and a[href=https://www.youtube.com/shorts/KAK6IJMbhwI]{this short animation by @desden0va on youtube} makes the idea intuitive.
-
-}
-
-
-
-
 section {
 
-$header[section_iii] {
-    Observations of the Logistic λ-Diagram
-$description
-    The final section is loosest in its structure and purpose;
-    a sort of grab-bag of facts and features of the fractal, alongside some explanation
-    of the interactive renderer.
+$header[section_ii] {
+    The Structure of the Logistic λ-Diagram
 }
 
 The original paper concerns itself only with A and B values in the range [0,4]. However, there is no technical constraint that prevents us from peeking outside that box. When we do, it becomes visually apparent that this range is not entirely arbitrary (a[href=https://en.wikipedia.org/wiki/Logistic_map#Characterization_of_the_logistic_map]{the logistic map remains finite there}). The crisp edge of this $scare{blessed} square stands out prominently. Nevertheless, there is some interesting structure outside of it. Some of the superstable curves poke out into the void of divergence. A smaller, distorted square exists where A and B are both negative.
@@ -337,6 +303,48 @@ $figure[lyapunov|decomp_stalks] { Decomposition of the Logistic λ-diagram AB (O
 $figure[lyapunov|decomp_crosses] { Decomposition of the Logistic λ-diagram AB (Offset-Minimum mode) into $scare{crosses}. }
 
 }
+
+
+
+
+
+
+
+
+
+section{
+
+$header[section_iii] {
+    Sequence Offsets
+$description
+    We consider ways of visualizing the effect of offsetting the starting index of the
+    forcing sequence.
+}
+
+Consider a λ-diagram with periodic forcing sequence i{AB}, and another with sequence i{BA}. If all we could see was a segment in the middle of the ongoing sequence: i{...ABABABABAB...}. We wouldn't be able to tell which of these systems we were looking at. And indeed when we look at the i{AB} and i{BA} logistic λ-diagrams, we find they are substantially similar:
+
+$figure[lyapunov|ab_ba_comparison]{ Comparison, Logistic λ-diagram AB (left) vs BA (right) }
+
+They disagree only in a small region, and basically only on which $scare{overlapping stalk} is $scare{on top}. More generally than the i{AB}/ i{BA} case, the same sort of pattern holds for any sequences which only differ up to em{starting offset within the sequence}. For instance, the sequences i{ABA}, i{BAA}, i{AAB} all belong to the same family, the middle of the sequence looking something like i{...ABAABAABAABA...}.
+
+In the interactive renderer, you can quickly cycle through these offsets by setting the i{offset mode} to $scare{single} and then adjusting the $scare{seq offset} slider.
+
+a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}, in addition to investigating
+
+
+
+The other idea he introduced was to apply a little (pseudo-)random variation to the sequence of A's and B's. The exact details of how that variation is implemented are a little bit hard to parse, in my opinion, but I believe I have settled on an implementation which closely matches the results of Markus's paper. TODO describe this explain the parameter
+
+A somewhat more common modification is to include a third value, C, corresponding either to a third spatial dimension or time. a[href=https://gidden.net/2017/03/09/exploring-lyapunov-space/]{Tom Gidden's 2017 blog post} provides a more in-depth description of that, and a[href=https://www.youtube.com/shorts/KAK6IJMbhwI]{this short animation by @desden0va on youtube} makes the idea intuitive.
+
+}
+
+
+
+
+
+
+
 
 
 section {

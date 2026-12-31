@@ -454,6 +454,7 @@ figure figcaption {
     width: fit-content;
     margin: auto;
     font-size: 0.8em;
+    max-width: 90%;
 }
 
 figure .linkAligner {
