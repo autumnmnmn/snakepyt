@@ -9,8 +9,8 @@ export async function figure(node, state, args) {
 
     state.upper.figureCount += 1;
 
-    const figureSet = args[0];
-    const figureName = args[1];
+    const figureSet = args[0].trim();
+    const figureName = args[1].trim();
 
     const figure = $element("figure");
     const figCaption = $element("figcaption");

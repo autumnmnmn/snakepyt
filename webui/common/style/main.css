@@ -455,6 +455,7 @@ figure figcaption {
     margin: auto;
     font-size: 0.8em;
     max-width: 90%;
+    padding-top: 0.75em;
 }
 
 figure .linkAligner {
@@ -502,6 +503,8 @@ figure:not(.multifigure):hover img + a {
     padding-left: 1em;
     padding-right: 1em;
 
+    margin-top: 0.5em;
+
     scroll-snap-type: x mandatory;
     scroll-padding-left: 20em;
     scroll-padding-right: 20em;
@@ -525,6 +528,8 @@ figure:not(.multifigure):hover img + a {
     margin-bottom: 0.25em;
 
     scroll-snap-align: center;
+
+    height: fit-content;
 }
 
 .multifigure .carousel img {

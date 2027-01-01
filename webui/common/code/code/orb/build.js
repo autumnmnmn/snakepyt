@@ -209,6 +209,8 @@ export async function build(state) {
 
                 for (const arg of bracketArgs) {
                     const split = arg.split("=");
+                    const attrName = split[0].trim();
+                    if (!attrName) continue;
                     tagElement.setAttribute(split[0].trim(), split[1]);
                 }
                 const children = node.content.nodes === undefined ?
@@ -261,8 +263,12 @@ export async function build(state) {
         const handler = dispatch[tag.substring(1)];
 
         if (handler !== undefined) {
-            await handler(node, state, bracketArgs);
-            continue;
+            try {
+                await handler(node, state, bracketArgs);
+            }
+            finally {
+                continue;
+            }
         }
 
         if (tag.substring(1,4) === "og_") {

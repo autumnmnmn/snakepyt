@@ -78,14 +78,14 @@ export async function footnotes(node, state) {
         backlink.href = `#footnote_backref_${groupNumeral}_${noteNumeral}`;
         backlink.textContent = noteNumeral;
 
-        (async () => {
-            note.append(...(await notePromise).domNodes);
-        })();
-
         section.appendChild(note.$with(
             $element("sup").$with(backlink),
             document.createTextNode(" ")
         ));
+
+        await (async () => {
+            note.append(...(await notePromise).domNodes);
+        })();
     }
 
     state.domNodes.push(section);

@@ -26,7 +26,7 @@ export async function main(orb) {
 
     if (build.pendingFootnotes.length !== 0) {
         console.error("Unplaced footnotes!");
-        console.log(buildModule.pendingFootnotes);
+        console.log(build.pendingFootnotes);
     }
 
     return { dom: build.domNodes, replace: true };

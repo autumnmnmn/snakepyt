@@ -108,7 +108,7 @@ svg[style=height:0;width:0;margin:0;padding:0;display:block] {
 article{
 
 hgroup {
-    h1 { Notes on λ-Diagrams }
+    h1 { Notes on $m{lambda}-Diagrams }
 
     also called b{Lyapunov Fractals}
 }
@@ -142,9 +142,9 @@ $description
 section{
 
 $header[section_i] {
-    Mario Markus's λ-Diagrams
+    Mario Markus's $m{lambda}-Diagrams
 $description
-    An account of the λ-Diagram and its history.
+    An account of the $m{lambda}-Diagram and its history.
 }
 
 The a[href=https://en.wikipedia.org/wiki/Lyapunov_fractal]{Lyapunov fractal} was
@@ -155,13 +155,13 @@ map with periodic forcing}}. It is a visualization of the iterated a[href=https:
 
 $m{block lambda = under{ lim {n arrowr inf}} 1/n underover{ sum {i=1} {n} } log|f'_i(x_i)| }
 
-$figure[lyapunov|classic_region_monochrome] { The classic logistic Lyapunov fractal. Forcing sequence $scare{AB}, with $m{a , b in [0 , 4]}. A monochrome gradient, black represents $m{lambda = -inf } and white represents the maximum value $m{lambda = ln(2)} }
-
+$figure[lyapunov|classic_region_monochrome] { The classic logistic Lyapunov fractal. Forcing sequence $scare{AB}, with $m{a , b in [0 , 4]}. Black represents $m{lambda = {-inf} } and white represents the maximum value $m{lambda = ln(2)}. }
 
 These exponents are then mapped to a color gradient. A negative exponent indicates convergence of perturbed trajectories, while a positive exponent indicates divergence of perturbed trajectories. $noted { Speaking less precisely $note See a[href=https://en.wikipedia.org/wiki/Lyapunov_exponent#Perron_effects_of_largest_Lyapunov_exponent_sign_inversion]{ the discussion of Perron's counterexample on the Lyapunov exponent's Wikipedia page} for details on why em{stability vs chaos} is an imprecise characterization. }, this can be interpreted as em{stability vs. chaos}. Often, distinct color schemes are applied to the positive and negative cases. $noted { The values are unbounded $note Unbounded below, at least. Inside the parameter range $m { [0,4] cross [0,4] } the Lyapunov exponent takes on a maximum value which, in the case of the classic i{AB} fractal, is $m { lambda = log 2 }, at $m { a = b = 4}. }, so some normalization is required.
 
+$figure[lyapunov|classic_region_colorized] { A typical colorization scheme for the logistic Lyapunov fractal. Black now represents $m{lambda=0}. Negative values $m{lambda < 0} are colored with increasingly intense orange as they approach $m{-inf}, while positive values are colored blue as they approach their maximum. }
 
-The Lyapunov exponent is where the Lyapunov fractal gets its traditional name. Since a[href=https://en.wikipedia.org/wiki/Aleksandr_Lyapunov]{Aleksandr Lyapunov} never lived to see these fractals, they are sometimes called $scare{Markus-Lyapunov fractals} instead. $noted { Markus himself, however, in his 2007 book $noted { cite{a[href=https://archive.org/details/chartsforpredict0000mark/]{Charts for Prediction and Chance}}, $note Subtitled i{Dazzling Diagrams on Your PC}, a truly marvelous volume replete with technical insights, a large number of gorgeous renders, and Markus's own rendering software on a CD-ROM. You can view a number of the images from it on a[href=https://www.mariomarkus.com/hp4.html]{Markus's website}. I highly recommend taking a look; the images are at the bottom of the linked page. } uses the term $scare{λ-diagrams}, as λ is the traditional symbol used for Lyapunov exponents and strictly speaking not em{every} such diagram is a fractal. $note Chapter 10, cite{Are the λ-Diagrams Fractals?} Page 213, in my copy. } While the term $scare{Lyapunov fractal} enjoys more widespread use on the web, I choose to follow the convention of i{Charts}.
+The Lyapunov exponent is where the Lyapunov fractal gets its traditional name. Since a[href=https://en.wikipedia.org/wiki/Aleksandr_Lyapunov]{Aleksandr Lyapunov} never lived to see these fractals, they are sometimes called $scare{Markus-Lyapunov fractals} instead. $noted { Markus himself, however, in his 2007 book $noted { cite{a[href=https://archive.org/details/chartsforpredict0000mark/]{Charts for Prediction and Chance}}, $note Subtitled i{Dazzling Diagrams on Your PC}, a truly marvelous volume replete with technical insights, a large number of gorgeous renders, and Markus's own rendering software on a CD-ROM. You can view a number of the images from it on a[href=https://www.mariomarkus.com/hp4.html]{Markus's website}. I highly recommend taking a look; the images are at the bottom of the linked page. } uses the term $scare{λ-diagrams}, as λ is the traditional symbol used for Lyapunov exponents and strictly speaking not em{every} such diagram is a fractal. $note Chapter 10, cite{Are the λ-Diagrams Fractals?} Page 213, in my copy. } While the term $scare{Lyapunov fractal} enjoys more widespread use on the web, I prefer the convention of i{Charts}.
 
 At time of writing, most of the information one can find on the internet about the $scare{Lyapunov fractal} focuses exclusively on the variants based on the logistic map. This is a tragedy, as the concept of Lyapunov exponent is much more general, and so the full aesthetic range of these diagrams often goes overlooked.  As early as his 1990 publication cite{a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}}, Markus had begun exploring $noted{a different, discontinuous modification $note
 The discontinuous logistic map is defined piecewise as follows:
@@ -244,14 +244,61 @@ $footnotes { Section I Footnotes }
 section {
 
 $header[section_ii] {
-    The Structure of the Logistic λ-Diagram
+    On The Structure of the Logistic AB λ-Diagram
 }
 
-The original paper concerns itself only with A and B values in the range [0,4]. However, there is no technical constraint that prevents us from peeking outside that box. When we do, it becomes visually apparent that this range is not entirely arbitrary (a[href=https://en.wikipedia.org/wiki/Logistic_map#Characterization_of_the_logistic_map]{the logistic map remains finite there}). The crisp edge of this $scare{blessed} square stands out prominently. Nevertheless, there is some interesting structure outside of it. Some of the superstable curves poke out into the void of divergence. A smaller, distorted square exists where A and B are both negative.
+This section will focus entirely on the logistic map with the forcing sequence $scare{AB}, the simplest nontrivial logistic forcing sequence, and a fairly simple polynomial map. Despite its simplicity, it is a good exemplar of much of what we can observe in the $m{lambda}-diagrams of polynomial maps in general.
 
-h3[style=text-decoration:underline]{Algebraic Curves}
+h3[]{ Outside the Box }
 
-Qualitatively, the fractal appears to be structured along a $scare{skeleton} of precise curves where the Lyapunov exponent diverges to $m { -inf }. And we can make some headway in characterizing these curves. Consider the formula for the Lyapunov exponent: $m { block under{ lim {n arrowr inf} } 1/n underover{ sum {i=1} {n} } log|d/{d x} f_i(x_i)| }
+The original paper concerns itself only with A and B values in the interval [0,4]. However, there is no technical constraint that prevents us from peeking outside that box. When we do, it becomes visually apparent that this range is not entirely arbitrary (a[href=https://en.wikipedia.org/wiki/Logistic_map#Characterization_of_the_logistic_map]{the logistic map remains finite there}). The crisp edge of this $scare{blessed} square stands out prominently. Nevertheless, there is some interesting structure outside of it.
+
+$multifigure {
+    [lyapunov | outer_region]{ An extended view of the $m{lambda}-diagram. Colorization: Monochrome, with black at $m{lambda = 0} and shades tending to white as $m{|lambda|} grows. An off-white, matching the background of the site's light theme, is used where the $m{lambda} calculation diverges.}
+    [lyapunov | outer_region_annotated]{ The same extended view, but now the $scare{classic} region $m{[0,4]^2} is highlighted with a magenta box.}
+}
+
+Some of the superstable curves poke out into the void of divergence. A smaller, distorted square exists where $m{a} and $m{b} are both negative. In the positive-negative and negative-positive quadrants there are even-more-distorted shapes. While this macroscopic structure outside the classic square is somewhat interesting, all the finer details within these regions are qualitatively similar to what we see most clearly in the classic quadrant.
+
+h3{ The Swallows }
+
+One recurring motif of the $m{AB} diagram is that of the $scare{swallow}:
+
+$multifigure {
+    [lyapunov | swallow_feature]{A feature of the Lyapunov fractal.}
+    [lyapunov | swallow_bird]{a[href=https://commons.wikimedia.org/wiki/File:A_reflection_flight_of_barn_swallow.jpg]{A permissively licensed photo of a swallow by Prasan Shrestha}, rotated and cropped.}
+    [lyapunov | swallow_overlay]{An overlay of the photo of a swallow onto the fractal.}
+}
+
+One can see that the name, coined by Markus, was a good fit. The fractal is filled with an infinite flock of these swallows:
+
+$multifigure {
+    [lyapunov | many_swallows]{A region of the fractal containing many instances of the swallow motif.}
+    [lyapunov | many_swallows_overlay]{The same render, but several instances of the motif have had a photo of a swallow overlaid on them.}
+}
+
+Zooming in on a swallow to see some of its finer details, we can observe that the entire $scare{classic} region $m{[0,4]^2} em{appears} to be homeomorphic to the body of a swallow:
+
+$multifigure {
+    [lyapunov | grand_swallow_annotated]{Left: a region slightly larger than the classic region $m{[0,4]^2}. Right: A swallow. br{} In both cases, the $scare{body} is outlined in magenta. }
+    [lyapunov | grand_swallow]{ Left: a region slightly larger than the classic region $m{[0,4]^2}. Right: A swallow. }
+}
+
+We might also observe that the swallow itself, then, is composed partly of swallows, and is not so much a $scare{primitive} element of the structure. A more atomic feature would be the $scare{crosses}, pairs of 2 curves that have two intersections:
+
+$figure[lyapunov|decomp_crosses] { Decomposition of the Logistic λ-diagram AB (Offset-Minimum mode) into differently-colored $scare{crosses}. }
+
+Each swallow has a sort of $scare{main cross}, and nestled into that are two more crosses, each with two more crosses attached, and so on; meanwhile there are also $scare{free-floating} crosses not exactly nestled into the larger structures. Looking at the more zoomed out renders from before, one might observe that the $m{a} and $m{b} axes could perhaps be construed as a $scare{cross}, though they only cross em{once}. We could remedy this by turning the plane into a Riemann sphere, but that would be a bit silly.
+
+There is another nice decomposition of the fractal to consider:
+
+$figure[lyapunov|decomp_stalks] { Decomposition of the Logistic λ-diagram AB (Offset-Minimum mode) into $scare{stalks}. }
+
+The bulk of the fractal can seemingly be decomposed into these $scare{stalks} formed by 1-dimensional patterns $scare{swept out} or $scare{extruded} into a stalk, and then stretched and squished a little into place.
+
+h3{ Algebraic Curves }
+
+In any of these decompositions, the features are structured along a $scare{skeleton} of precise curves where the Lyapunov exponent diverges to $m { -inf }. And we can make some headway in characterizing these curves. Consider the formula for the Lyapunov exponent: $m { block under{ lim {n arrowr inf} } 1/n underover{ sum {i=1} {n} } log|d/{d x} f_i(x_i)| }
 
 Finding the curves along which the entire summation diverges negatively is a bit of a challenge. But maybe we can look at a simpler, related problem: where do the individual terms of the summation diverge negatively? Since $m {  log|x| } diverges to $m { -inf } as x approaches 0, the curves we are looking for are simply those along which $m {  d/{d x} f_n(x_n) = 0 } for some $m{n}. Given $m { x_0 = 1/2 }, we can apply the logistic formula with alternating parameters $m{a} and $m{b} repeatedly and obtain $m { d/{d x} f_n(x_n) } as a multivariate polynomial in $m {a} and $m {b}. Since all we're looking for is the zero set of this polynomial and $noted{all the coefficients are rational $note They are sums of finitely many integer powers of $m{1/2}.}, we can find and apply some scaling factor $m{c_n} to get a polynomial $m{P_n = c_n d/{d x} f_n(x_n) = 0} with the same zero set and integer coefficients.
 
@@ -298,9 +345,9 @@ Looking at same-parity composites, we can see this a little more clearly, though
 
 
 
-$figure[lyapunov|decomp_stalks] { Decomposition of the Logistic λ-diagram AB (Offset-Minimum mode) into $scare{stalks}. }
 
-$figure[lyapunov|decomp_crosses] { Decomposition of the Logistic λ-diagram AB (Offset-Minimum mode) into $scare{crosses}. }
+
+$footnotes { Section II Footnotes }
 
 }
 
@@ -315,7 +362,7 @@ $figure[lyapunov|decomp_crosses] { Decomposition of the Logistic λ-diagram AB (
 section{
 
 $header[section_iii] {
-    Sequence Offsets
+    On Sequence Offsets
 $description
     We consider ways of visualizing the effect of offsetting the starting index of the
     forcing sequence.

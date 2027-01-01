@@ -209,3 +209,13 @@ make sure parentheses &c are enclosed in a mrow!
 
 
 
+
+
+$comment {
+
+For unary "-", make sure it's wrapped in a mrow!
+
+}
+
+
+
