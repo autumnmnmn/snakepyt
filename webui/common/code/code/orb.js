@@ -24,6 +24,10 @@ export async function main(orb) {
 
     const build = await buildModule.build(buildModule.initialState(parsed));
 
+    // TODO really for async shit that's currently awaited so we can check that everything got placed that was expected... we should move "pendingFootnotes" to a "promises" member of the topmost build object and then await all resolved
+
+    // also, figure-heavy orbs are pretty slow to load unbaked, due to preloading of images. this is only a dev-time concern but it's getting to be a significant one. need to preload to get aspect ratios but maybe we just cache those somehow. then there's issues w/ changing the images & getting a stale cache hit. blugh
+
     if (build.pendingFootnotes.length !== 0) {
         console.error("Unplaced footnotes!");
         console.log(build.pendingFootnotes);

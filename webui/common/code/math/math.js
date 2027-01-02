@@ -134,7 +134,19 @@ export const greek = {
 };
 
 const commonIdents = {
-    "inf": "∞"
+    "inf": "∞",
+    "naturals": "ℕ",
+    "integers": "ℤ",
+    "rationals": "ℚ",
+    "reals": "ℝ",
+    "complexes": "ℂ",
+    "quaternions": "ℍ",
+    "octonions": "𝕆",
+
+    "primes": "ℙ",
+    "irrationals": "𝕀",
+
+    "empty": "∅"
 }
 
 const commonOps = {
@@ -156,6 +168,7 @@ const autoOps = {
     ">=": "≥",
     "!=": "≠",
     "kindaeq": "≈",
+    "identical": "≡",
     "(": "(",
     ")": ")",
     "[": "[",
@@ -163,8 +176,11 @@ const autoOps = {
     ",": ",",
     ";": ";",
     ":": ":",
+    "assign": "≔",
     "!": "!",
     "|": "|",
+    "or": "|",
+    "given": "|",
     "arrowr": "→",
     "in": "∈",
     "!in": "∉",
@@ -390,7 +406,15 @@ export async function main(expression, inline=true) {
         "root": { type: "infix", make: makeGroup("mroot") },
         "}": { type: "row_end" },
         "_auto_numeric": n => ({ type: "leaf", make: makeLeaf("mn", n) }),
-        "_auto_ident": content => ({ type: "leaf", make: makeLeaf("mi", content) })
+        "_auto_ident": content => ({ type: "leaf", make: makeLeaf("mi", content) }),
+        "space": {
+            type: "leaf",
+            make: () => {
+                const element = $mathElement("mspace");
+                element.setAttribute("width", "0.5em");
+                return element;
+            }
+        }
     };
 
     for (const opener in rowOpeners) {

@@ -161,7 +161,7 @@ These exponents are then mapped to a color gradient. A negative exponent indicat
 
 $figure[lyapunov|classic_region_colorized] { A typical colorization scheme for the logistic Lyapunov fractal. Black now represents $m{lambda=0}. Negative values $m{lambda < 0} are colored with increasingly intense orange as they approach $m{-inf}, while positive values are colored blue as they approach their maximum. }
 
-The Lyapunov exponent is where the Lyapunov fractal gets its traditional name. Since a[href=https://en.wikipedia.org/wiki/Aleksandr_Lyapunov]{Aleksandr Lyapunov} never lived to see these fractals, they are sometimes called $scare{Markus-Lyapunov fractals} instead. $noted { Markus himself, however, in his 2007 book $noted { cite{a[href=https://archive.org/details/chartsforpredict0000mark/]{Charts for Prediction and Chance}}, $note Subtitled i{Dazzling Diagrams on Your PC}, a truly marvelous volume replete with technical insights, a large number of gorgeous renders, and Markus's own rendering software on a CD-ROM. You can view a number of the images from it on a[href=https://www.mariomarkus.com/hp4.html]{Markus's website}. I highly recommend taking a look; the images are at the bottom of the linked page. } uses the term $scare{λ-diagrams}, as λ is the traditional symbol used for Lyapunov exponents and strictly speaking not em{every} such diagram is a fractal. $note Chapter 10, cite{Are the λ-Diagrams Fractals?} Page 213, in my copy. } While the term $scare{Lyapunov fractal} enjoys more widespread use on the web, I prefer the convention of i{Charts}.
+The Lyapunov exponent is where the Lyapunov fractal gets its traditional name. Since a[href=https://en.wikipedia.org/wiki/Aleksandr_Lyapunov]{Aleksandr Lyapunov} never lived to see these fractals, they are sometimes called $scare{Markus-Lyapunov fractals} instead. $noted { Markus himself, however, in his 2007 book $noted { cite{a[href=https://archive.org/details/chartsforpredict0000mark/]{Charts for Prediction and Chance}}, $note Subtitled i{Dazzling Diagrams on Your PC}, a truly marvelous volume replete with technical insights, a large number of gorgeous renders, and Markus's own rendering software on a CD-ROM. You can view a number of the images from it on a[href=https://www.mariomarkus.com/hp4.html]{Markus's website}. I highly recommend taking a look; the images are at the bottom of the linked page. } uses the term $scare{λ-diagrams}, as the Greek lowercase letter lambda is the traditional symbol used for Lyapunov exponents, and strictly speaking not em{every} such diagram is a fractal. $note Chapter 10, cite{Are the λ-Diagrams Fractals?} Page 213, in my copy. } While the term $scare{Lyapunov fractal} enjoys more widespread use on the web, I prefer the convention of i{Charts}.
 
 At time of writing, most of the information one can find on the internet about the $scare{Lyapunov fractal} focuses exclusively on the variants based on the logistic map. This is a tragedy, as the concept of Lyapunov exponent is much more general, and so the full aesthetic range of these diagrams often goes overlooked.  As early as his 1990 publication cite{a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}}, Markus had begun exploring $noted{a different, discontinuous modification $note
 The discontinuous logistic map is defined piecewise as follows:
@@ -330,9 +330,13 @@ $multifigure {
     [lyapunov | curve_d10]{ $m{P_{10}} }
 }
 
-You can see how these curves accumulate and form the $scare{backbone} of the fractal in the interactive renderer by setting $scare{skip} to 1 and $scare{iterations} to 2, and then gradually incrementing the iteration count. The negative-infinite exponents pleasingly trace out exactly these algebraic curves. It's also interesting to note the alternation between two different qualitative types of curve on even and odd iterations. I have not put much thought into that, but I'm sure there's an interesting reason for it.
+You can see how these curves accumulate and form the $scare{backbone} of the fractal in the interactive renderer by setting $scare{skip} to 1 and $scare{iterations} to 2, and then gradually incrementing the iteration count. The negative-infinite exponents pleasingly trace out exactly these algebraic curves.
 
 However, as the iteration count climbs in the full renderer, one might notice em{some} of these curves $scare{fading away}. It seems these polynomial curves aren't exactly the structure we're after, they just em{approach} it in the limit. And of course, in the original papers, the first 600 iterations are skipped. Some of the algebraic curves from early on are lost entirely due to this, others reassert themselves no matter how late the accumulation begins. The curves that very em{visibly} remain are those that are included in infinitely many later curves. If it is only these $scare{limiting superstable curves} one cares about, however, there is no finite number of iterations we can skip to exclude all the rest.
+
+An interesting characteristic of these curves is that as the iteration count climbs, there seem to be ever more of these em{stable} curves densely filling the em{unstable} region. It feels a little paradoxical, but indeed the region dominated by unstable configurations is absolutely packed with stable configurations; they slice through it like an unimaginably intricate lattice of cheese wire. It is as though the points in these regions are so close to so many stable orbits they don't know which one to stick to.
+
+h3 { Parity }
 
 One might note in the above renders that the even iterations all seem to have a certain qualitative similarity to one another, as do the odd iterations to one another. Additionally, as one might have noticed in the above expression of the polynomials, either an $m{a} or a $m{b} can be (and has been) factored out on each iteration, alternatingly. Thus, we have trivial stability along the axes, where $m{f(x) = r x (1 - x) = 0 x (1 - x) = 0}.
 
@@ -372,12 +376,25 @@ Consider a λ-diagram with periodic forcing sequence i{AB}, and another with seq
 
 $figure[lyapunov|ab_ba_comparison]{ Comparison, Logistic λ-diagram AB (left) vs BA (right) }
 
-They disagree only in a small region, and basically only on which $scare{overlapping stalk} is $scare{on top}. More generally than the i{AB}/ i{BA} case, the same sort of pattern holds for any sequences which only differ up to em{starting offset within the sequence}. For instance, the sequences i{ABA}, i{BAA}, i{AAB} all belong to the same family, the middle of the sequence looking something like i{...ABAABAABAABA...}.
+They disagree only in small regions of the fractal, and basically only on which $scare{overlapping stalk} is $scare{on top}. More generally than the i{AB}/ i{BA} case, the same sort of pattern holds for any sequences which only differ up to em{starting offset within the sequence}. For instance, the sequences i{ABA}, i{BAA}, i{AAB} all belong to the same family, the middle of the sequence looking something like i{...ABAABAABAABA...}.
 
 In the interactive renderer, you can quickly cycle through these offsets by setting the i{offset mode} to $scare{single} and then adjusting the $scare{seq offset} slider.
 
-a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}, in addition to investigating
+Is there a way to $scare{unify} these offsets? To treat sequences that differ only by choice of offset as members of the same equivalence class, and render a visualization of that whole class? Well, there are a multitude of ways we can try to do that. In a[href=https://doi.org/10.1063/1.4822940]{Chaos in Maps with Continuous and Discontinuous Maxima}, Markus explored the use of stochasticity in the forcing sequence:
 
+blockquote{
+    The introduction of randomness allows switching from one coexisting attractor to the other, so that some sort of $scare{average} results between [the attractors]
+}
+
+The details of the random variation are expressed thusly, in the $scare{AB} case:
+
+blockquote {
+    ... a small degree of randomness is introduced by setting the conditional probability $m{P_{A given B} = 0.99}.
+}
+
+That is, the probability that the next state is A when the current state is B is a little less than 1. This formulation of the stochastic element does not directly generalize to allow us to add stochasticity to general sequence strings, nor does it em{as stated} treat A and B symmetrically. In my own implementation, which achieves visually similar results in the AB case, the rule is as follows:
+
+Let $m{s in naturals} be the $scare{stochastic modulus}, and let there be a boolean variable $m{flip assign false}; whenever $m{flip} is true, the sequence is $scare{flipped}, every A is treated as a B and vice versa. On each iteration, a pseudorandom unsigned integer $m{r} is generated and if $m{r identical 0 space mod s} then $m{flip} is toggled.
 
 
 The other idea he introduced was to apply a little (pseudo-)random variation to the sequence of A's and B's. The exact details of how that variation is implemented are a little bit hard to parse, in my opinion, but I believe I have settled on an implementation which closely matches the results of Markus's paper. TODO describe this explain the parameter
