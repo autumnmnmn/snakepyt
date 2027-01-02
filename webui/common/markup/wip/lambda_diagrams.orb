@@ -142,7 +142,7 @@ $description
 section{
 
 $header[section_i] {
-    Mario Markus's $m{lambda}-Diagrams
+    Mario Markus's λ-Diagrams
 $description
     An account of the $m{lambda}-Diagram and its history.
 }
@@ -394,12 +394,21 @@ blockquote {
 
 That is, the probability that the next state is A when the current state is B is a little less than 1. This formulation of the stochastic element does not directly generalize to allow us to add stochasticity to general sequence strings, nor does it em{as stated} treat A and B symmetrically. In my own implementation, which achieves visually similar results in the AB case, the rule is as follows:
 
-Let $m{s in naturals} be the $scare{stochastic modulus}, and let there be a boolean variable $m{flip assign false}; whenever $m{flip} is true, the sequence is $scare{flipped}, every A is treated as a B and vice versa. On each iteration, a pseudorandom unsigned integer $m{r} is generated and if $m{r identical 0 space mod s} then $m{flip} is toggled.
+Let $m{s in naturals} be the $scare{stochastic modulus}, and let there be a boolean variable $m{flip assign false}; whenever $m{flip} is true, the sequence is $scare{flipped}, every A is treated as a B and vice versa. On each iteration, a pseudorandom unsigned integer $m{r} is generated and if $m{r identical 0 space mod s} then $m{flip} is toggled. Setting the stochastic modulus to 100 produces renders that closely match Markus's.
+
+However, the i{Chaos} publication was written in 1990, and the computers of today are quite a lot faster than the ones Markus was working with: Rather than bumping the sequences around with stochastic perturbations to get $scare{some sort of} average, we can just compute the Lyapunov exponent for every offset, and take the average. We can also take the maximum or minimum; all these options and more have been implemented in the interactive renderer. Personally, I'm most fond of the $scare{minimum} option; every superstable curve is made visible. Of course, these settings all impact performance more significantly the longer a sequence one considers.
+
+$multifigure {
+    [lyapunov | offset_stochastic]{ The largest region of overlapping stalks in the AB diagram, with stochastic perturbation of the forcing sequence. }
+    [lyapunov | offset_average]{ The same region, but taking the average Lyapunov exponent between the AB and BA variations, with no stochasticity. }
+    [lyapunov | offset_minimum]{ The minimum Lyapunov exponent across sequence offsets. }
+    [lyapunov | offset_maximum]{ The maximum across sequence offsets. }
+    [lyapunov | offset_minimum_abs]{ The minimum of the absolute value of the Lyapunov exponent across all offsets. }
+    [lyapunov | offset_average_absdiff]{ The average absolute difference between the Lyapunov exponents of distinct offsets. }
+    [lyapunov | offset_count_distinct]{ The number of distinct values (differing by at least 0.005 after 5000 iterations). A lighter shade represents disagreement between the offsets, while a darker shade represents agreement. }
+}
 
 
-The other idea he introduced was to apply a little (pseudo-)random variation to the sequence of A's and B's. The exact details of how that variation is implemented are a little bit hard to parse, in my opinion, but I believe I have settled on an implementation which closely matches the results of Markus's paper. TODO describe this explain the parameter
-
-A somewhat more common modification is to include a third value, C, corresponding either to a third spatial dimension or time. a[href=https://gidden.net/2017/03/09/exploring-lyapunov-space/]{Tom Gidden's 2017 blog post} provides a more in-depth description of that, and a[href=https://www.youtube.com/shorts/KAK6IJMbhwI]{this short animation by @desden0va on youtube} makes the idea intuitive.
 
 }
 
@@ -509,6 +518,10 @@ For readers not familiar with the idea of the Lyapunov exponent, I had originall
 
 
 $comment {
+
+
+
+A somewhat more common modification is to include a third value, C, corresponding either to a third spatial dimension or time. a[href=https://gidden.net/2017/03/09/exploring-lyapunov-space/]{Tom Gidden's 2017 blog post} provides a more in-depth description of that, and a[href=https://www.youtube.com/shorts/KAK6IJMbhwI]{this short animation by @desden0va on youtube} makes the idea intuitive.
 
 TODO
 

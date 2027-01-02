@@ -259,7 +259,7 @@ export function parseSource(input, startIndex = 0) {
     if (preContentStart !== null || tagStart !== null) {
         if (!emitDirectiveIfPending()) {
             const start = Math.min(preContentStart ?? Infinity, tagStart ?? Infinity);
-            const end = Math.max(preContentEnd ?? -Infinity, tagEnd ?? -Infinity);
+            const end = Math.max(preContentEnd ?? -Infinity, tagEnd ?? -Infinity, argEnd ?? -Infinity);
             nodes.push({
                 tag: {symbol: TEXT, start: null, end: null},
                 content: { start: start, end: end + 1 },

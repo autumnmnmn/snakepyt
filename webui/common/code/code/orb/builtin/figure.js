@@ -151,7 +151,7 @@ export async function multifigure(node, state, args) {
         radio.type = "radio";
         radio.name = radioName;
         radio.value = figure.id;
-        radio.checked = innerCount === 1;
+        radio.defaultChecked = innerCount === 1;
 
         const label = $element("label");
         thumbnails.push(
